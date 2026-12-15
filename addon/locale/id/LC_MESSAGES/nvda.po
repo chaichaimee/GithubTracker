@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GithubTracker 2026.12.0\n"
+"Project-Id-Version: GithubTracker 2027.1.0\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-12-15 13:43+0700\n"
+"POT-Creation-Date: 2026-12-15 17:34+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: Indonesian\n"
@@ -12,24 +12,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: ChaiBot Addon\n"
 
-#: release_tracker.py:1534
+#: release_tracker.py:1544
 msgid "&Add"
 msgstr "&Tambah"
 
-#: release_tracker.py:1717
+#: release_tracker.py:1790
 msgid "&Add..."
 msgstr "&Tambah..."
 
-#: release_tracker.py:1750
+#: release_tracker.py:1823
 msgid "&Browse..."
 msgstr "&Jelajahi..."
 
-#: release_tracker.py:1535
-#: release_tracker.py:1598
+#: release_tracker.py:1545
+#: release_tracker.py:1608
 msgid "&Cancel"
 msgstr "&Batal"
 
-#: release_tracker.py:1720
+#: release_tracker.py:1793
 msgid "&Check now"
 msgstr "&Periksa sekarang"
 
@@ -37,63 +37,65 @@ msgstr "&Periksa sekarang"
 msgid "&Copy"
 msgstr "&Salin"
 
-#: release_tracker.py:1721
-#: release_tracker.py:2097
+#: release_tracker.py:1794
+#: release_tracker.py:2283
 msgid "&Details"
 msgstr "&Detail"
 
-#: release_tracker.py:1529
-#: release_tracker.py:1591
+#: release_tracker.py:1539
+#: release_tracker.py:1601
 msgid "&Display name:"
 msgstr "Nama &tampilan:"
 
-#: release_tracker.py:1661
-#: release_tracker.py:1677
+#: release_tracker.py:1702
+#: release_tracker.py:1718
+#: release_tracker.py:2157
 msgid "&Download"
 msgstr "&Unduh"
 
-#: release_tracker.py:1663
+#: release_tracker.py:1704
 msgid "&Download {size}"
 msgstr "&Unduh {size}"
 
-#: release_tracker.py:1718
-#: release_tracker.py:1965
+#: release_tracker.py:1791
+#: release_tracker.py:2110
 msgid "&Edit..."
 msgstr "&Sunting..."
 
-#: release_tracker.py:1731
+#: release_tracker.py:1804
 # keep-identical
 msgid "&Interval:"
 msgstr "&Interval:"
 
-#: release_tracker.py:1735
+#: release_tracker.py:1808
 msgid "&Notify:"
 msgstr "&Beritahu:"
 
-#: release_tracker.py:1722
-#: release_tracker.py:1967
-#: release_tracker.py:2098
+#: release_tracker.py:1795
+#: release_tracker.py:2112
+#: release_tracker.py:2284
 msgid "&Open page"
 msgstr "&Buka halaman"
 
-#: release_tracker.py:1719
+#: release_tracker.py:1792
 msgid "&Remove"
 msgstr "&Hapus"
 
-#: release_tracker.py:1597
+#: release_tracker.py:1607
 msgid "&Save"
 msgstr "&Simpan"
 
-#: release_tracker.py:1758
+#: release_tracker.py:1831
 # keep-identical
 msgid "&Token:"
 msgstr "&Token:"
 
-#: release_tracker.py:1109
-#: release_tracker.py:1429
-#: release_tracker.py:1916
-#: release_tracker.py:2076
-#: release_tracker.py:2143
+#: release_tracker.py:1116
+#: release_tracker.py:1439
+#: release_tracker.py:1735
+#: release_tracker.py:1746
+#: release_tracker.py:2055
+#: release_tracker.py:2262
 msgid "(pre-release)"
 msgstr "(pra-rilis)"
 
@@ -109,27 +111,37 @@ msgstr "...terpotong"
 msgid "1 hour"
 msgstr "1 jam"
 
+#: release_tracker.py:1683
+# keep-identical
+msgid "32-bit"
+msgstr "32-bit"
+
+#: release_tracker.py:1681
+# keep-identical
+msgid "64-bit"
+msgstr "64-bit"
+
 #: release_download.py:175
 msgid "A download is already in progress"
 msgstr "Unduhan sudah berjalan"
 
-#: release_tracker.py:1519
+#: release_tracker.py:1529
 msgid "Add"
 msgstr "Tambah"
 
-#: release_tracker.py:1859
+#: release_tracker.py:1993
 msgid "Added {name}"
 msgstr "Ditambahkan {name}"
 
-#: release_tracker.py:1999
+#: release_tracker.py:2180
 msgid "All seen"
 msgstr "Semua sudah dilihat"
 
-#: release_tracker.py:1260
+#: release_tracker.py:1270
 msgid "Already checking"
 msgstr "Sudah memeriksa"
 
-#: release_tracker.py:1853
+#: release_tracker.py:1987
 msgid "Already tracked"
 msgstr "Sudah dilacak"
 
@@ -137,7 +149,7 @@ msgstr "Sudah dilacak"
 msgid "Beep"
 msgstr "Bunyikan bip"
 
-#: release_tracker.py:1450
+#: release_tracker.py:1460
 msgid "Check failed: {reason}"
 msgstr "Pemeriksaan gagal: {reason}"
 
@@ -150,8 +162,8 @@ msgid "Checking releases..."
 msgstr "Memeriksa rilis..."
 
 #: dialogs.py:32
-#: release_tracker.py:1766
-#: release_tracker.py:2099
+#: release_tracker.py:1839
+#: release_tracker.py:2285
 msgid "Close"
 msgstr "Tutup"
 
@@ -159,45 +171,46 @@ msgstr "Tutup"
 msgid "Copied"
 msgstr "Disalin"
 
-#: release_tracker.py:1969
+#: release_tracker.py:2114
 msgid "Copy &URL"
 msgstr "Salin &URL"
 
-#: release_tracker.py:1666
-#: release_tracker.py:1678
+#: release_tracker.py:1707
+#: release_tracker.py:1719
+#: release_tracker.py:2159
 msgid "Copy download &URL"
 msgstr "Salin &URL unduhan"
 
-#: release_tracker.py:1687
+#: release_tracker.py:1728
 msgid "Copy repository &link"
 msgstr "Salin repositori &tautan"
 
-#: release_tracker.py:1647
+#: release_tracker.py:1657
 msgid "Could not copy"
 msgstr "Tidak dapat menyalin"
 
-#: release_tracker.py:1638
+#: release_tracker.py:1648
 msgid "Could not open the browser"
 msgstr "Tidak dapat membuka peramban"
 
-#: release_tracker.py:1525
+#: release_tracker.py:1535
 msgid "Developer or repository:"
 msgstr "Pengembang atau repositori:"
 
-#: release_tracker.py:1700
+#: release_tracker.py:1763
 msgid "Developers:"
 msgstr "Pengembang:"
 
-#: release_tracker.py:1857
-#: release_tracker.py:1875
+#: release_tracker.py:1991
+#: release_tracker.py:2009
 msgid "Display name updated"
 msgstr "Nama tampilan diperbarui"
 
-#: release_tracker.py:1746
+#: release_tracker.py:1819
 msgid "Download &folder:"
 msgstr "Unduh &folder:"
 
-#: release_tracker.py:1681
+#: release_tracker.py:1722
 msgid "Download &source (zip)"
 msgstr "Unduh &sumber (zip)"
 
@@ -218,7 +231,7 @@ msgstr "Unduh gagal: berkas terlalu besar"
 msgid "Download failed: the file was empty"
 msgstr "Unduh gagal: berkas kosong"
 
-#: release_tracker.py:2041
+#: release_tracker.py:2222
 msgid "Download folder"
 msgstr "Folder unduhan"
 
@@ -226,15 +239,19 @@ msgstr "Folder unduhan"
 msgid "Downloading {name}"
 msgstr "Mengunduh {name}"
 
-#: release_tracker.py:1587
+#: release_tracker.py:1597
 msgid "Edit"
 msgstr "Ubah"
 
-#: release_tracker.py:1457
+#: release_tracker.py:1467
 msgid "Failed: {failed}"
 msgstr "Gagal: {failed}"
 
-#: release_tracker.py:1441
+#: release_tracker.py:1775
+msgid "Files:"
+msgstr "Berkas:"
+
+#: release_tracker.py:1451
 msgid "Fork skipped: {names}"
 msgstr "Cabang dilewati: {names}"
 
@@ -246,15 +263,15 @@ msgstr "GithubTracker"
 msgid "HTTP {code}"
 msgstr "HTTP {code}"
 
-#: release_tracker.py:1723
+#: release_tracker.py:1796
 msgid "Mark all &seen"
 msgstr "Tandai semua &dilihat"
 
-#: release_tracker.py:1435
+#: release_tracker.py:1445
 msgid "New release: {releases}"
 msgstr "Rilis baru: {releases}"
 
-#: release_tracker.py:1439
+#: release_tracker.py:1449
 msgid "New repository: {names}"
 msgstr "Repositori baru: {names}"
 
@@ -262,32 +279,32 @@ msgstr "Repositori baru: {names}"
 msgid "No download address"
 msgstr "Tidak ada alamat unduhan"
 
-#: release_tracker.py:1455
+#: release_tracker.py:1465
 msgid "No new releases"
 msgstr "Tidak ada rilis baru"
 
-#: release_tracker.py:2146
+#: release_tracker.py:1749
 msgid "No release notes"
 msgstr "Tidak ada catatan rilis"
 
-#: release_tracker.py:2222
+#: release_tracker.py:2402
 msgid "No release notifications today"
 msgstr "Tidak ada pemberitahuan rilis hari ini"
 
-#: release_tracker.py:1910
+#: release_tracker.py:2049
 msgid "No releases yet"
 msgstr "Belum ada rilis"
 
-#: release_tracker.py:1905
+#: release_tracker.py:2039
 msgid "No repositories yet"
 msgstr "Belum ada repositori"
 
-#: release_tracker.py:1564
-#: release_tracker.py:2026
+#: release_tracker.py:1574
+#: release_tracker.py:2207
 msgid "Not valid"
 msgstr "Tidak valid"
 
-#: release_tracker.py:1257
+#: release_tracker.py:1267
 msgid "Nothing tracked"
 msgstr "Tidak ada yang dilacak"
 
@@ -296,23 +313,27 @@ msgstr "Tidak ada yang dilacak"
 msgid "Off"
 msgstr "Nonaktif"
 
-#: release_tracker.py:1683
+#: release_tracker.py:2146
+msgid "Open &release page"
+msgstr "Buka &halaman rilis"
+
+#: release_tracker.py:1724
 msgid "Open &repository"
 msgstr "Buka &repositori"
 
-#: release_tracker.py:1685
+#: release_tracker.py:1726
 msgid "Open releases &page"
 msgstr "Buka &halaman rilis"
 
-#: release_tracker.py:1887
+#: release_tracker.py:2021
 msgid "Part of a followed developer. Remove the developer."
 msgstr "Bagian dari pengembang yang diikuti. Hapus pengembang."
 
-#: release_tracker.py:1447
+#: release_tracker.py:1457
 msgid "Rate limit. Try after {time}"
 msgstr "Batas tarif. Coba setelah {time}"
 
-#: release_tracker.py:1693
+#: release_tracker.py:1754
 msgid "Release tracker"
 msgstr "Pelacak rilis"
 
@@ -324,15 +345,19 @@ msgstr "Pelacak rilis..."
 msgid "Release tracker: press once to open it, twice for the menu"
 msgstr "Pelacak rilis: tekan sekali untuk membukanya, dua kali untuk menu"
 
-#: release_tracker.py:2088
+#: release_tracker.py:2274
 msgid "Releases today, newest first:"
 msgstr "Rilis hari ini, terbaru di atas:"
 
-#: release_tracker.py:1893
+#: release_tracker.py:1771
+msgid "Releases:"
+msgstr "Rilis:"
+
+#: release_tracker.py:2027
 msgid "Removed {name}"
 msgstr "Menghapus {name}"
 
-#: release_tracker.py:2082
+#: release_tracker.py:2268
 msgid "Report today"
 msgstr "Laporan hari ini"
 
@@ -340,7 +365,7 @@ msgstr "Laporan hari ini"
 msgid "Report today..."
 msgstr "Laporan hari ini..."
 
-#: release_tracker.py:1704
+#: release_tracker.py:1767
 msgid "Repositories:"
 msgstr "Repositori:"
 
@@ -352,17 +377,17 @@ msgstr "Atur folder unduhan"
 msgid "Speech"
 msgstr "Ucapan"
 
-#: release_tracker.py:1512
-#: release_tracker.py:2211
-#: release_tracker.py:2256
+#: release_tracker.py:1522
+#: release_tracker.py:2391
+#: release_tracker.py:2436
 msgid "Tracker not running"
 msgstr "Pelacak tidak berjalan"
 
-#: release_tracker.py:1645
+#: release_tracker.py:1655
 msgid "URL copied"
 msgstr "URL disalin"
 
-#: release_tracker.py:2016
+#: release_tracker.py:2197
 msgid "Use a full path"
 msgstr "Gunakan jalur lengkap"
 
@@ -370,11 +395,11 @@ msgstr "Gunakan jalur lengkap"
 msgid "bad data"
 msgstr "data rusak"
 
-#: release_tracker.py:1111
+#: release_tracker.py:1121
 msgid "check failed: {reason}"
 msgstr "pemeriksaan gagal: {reason}"
 
-#: release_tracker.py:1069
+#: release_tracker.py:1076
 msgid "error: {reason}"
 msgstr "galat: {reason}"
 
@@ -382,8 +407,9 @@ msgstr "galat: {reason}"
 msgid "network error"
 msgstr "galat jaringan"
 
-#: release_tracker.py:1074
-#: release_tracker.py:1115
+#: release_tracker.py:1081
+#: release_tracker.py:1125
+#: release_tracker.py:1739
 msgid "new"
 msgstr "baru"
 
@@ -394,6 +420,10 @@ msgstr "tidak ditemukan"
 #: release_tracker.py:152
 msgid "rate limit"
 msgstr "batas laju"
+
+#: release_tracker.py:1119
+msgid "stable {tag}"
+msgstr "stabil {tag}"
 
 #: release_tracker.py:131
 msgid "{days} days"
@@ -407,18 +437,22 @@ msgstr "{hours} jam"
 msgid "{minutes} minutes"
 msgstr "{minutes} menit"
 
-#: release_tracker.py:1107
+#: release_tracker.py:1114
 msgid "{name} {tag}"
 msgstr "{name} {tag}"
 
-#: release_tracker.py:1101
+#: release_tracker.py:1108
 msgid "{name}, error: {reason}"
 msgstr "{name}, galat: {reason}"
 
-#: release_tracker.py:1105
+#: release_tracker.py:1112
 msgid "{name}, no releases"
 msgstr "{name}, tidak ada rilis"
 
-#: release_tracker.py:1102
+#: release_tracker.py:1917
+msgid "{name}, source code"
+msgstr "{name}, kode sumber"
+
+#: release_tracker.py:1109
 msgid "{name}, waiting"
 msgstr "{name}, menunggu"

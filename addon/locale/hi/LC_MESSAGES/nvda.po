@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GithubTracker 2026.12.0\n"
+"Project-Id-Version: GithubTracker 2027.1.0\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-12-15 13:43+0700\n"
+"POT-Creation-Date: 2026-12-15 17:34+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: Hindi\n"
@@ -12,24 +12,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: ChaiBot Addon\n"
 
-#: release_tracker.py:1534
+#: release_tracker.py:1544
 msgid "&Add"
 msgstr "&जोड़ें"
 
-#: release_tracker.py:1717
+#: release_tracker.py:1790
 msgid "&Add..."
 msgstr "&जोड़ें..."
 
-#: release_tracker.py:1750
+#: release_tracker.py:1823
 msgid "&Browse..."
 msgstr "&ब्राउज़..."
 
-#: release_tracker.py:1535
-#: release_tracker.py:1598
+#: release_tracker.py:1545
+#: release_tracker.py:1608
 msgid "&Cancel"
 msgstr "रद्द करें (&C)"
 
-#: release_tracker.py:1720
+#: release_tracker.py:1793
 msgid "&Check now"
 msgstr "&अभी जाँचें"
 
@@ -37,61 +37,63 @@ msgstr "&अभी जाँचें"
 msgid "&Copy"
 msgstr "&कॉपी"
 
-#: release_tracker.py:1721
-#: release_tracker.py:2097
+#: release_tracker.py:1794
+#: release_tracker.py:2283
 msgid "&Details"
 msgstr "&विवरण"
 
-#: release_tracker.py:1529
-#: release_tracker.py:1591
+#: release_tracker.py:1539
+#: release_tracker.py:1601
 msgid "&Display name:"
 msgstr "&प्रदर्शन नाम:"
 
-#: release_tracker.py:1661
-#: release_tracker.py:1677
+#: release_tracker.py:1702
+#: release_tracker.py:1718
+#: release_tracker.py:2157
 msgid "&Download"
 msgstr "डाउनलोड (&D)"
 
-#: release_tracker.py:1663
+#: release_tracker.py:1704
 msgid "&Download {size}"
 msgstr "{size} &डाउनलोड करें"
 
-#: release_tracker.py:1718
-#: release_tracker.py:1965
+#: release_tracker.py:1791
+#: release_tracker.py:2110
 msgid "&Edit..."
 msgstr "&संपादित करें..."
 
-#: release_tracker.py:1731
+#: release_tracker.py:1804
 msgid "&Interval:"
 msgstr "&अंतराल:"
 
-#: release_tracker.py:1735
+#: release_tracker.py:1808
 msgid "&Notify:"
 msgstr "&सूचियों में शामिल करें:"
 
-#: release_tracker.py:1722
-#: release_tracker.py:1967
-#: release_tracker.py:2098
+#: release_tracker.py:1795
+#: release_tracker.py:2112
+#: release_tracker.py:2284
 msgid "&Open page"
 msgstr "&पेज खोलें"
 
-#: release_tracker.py:1719
+#: release_tracker.py:1792
 msgid "&Remove"
 msgstr "हटाएं(&R)"
 
-#: release_tracker.py:1597
+#: release_tracker.py:1607
 msgid "&Save"
 msgstr "सहेजें (&S)"
 
-#: release_tracker.py:1758
+#: release_tracker.py:1831
 msgid "&Token:"
 msgstr "&टोकन:"
 
-#: release_tracker.py:1109
-#: release_tracker.py:1429
-#: release_tracker.py:1916
-#: release_tracker.py:2076
-#: release_tracker.py:2143
+#: release_tracker.py:1116
+#: release_tracker.py:1439
+#: release_tracker.py:1735
+#: release_tracker.py:1746
+#: release_tracker.py:2055
+#: release_tracker.py:2262
 msgid "(pre-release)"
 msgstr "(प्री-रिलीज़)"
 
@@ -107,27 +109,37 @@ msgstr "...काटा गया"
 msgid "1 hour"
 msgstr "1 घंटा"
 
+#: release_tracker.py:1683
+# keep-identical
+msgid "32-bit"
+msgstr "32-bit"
+
+#: release_tracker.py:1681
+# keep-identical
+msgid "64-bit"
+msgstr "64-bit"
+
 #: release_download.py:175
 msgid "A download is already in progress"
 msgstr "एक डाउनलोड पहले से प्रगति पर है"
 
-#: release_tracker.py:1519
+#: release_tracker.py:1529
 msgid "Add"
 msgstr "जोड़ें"
 
-#: release_tracker.py:1859
+#: release_tracker.py:1993
 msgid "Added {name}"
 msgstr "{name} जोड़ा गया"
 
-#: release_tracker.py:1999
+#: release_tracker.py:2180
 msgid "All seen"
 msgstr "सभी देखे गए"
 
-#: release_tracker.py:1260
+#: release_tracker.py:1270
 msgid "Already checking"
 msgstr "पहले से जाँच हो रही है"
 
-#: release_tracker.py:1853
+#: release_tracker.py:1987
 msgid "Already tracked"
 msgstr "पहले से ट्रैक किया गया"
 
@@ -135,7 +147,7 @@ msgstr "पहले से ट्रैक किया गया"
 msgid "Beep"
 msgstr "बीप"
 
-#: release_tracker.py:1450
+#: release_tracker.py:1460
 msgid "Check failed: {reason}"
 msgstr "जाँच विफल: {reason}"
 
@@ -148,8 +160,8 @@ msgid "Checking releases..."
 msgstr "रिलीज़ की जाँच हो रही है..."
 
 #: dialogs.py:32
-#: release_tracker.py:1766
-#: release_tracker.py:2099
+#: release_tracker.py:1839
+#: release_tracker.py:2285
 msgid "Close"
 msgstr "बंद करें"
 
@@ -157,45 +169,46 @@ msgstr "बंद करें"
 msgid "Copied"
 msgstr "कॉपी किया गया"
 
-#: release_tracker.py:1969
+#: release_tracker.py:2114
 msgid "Copy &URL"
 msgstr "यूआरएल कॉपी करें (&C)"
 
-#: release_tracker.py:1666
-#: release_tracker.py:1678
+#: release_tracker.py:1707
+#: release_tracker.py:1719
+#: release_tracker.py:2159
 msgid "Copy download &URL"
 msgstr "डाउनलोड &URL कॉपी करें"
 
-#: release_tracker.py:1687
+#: release_tracker.py:1728
 msgid "Copy repository &link"
 msgstr "रिपॉजिटरी कॉपी करें (&L)"
 
-#: release_tracker.py:1647
+#: release_tracker.py:1657
 msgid "Could not copy"
 msgstr "कॉपी नहीं कर सका"
 
-#: release_tracker.py:1638
+#: release_tracker.py:1648
 msgid "Could not open the browser"
 msgstr "ब्राउज़र नहीं खोला जा सका"
 
-#: release_tracker.py:1525
+#: release_tracker.py:1535
 msgid "Developer or repository:"
 msgstr "डेवलपर या रिपॉजिटरी:"
 
-#: release_tracker.py:1700
+#: release_tracker.py:1763
 msgid "Developers:"
 msgstr "डेवलपर्स:"
 
-#: release_tracker.py:1857
-#: release_tracker.py:1875
+#: release_tracker.py:1991
+#: release_tracker.py:2009
 msgid "Display name updated"
 msgstr "डिस्प्ले नाम अपडेट किया गया"
 
-#: release_tracker.py:1746
+#: release_tracker.py:1819
 msgid "Download &folder:"
 msgstr "डाउनलोड फ़ोल्डर (&F):"
 
-#: release_tracker.py:1681
+#: release_tracker.py:1722
 msgid "Download &source (zip)"
 msgstr "सोर्स डाउनलोड करें (zip) (&S)"
 
@@ -216,7 +229,7 @@ msgstr "डाउनलोड विफल: फ़ाइल बहुत बड�
 msgid "Download failed: the file was empty"
 msgstr "डाउनलोड विफल: फ़ाइल खाली थी"
 
-#: release_tracker.py:2041
+#: release_tracker.py:2222
 msgid "Download folder"
 msgstr "डाउनलोड फ़ोल्डर"
 
@@ -224,15 +237,19 @@ msgstr "डाउनलोड फ़ोल्डर"
 msgid "Downloading {name}"
 msgstr "{name} डाउनलोड हो रहा है"
 
-#: release_tracker.py:1587
+#: release_tracker.py:1597
 msgid "Edit"
 msgstr "संपादित करें"
 
-#: release_tracker.py:1457
+#: release_tracker.py:1467
 msgid "Failed: {failed}"
 msgstr "विफल: {failed}"
 
-#: release_tracker.py:1441
+#: release_tracker.py:1775
+msgid "Files:"
+msgstr "फ़ाइलें:"
+
+#: release_tracker.py:1451
 msgid "Fork skipped: {names}"
 msgstr "फ़ॉर्क छोड़ दिया गया: {names}"
 
@@ -244,15 +261,15 @@ msgstr "GithubTracker"
 msgid "HTTP {code}"
 msgstr "HTTP {code}"
 
-#: release_tracker.py:1723
+#: release_tracker.py:1796
 msgid "Mark all &seen"
 msgstr "सभी को देखा गया के रूप में चिह्नित करें (&S)"
 
-#: release_tracker.py:1435
+#: release_tracker.py:1445
 msgid "New release: {releases}"
 msgstr "नया रिलीज़: {releases}"
 
-#: release_tracker.py:1439
+#: release_tracker.py:1449
 msgid "New repository: {names}"
 msgstr "नई रिपॉजिटरी: {names}"
 
@@ -260,32 +277,32 @@ msgstr "नई रिपॉजिटरी: {names}"
 msgid "No download address"
 msgstr "कोई डाउनलोड पता नहीं"
 
-#: release_tracker.py:1455
+#: release_tracker.py:1465
 msgid "No new releases"
 msgstr "कोई नया रिलीज़ नहीं"
 
-#: release_tracker.py:2146
+#: release_tracker.py:1749
 msgid "No release notes"
 msgstr "कोई रिलीज़ नोट्स नहीं"
 
-#: release_tracker.py:2222
+#: release_tracker.py:2402
 msgid "No release notifications today"
 msgstr "आज कोई रिलीज़ सूचनाएँ नहीं"
 
-#: release_tracker.py:1910
+#: release_tracker.py:2049
 msgid "No releases yet"
 msgstr "अभी तक कोई रिलीज़ नहीं"
 
-#: release_tracker.py:1905
+#: release_tracker.py:2039
 msgid "No repositories yet"
 msgstr "अभी तक कोई रिपॉजिटरी नहीं"
 
-#: release_tracker.py:1564
-#: release_tracker.py:2026
+#: release_tracker.py:1574
+#: release_tracker.py:2207
 msgid "Not valid"
 msgstr "अमान्य"
 
-#: release_tracker.py:1257
+#: release_tracker.py:1267
 msgid "Nothing tracked"
 msgstr "कुछ भी ट्रैक नहीं किया जा रहा"
 
@@ -294,23 +311,27 @@ msgstr "कुछ भी ट्रैक नहीं किया जा रह
 msgid "Off"
 msgstr "बंद"
 
-#: release_tracker.py:1683
+#: release_tracker.py:2146
+msgid "Open &release page"
+msgstr "रिलीज़ पृष्ठ खोलें(&R)"
+
+#: release_tracker.py:1724
 msgid "Open &repository"
 msgstr "रिपॉजिटरी खोलें (&r)"
 
-#: release_tracker.py:1685
+#: release_tracker.py:1726
 msgid "Open releases &page"
 msgstr "रिलीज़ पेज खोलें (&p)"
 
-#: release_tracker.py:1887
+#: release_tracker.py:2021
 msgid "Part of a followed developer. Remove the developer."
 msgstr "फ़ॉलो किए गए डेवलपर का हिस्सा। डेवलपर को हटाएँ।"
 
-#: release_tracker.py:1447
+#: release_tracker.py:1457
 msgid "Rate limit. Try after {time}"
 msgstr "दर सीमा। {time} के बाद प्रयास करें"
 
-#: release_tracker.py:1693
+#: release_tracker.py:1754
 msgid "Release tracker"
 msgstr "रिलीज़ ट्रैकर"
 
@@ -322,15 +343,19 @@ msgstr "रिलीज़ ट्रैकर..."
 msgid "Release tracker: press once to open it, twice for the menu"
 msgstr "रिलीज़ ट्रैकर: इसे खोलने के लिए एक बार दबाएँ, मेनू के लिए दो बार"
 
-#: release_tracker.py:2088
+#: release_tracker.py:2274
 msgid "Releases today, newest first:"
 msgstr "आज के रिलीज़, सबसे नए पहले:"
 
-#: release_tracker.py:1893
+#: release_tracker.py:1771
+msgid "Releases:"
+msgstr "रिलीज़:"
+
+#: release_tracker.py:2027
 msgid "Removed {name}"
 msgstr "{name} को हटाया गया"
 
-#: release_tracker.py:2082
+#: release_tracker.py:2268
 msgid "Report today"
 msgstr "आज की रिपोर्ट"
 
@@ -338,7 +363,7 @@ msgstr "आज की रिपोर्ट"
 msgid "Report today..."
 msgstr "आज की रिपोर्ट..."
 
-#: release_tracker.py:1704
+#: release_tracker.py:1767
 msgid "Repositories:"
 msgstr "रिपॉजिटरी:"
 
@@ -350,17 +375,17 @@ msgstr "डाउनलोड फ़ोल्डर सेट करें"
 msgid "Speech"
 msgstr "स्पीच"
 
-#: release_tracker.py:1512
-#: release_tracker.py:2211
-#: release_tracker.py:2256
+#: release_tracker.py:1522
+#: release_tracker.py:2391
+#: release_tracker.py:2436
 msgid "Tracker not running"
 msgstr "ट्रैकर नहीं चल रहा है"
 
-#: release_tracker.py:1645
+#: release_tracker.py:1655
 msgid "URL copied"
 msgstr "यूआरएल कॉपी किया गया"
 
-#: release_tracker.py:2016
+#: release_tracker.py:2197
 msgid "Use a full path"
 msgstr "पूर्ण पथ का उपयोग करें"
 
@@ -368,11 +393,11 @@ msgstr "पूर्ण पथ का उपयोग करें"
 msgid "bad data"
 msgstr "खराब डेटा"
 
-#: release_tracker.py:1111
+#: release_tracker.py:1121
 msgid "check failed: {reason}"
 msgstr "जाँच विफल: {reason}"
 
-#: release_tracker.py:1069
+#: release_tracker.py:1076
 msgid "error: {reason}"
 msgstr "त्रुटि: {reason}"
 
@@ -380,8 +405,9 @@ msgstr "त्रुटि: {reason}"
 msgid "network error"
 msgstr "नेटवर्क त्रुटि"
 
-#: release_tracker.py:1074
-#: release_tracker.py:1115
+#: release_tracker.py:1081
+#: release_tracker.py:1125
+#: release_tracker.py:1739
 msgid "new"
 msgstr "नया"
 
@@ -392,6 +418,10 @@ msgstr "नहीं मिला"
 #: release_tracker.py:152
 msgid "rate limit"
 msgstr "दर सीमा"
+
+#: release_tracker.py:1119
+msgid "stable {tag}"
+msgstr "स्थिर {tag}"
 
 #: release_tracker.py:131
 msgid "{days} days"
@@ -405,18 +435,22 @@ msgstr "{hours} घंटे"
 msgid "{minutes} minutes"
 msgstr "{minutes} मिनट"
 
-#: release_tracker.py:1107
+#: release_tracker.py:1114
 msgid "{name} {tag}"
 msgstr "{name} {tag}"
 
-#: release_tracker.py:1101
+#: release_tracker.py:1108
 msgid "{name}, error: {reason}"
 msgstr "{name}, त्रुटि: {reason}"
 
-#: release_tracker.py:1105
+#: release_tracker.py:1112
 msgid "{name}, no releases"
 msgstr "{name}, कोई रिलीज़ नहीं"
 
-#: release_tracker.py:1102
+#: release_tracker.py:1917
+msgid "{name}, source code"
+msgstr "{name}, स्रोत कोड"
+
+#: release_tracker.py:1109
 msgid "{name}, waiting"
 msgstr "{name}, प्रतीक्षा कर रहा है"

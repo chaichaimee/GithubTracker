@@ -2,7 +2,7 @@
 
 # GithubTracker
 
-Never miss a new release from the developers you follow on GitHub.
+Follow the releases of other developers on GitHub, get notified the moment something new appears, and download it without leaving NVDA.
 
 **author:** chai chaimee
 
@@ -10,178 +10,163 @@ Never miss a new release from the developers you follow on GitHub.
 
 ## Introduction
 
-GithubTracker keeps an eye on GitHub for you. Add the developers or the individual repositories you care about, and the add-on checks them in the background and tells you as soon as a new release appears. You can then read the release notes, open the release page, or download the release file straight to your computer, all from simple, keyboard-friendly lists and menus.
+GithubTracker watches the developers and repositories you choose on GitHub and tells you when a new release is published. Instead of visiting GitHub again and again, you keep one list inside NVDA and let the add-on do the checking in the background.
 
-It is built for people who follow add-on authors and other developers: instead of visiting each repository to see whether something new was published, the tracker brings the news to you, marks what is new, and keeps a daily report of every release it announced.
+When a new release appears you can read its release notes, open its page, and download the add-on package or archive straight into your Downloads folder, all with the keyboard and with clear spoken feedback.
 
 ## Hot Keys
 
 **Alt+Windows+G**
 
-- Single Tap : Open the Release tracker window (if the menu is open, close it)
-- Double Tap : Open the GithubTracker menu
-
-The gesture can be changed in NVDA's Input Gestures dialog, under the GithubTracker category.
+- Single Tap : Open the Release Tracker window
+- Double Tap : Open the quick Menu
 
 ## Features
 
-### The GithubTracker Menu
+### Following Developers and Repositories
 
-A small floating menu opens on Double Tap. Use **Up Arrow** and **Down Arrow** to move (the selection wraps from the last item to the first, and back), **Enter** to run the selected item, and **Escape** to close it. The menu also closes by itself after 20 seconds without a key press, and when you switch to another window. After a choice, you return to the window you were working in.
+You can follow a whole developer or a single repository. When you follow a developer, GithubTracker lists all of that developer's own repositories and watches every one of them. Forks and archived repositories are left out. When the developer publishes a brand new repository, you are told about it.
 
-The menu contains three items:
+The Add box accepts a full GitHub address, the form owner/name, or just the owner name. For example, github.com/chaichaimee follows a developer, while chaichaimee/GithubTracker follows one repository.
 
-1. **Release tracker...** opens the main Release tracker window.
-2. **Report today...** opens the list of releases that were announced today.
-3. **Check new releases now** checks everything you track immediately and says "Checking releases..." while it starts.
+A repository you add by name that turns out to be a fork is skipped, and you hear that the fork was skipped.
+
+To add a developer or a repository:
+
+1. Press Alt+Windows+G once to open the Release Tracker window.
+2. Press Alt+A to choose Add.
+3. In the Developer or repository box, type the address or the name.
+4. The Display name box fills itself with the owner name. Type another name there if you prefer a friendlier title.
+5. Press Enter. If the text is not a valid address or name, you hear Not valid and stay in the box.
+6. You hear Added followed by the name, and a check of the new entry starts at once.
+
+If the entry is already in your list you hear Already tracked. If only the display name was different, you hear Display name updated.
 
 ### The Release Tracker Window
 
-This is the main window. It has two lists: **Developers** and **Repositories**. The Repositories list always shows the repositories of the developer selected in the Developers list.
+The window holds four lists that follow each other. Moving through one list updates the next one.
 
-Each row is read in plain words:
+- Developers: every developer or owner you follow, shown by display name.
+- Repositories: the repositories of the selected developer, each with its newest release tag. A pre-release is marked (pre-release) and the latest stable tag is added after it. A repository that has no release yet says no releases, and one that is not checked yet says waiting. A problem is shown as error with the reason.
+- Releases: the recent releases of the selected repository, newest first, with the tag, the (pre-release) mark, and the publication date.
+- Files: the downloadable files of the selected release, each with its size and, when the file name tells it, the system such as Windows 64-bit, 32-bit or ARM64. The last item is always the source code zip of that release.
 
-- A developer row shows the display name, for example "Chai Chaimee, new".
-- A repository row shows the repository name and the tag of its latest release, for example "GithubTracker 1.2.0".
-- "(pre-release)" is added when the latest release is a pre-release. The latest release is the newest one that is not a pre-release; if there is none, the newest release.
-- "new" is added when there is a release (or, for a followed developer, a repository) you have not looked at yet.
-- "waiting" means the repository has not been checked yet. "no releases" means it has none.
-- "error: ..." or "check failed: ..." gives the reason when GitHub could not be asked: not found, network error, rate limit, bad data, or an HTTP code.
+Below the lists you find these buttons: Add, Edit, Remove, Check now, Details, Open page and Mark all seen. After them come the Interval, Notify, Download folder and Token settings, and the Close button.
 
-Developers whose name is marked "new" come first. Other developers follow in alphabetical order of their display names. In the Repositories list, repositories with a new release come first and the rest keep their order.
+Keys inside the window:
 
-Keyboard use:
+- Enter on the Developers list moves to the Repositories list.
+- Enter on the Repositories list or the Releases list opens the Details window.
+- Enter on the Files list downloads the selected file.
+- Escape closes the window.
 
-- **Enter** on a developer moves to that developer's repositories (or opens Details when there are none).
-- **Enter** on a repository opens its Details.
-- **Escape** closes the window.
-- The context menu key or a right click opens a menu for the selected row (see "Context Menus").
+### New Release Markers
 
-The buttons are: **Add...** (Alt+A), **Edit...** (Alt+E), **Remove** (Alt+R), **Check now** (Alt+C), **Details** (Alt+D), **Open page** (Alt+O), **Mark all seen** (Alt+S) and **Close**.
+Developers and repositories that have something you have not looked at yet carry the word new at the end of their line. Those items always come first in the Developers and Repositories lists. If several items are new, they stay in their usual order, followed by the items that are not new.
 
-### Adding a Developer or a Repository
+The marker is cleared for a repository when you open its Details or its page. Mark all seen clears every marker at once and announces All seen.
 
-You can follow a whole developer, which tracks all of that developer's own repositories (forks and archived repositories are left out), or follow a single repository.
+### Automatic Checking
 
-Step by step:
+GithubTracker checks GitHub in the background. The Interval choice offers Off, 15 minutes, 30 minutes, 1 hour, 2 hours, 4 hours, 12 hours, 24 hours and 7 days. The default is 1 hour. With Off, nothing is checked until you use Check now.
 
-1. In the Release tracker window, press **Alt+A** (Add...).
-2. In "Developer or repository", type or paste what you want to follow. These forms are accepted: **chaichaimee**, **chaichaimee/GithubTracker**, **https://github.com/chaichaimee** and **https://github.com/chaichaimee/GithubTracker**.
-3. The "Display name" box fills itself with the name already used for that developer, or the developer's account name. Type your own name there if you prefer; once you do, it is no longer filled automatically.
-4. Press **Enter** or the Add button. If the text is not a valid developer or repository, you hear "Not valid" and stay in the box.
-5. You hear "Added" followed by the name, and a check starts at once.
+The first background check runs shortly after NVDA starts. To save requests, a repository that has had no release for a long time is asked less often than an active one. A repository with a release in the last 30 days is asked on every check, one that is quieter is asked about every 6 hours, and one that has been silent for about half a year is asked about once a day. Check now always asks every repository.
 
-If you add something that is already tracked, you hear "Already tracked". If only the display name changed, you hear "Display name updated". A repository you add by name is looked at once, and if it turns out to be a fork it is dropped and reported as "Fork skipped".
+If GitHub says you have made too many requests, checking pauses and you hear Rate limit followed by the time after which you can try again.
 
-The first check of a new developer or repository only learns what already exists. Releases and repositories found at that first check are not announced as new.
+### Notifications
 
-### Display Names
+The Notify choice decides how you are told about new releases found by a background check:
 
-Every developer is shown with a display name of up to 60 characters. To change it, select the developer and press **Alt+E** (Edit...), type the new name and press **Enter**. Leaving the box empty, or typing the account name itself, goes back to the account name.
-
-### Reading Release Notes
-
-Step by step:
-
-1. Select a repository in the Repositories list.
-2. Press **Enter** or **Alt+D** (Details).
-3. A read-only window opens with the latest releases of that repository, up to five. Each shows the tag, "(pre-release)" when it applies, the publication date, and the release notes (the first 700 characters).
-4. Press the **Copy** button to place the whole text on the clipboard, or **Escape** to close.
-5. The repository is now marked as seen and its "new" mark disappears.
-
-Details on a developer shows the list of that developer's repositories instead. If a repository has no releases you hear "No releases yet".
-
-### Opening Pages and Marking Releases as Seen
-
-**Open page** (Alt+O) opens GitHub in your browser: for a developer, the developer's profile; for a repository, the page of its latest release (or its releases page when there is none yet). Opening a repository's page marks it as seen.
-
-**Mark all seen** (Alt+S) clears every "new" mark at once and says "All seen".
-
-### Automatic Checks and Notifications
-
-While NVDA runs, the add-on checks your list in the background. The first background check happens 45 seconds after NVDA starts. Two settings at the bottom of the window control this:
-
-- **Interval** (Alt+I): how often to check. The choices are Off, 15 minutes, 30 minutes, 1 hour, 2 hours, 4 hours, 12 hours, 24 hours and 7 days. The default is 1 hour. With Off, no background checks happen, but you can still check by hand.
-- **Notify** (Alt+N): how a new release is announced. **Speech** (the default) plays a short beep and then speaks, for example "New release: chaichaimee/GithubTracker 1.2.0". **Beep** plays two short beeps only. **Off** stays silent; the "new" marks still appear in the lists.
-
-A new repository from a developer you follow is announced as "New repository", followed by its name.
-
-To save requests, repositories that have been quiet for a long time are asked less often in the background: a repository whose latest release is older than 30 days is asked every 6 hours, and one older than 180 days, or with no releases, every 24 hours. Repositories with a recent release are asked at every check. **Check now** always asks every repository.
+- Speech: a short beep, then a spoken message such as New release: chaichaimee/GithubTracker 2027.1.0. New repositories and skipped forks are announced the same way.
+- Beep: two short rising beeps and nothing is spoken.
+- Off: no sound. The new markers still appear in the lists.
 
 ### Check Now
 
-Press **Alt+C** in the window, or choose "Check new releases now" from the menu, to check everything immediately. A soft progress beep repeats while the check runs. When it ends you hear one summary, for example:
+Use the Check now button, or Check new releases now in the quick menu, to look for news immediately.
 
-- "New release: ..." followed by each new release, "New repository: ..." and "Fork skipped: ...".
-- "No new releases" when nothing is new.
-- "Rate limit. Try after" and a time, when GitHub asked the add-on to wait. Background checks pause until then.
-- "Check failed" with the reason, or "Failed" with a count, when some checks could not be done.
+1. Start the check. While it works you hear a soft beep every couple of seconds.
+2. When it ends, the result is spoken. It lists new releases, new repositories and skipped forks.
+3. If nothing is new, you hear No new releases. A problem is spoken as well, for example Check failed with the reason, or the rate limit time.
 
-If nothing is tracked you hear "Nothing tracked", and if a check is already running you hear "Already checking".
+If nothing is followed you hear Nothing tracked. If a check is already running you hear Already checking.
 
-### Report Today
+### Release Details
 
-Choose "Report today..." from the menu to see every release that was announced today, newest first. Each row reads like "chaichaimee/GithubTracker 1.2.0, 14:35". The add-on remembers the last 50 announced releases. If nothing was announced today you hear "No release notifications today".
+Details opens a read-only window with the text of the selection. It has a Copy button that copies everything to the clipboard and a Close button. Escape closes it.
 
-In the report, **Enter** or **Details** shows the release notes and **Open page** opens the release on GitHub. The context menu offers the same download and link items as the tracker window. The list refreshes by itself after each check.
+- On a developer: the list of that developer's repositories with their status.
+- On a repository: its recent releases with tag, date and release notes.
+- On a release or a file: the notes of that release. If the author wrote none, you read No release notes.
+
+Very long release notes are shortened. Opening Details clears the new marker of that repository.
+
+### Downloading Releases
+
+GithubTracker offers the add-on packages (.nvda-addon) and zip archives that the developer uploaded to a release, and also the source code zip of the release tag.
+
+To download a release:
+
+1. Select the repository in the Repositories list to take its latest release, or select a release in the Releases list.
+2. Open the context menu with the Applications key or a right click.
+3. Choose Download. When the release has one file, the menu shows its size. When it has several files, Download opens a submenu that lists every file with its size and system, and you pick the one you need.
+4. You hear Downloading followed by the name. The download runs in the background, so you can keep working.
+5. A beep tells you that the file is saved. If something goes wrong you hear a message such as Download failed.
+
+On the Files list you can also press Enter to download the selected file, or open its context menu for Download and Copy download URL.
+
+Files are saved in the Download folder you set in the window. When the box is empty, the Downloads folder of Windows is used. Use Browse to choose a folder, or type a full path. A path that is not complete is refused with Use a full path.
+
+Only one download runs at a time, and you hear A download is already in progress if you start another. Downloads come only from github.com. When GitHub provides a checksum, the saved file is verified against it, and files that are empty, too large or do not match are rejected.
 
 ### Context Menus
 
-Press the context menu key (or right click) on a row:
+Every list has a context menu, opened with the Applications key or a right click. The items depend on what is selected.
 
-**On a developer:** Edit..., Open page, Copy URL.
+- Developer: Edit, Open page, and Copy URL.
+- Repository: Download, Copy download URL, Download source (zip), Open repository, Open releases page, and Copy repository link.
+- Release: Open release page, followed by the same items as a repository for that release.
+- File: Download and Copy download URL.
 
-**On a repository, and on a release in Report today:**
+Open page, Open repository and Open releases page show the page in your web browser. Copy items put the address on the clipboard and you hear URL copied.
 
-- **Download**: saves the release file. When the release has one file, the item shows its size, for example "Download 1.56 MB". When it has several files, Download opens a list of the files, each with its size.
-- **Copy download URL**: copies the address of the file (also a list when there are several files).
-- **Download source (zip)**: saves the source code of that release as a zip file.
-- **Open repository**, **Open releases page** and **Copy repository link**.
+### Editing and Removing Entries
 
-Add-on packages (.nvda-addon) are listed first, then zip files, up to 12 files for each release.
+Edit changes the display name of the selected developer. Leave the name empty to go back to the owner name.
 
-### Downloading a Release
+Remove deletes the selected entry and announces Removed with the name. Removing a developer also removes every repository listed under that name. A repository that came from a followed developer cannot be removed by itself. You hear Part of a followed developer. Remove the developer.
 
-Step by step:
+### Report Today
 
-1. Select a repository (or a release in Report today) and open its context menu.
-2. Choose **Download**, and when there are several files, choose the file you want.
-3. You hear "Downloading" followed by the name. The download runs in the background, so you can keep working.
-4. When it finishes, you hear a short beep and the file is in your download folder.
+Report today lists the release notifications you received today, newest first. Each line shows the repository, the tag and the time. GithubTracker remembers the last 50 notifications.
 
-The file is first written under a temporary name and renamed only when it is complete. Files larger than 256 MB are refused. When GitHub provides a checksum for the file, the add-on verifies it and refuses a file that does not match. Only one download runs at a time ("A download is already in progress"). Messages you may hear: "Download failed", "Download failed: the file is too large", "Download failed: the file was empty" and "Download failed: the file does not match its checksum".
+1. Press Alt+Windows+G twice to open the quick menu.
+2. Choose Report today.
+3. Move through the list. Press Enter or choose Details to read the release notes, or choose Open page to see the release on GitHub.
+4. Open the context menu on a line to download the files of that release.
 
-### Download Folder
+If there were no notifications today you hear No release notifications today. The report updates by itself when a new check finishes.
 
-The **Download folder** box (Alt+F) sets where files are saved. It must be a full path, otherwise you hear "Use a full path". Press **Browse...** (Alt+B) to pick a folder instead of typing. Leave the box empty to use the Windows Downloads folder. If Windows cannot tell where that is, you hear "Set a download folder".
+### The Quick Menu
+
+A double tap of Alt+Windows+G opens a small menu in the middle of the screen. It has three items: Release tracker, Report today and Check new releases now.
+
+- Up and Down Arrow move through the items and wrap around at both ends.
+- Enter runs the selected item. Choosing Check new releases now announces Checking releases.
+- Escape closes the menu.
+- The menu closes by itself if you leave it idle for about 20 seconds or switch to another window.
+- A single tap of Alt+Windows+G while the menu is open also closes it.
+
+When the menu closes, focus returns to the window you were using.
 
 ### GitHub Token
 
-The optional **Token** box (Alt+T) holds a GitHub access token. Its text is hidden. When a token is set, it is sent with the requests to the GitHub API, and only to the GitHub API. An empty box removes the token. If the text does not look like a token you hear "Not valid" and the saved value is shown again.
+The Token box accepts an optional GitHub access token. It is hidden while you type and is used whenever GithubTracker contacts GitHub. A text that does not look like a token is refused with Not valid, and the saved token is shown again. Leave the box empty to work without a token.
 
-### Removing
+### Settings Are Saved for You
 
-Select a row and press **Alt+R** (Remove).
-
-- On a developer: the developer and every repository listed under that name stop being tracked.
-- On a repository you added by name: that repository stops being tracked.
-- On a repository that comes from a followed developer: you hear "Part of a followed developer. Remove the developer." Remove the developer to stop tracking it.
-
-You hear "Removed" followed by the name.
-
-### Network Usage
-
-GithubTracker connects to the internet to do its job. It contacts only GitHub:
-
-- **api.github.com** to read the list of a developer's repositories and the releases of each repository.
-- **github.com** to download a release file or a source zip, only when you choose Download.
-- Your browser opens GitHub pages only when you choose Open page or Open repository.
-
-If you enter a token, it is sent only to the GitHub API. Nothing is sent to anyone else.
-
-### Where Your Data Is Kept
-
-Your list, settings and notification history are stored on your computer, in NVDA's configuration folder under ChaiChaimee\GithubTracker. Each developer has its own file in the Developers folder there. Your settings are saved when you change them and when NVDA closes.
+Your followed developers and repositories, display names, interval, notification mode, download folder and token are saved automatically. They are kept when you restart NVDA, so you never need to set things up twice.
 
 ## Support Me
 

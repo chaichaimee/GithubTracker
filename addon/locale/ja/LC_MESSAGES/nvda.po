@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GithubTracker 2026.12.0\n"
+"Project-Id-Version: GithubTracker 2027.1.0\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-12-15 13:43+0700\n"
+"POT-Creation-Date: 2026-12-15 17:34+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: Japanese\n"
@@ -12,24 +12,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: ChaiBot Addon\n"
 
-#: release_tracker.py:1534
+#: release_tracker.py:1544
 msgid "&Add"
 msgstr "&追加"
 
-#: release_tracker.py:1717
+#: release_tracker.py:1790
 msgid "&Add..."
 msgstr "追加(&A)..."
 
-#: release_tracker.py:1750
+#: release_tracker.py:1823
 msgid "&Browse..."
 msgstr "参照(&B)..."
 
-#: release_tracker.py:1535
-#: release_tracker.py:1598
+#: release_tracker.py:1545
+#: release_tracker.py:1608
 msgid "&Cancel"
 msgstr "キャンセル(&C)"
 
-#: release_tracker.py:1720
+#: release_tracker.py:1793
 msgid "&Check now"
 msgstr "今すぐ確認(&C)"
 
@@ -37,61 +37,63 @@ msgstr "今すぐ確認(&C)"
 msgid "&Copy"
 msgstr "コピー(&C)"
 
-#: release_tracker.py:1721
-#: release_tracker.py:2097
+#: release_tracker.py:1794
+#: release_tracker.py:2283
 msgid "&Details"
 msgstr "詳細(&D)"
 
-#: release_tracker.py:1529
-#: release_tracker.py:1591
+#: release_tracker.py:1539
+#: release_tracker.py:1601
 msgid "&Display name:"
 msgstr "表示名(&D):"
 
-#: release_tracker.py:1661
-#: release_tracker.py:1677
+#: release_tracker.py:1702
+#: release_tracker.py:1718
+#: release_tracker.py:2157
 msgid "&Download"
 msgstr "ダウンロード(&D)"
 
-#: release_tracker.py:1663
+#: release_tracker.py:1704
 msgid "&Download {size}"
 msgstr "{size} をダウンロード(&D)"
 
-#: release_tracker.py:1718
-#: release_tracker.py:1965
+#: release_tracker.py:1791
+#: release_tracker.py:2110
 msgid "&Edit..."
 msgstr "編集(&E)..."
 
-#: release_tracker.py:1731
+#: release_tracker.py:1804
 msgid "&Interval:"
 msgstr "間隔(&I):"
 
-#: release_tracker.py:1735
+#: release_tracker.py:1808
 msgid "&Notify:"
 msgstr "通知(&N):"
 
-#: release_tracker.py:1722
-#: release_tracker.py:1967
-#: release_tracker.py:2098
+#: release_tracker.py:1795
+#: release_tracker.py:2112
+#: release_tracker.py:2284
 msgid "&Open page"
 msgstr "ページを開く(&O)"
 
-#: release_tracker.py:1719
+#: release_tracker.py:1792
 msgid "&Remove"
 msgstr "削除(&R)"
 
-#: release_tracker.py:1597
+#: release_tracker.py:1607
 msgid "&Save"
 msgstr "保存(&S)"
 
-#: release_tracker.py:1758
+#: release_tracker.py:1831
 msgid "&Token:"
 msgstr "トークン(&T):"
 
-#: release_tracker.py:1109
-#: release_tracker.py:1429
-#: release_tracker.py:1916
-#: release_tracker.py:2076
-#: release_tracker.py:2143
+#: release_tracker.py:1116
+#: release_tracker.py:1439
+#: release_tracker.py:1735
+#: release_tracker.py:1746
+#: release_tracker.py:2055
+#: release_tracker.py:2262
 msgid "(pre-release)"
 msgstr "(プレリリース)"
 
@@ -107,27 +109,35 @@ msgstr "...省略されました"
 msgid "1 hour"
 msgstr "1時間"
 
+#: release_tracker.py:1683
+msgid "32-bit"
+msgstr "32ビット"
+
+#: release_tracker.py:1681
+msgid "64-bit"
+msgstr "64ビット"
+
 #: release_download.py:175
 msgid "A download is already in progress"
 msgstr "ダウンロードはすでに進行中です"
 
-#: release_tracker.py:1519
+#: release_tracker.py:1529
 msgid "Add"
 msgstr "追加"
 
-#: release_tracker.py:1859
+#: release_tracker.py:1993
 msgid "Added {name}"
 msgstr "{name} を追加しました"
 
-#: release_tracker.py:1999
+#: release_tracker.py:2180
 msgid "All seen"
 msgstr "すべて既読"
 
-#: release_tracker.py:1260
+#: release_tracker.py:1270
 msgid "Already checking"
 msgstr "すでに確認中です"
 
-#: release_tracker.py:1853
+#: release_tracker.py:1987
 msgid "Already tracked"
 msgstr "すでに追跡されています"
 
@@ -135,7 +145,7 @@ msgstr "すでに追跡されています"
 msgid "Beep"
 msgstr "ビープ音"
 
-#: release_tracker.py:1450
+#: release_tracker.py:1460
 msgid "Check failed: {reason}"
 msgstr "確認に失敗しました: {reason}"
 
@@ -148,8 +158,8 @@ msgid "Checking releases..."
 msgstr "リリースを確認しています..."
 
 #: dialogs.py:32
-#: release_tracker.py:1766
-#: release_tracker.py:2099
+#: release_tracker.py:1839
+#: release_tracker.py:2285
 msgid "Close"
 msgstr "閉じる"
 
@@ -157,45 +167,46 @@ msgstr "閉じる"
 msgid "Copied"
 msgstr "コピーしました"
 
-#: release_tracker.py:1969
+#: release_tracker.py:2114
 msgid "Copy &URL"
 msgstr "URLをコピー(&U)"
 
-#: release_tracker.py:1666
-#: release_tracker.py:1678
+#: release_tracker.py:1707
+#: release_tracker.py:1719
+#: release_tracker.py:2159
 msgid "Copy download &URL"
 msgstr "ダウンロードURLをコピー(&U)"
 
-#: release_tracker.py:1687
+#: release_tracker.py:1728
 msgid "Copy repository &link"
 msgstr "リポジトリをコピー(&L)"
 
-#: release_tracker.py:1647
+#: release_tracker.py:1657
 msgid "Could not copy"
 msgstr "コピーできませんでした"
 
-#: release_tracker.py:1638
+#: release_tracker.py:1648
 msgid "Could not open the browser"
 msgstr "ブラウザーを開けませんでした"
 
-#: release_tracker.py:1525
+#: release_tracker.py:1535
 msgid "Developer or repository:"
 msgstr "開発者またはリポジトリ:"
 
-#: release_tracker.py:1700
+#: release_tracker.py:1763
 msgid "Developers:"
 msgstr "開発者:"
 
-#: release_tracker.py:1857
-#: release_tracker.py:1875
+#: release_tracker.py:1991
+#: release_tracker.py:2009
 msgid "Display name updated"
 msgstr "表示名が更新されました"
 
-#: release_tracker.py:1746
+#: release_tracker.py:1819
 msgid "Download &folder:"
 msgstr "ダウンロードフォルダー(&F):"
 
-#: release_tracker.py:1681
+#: release_tracker.py:1722
 msgid "Download &source (zip)"
 msgstr "ソースをダウンロード (zip)(&S)"
 
@@ -216,7 +227,7 @@ msgstr "ダウンロード失敗: ファイルが大きすぎます"
 msgid "Download failed: the file was empty"
 msgstr "ダウンロード失敗: ファイルが空です"
 
-#: release_tracker.py:2041
+#: release_tracker.py:2222
 msgid "Download folder"
 msgstr "ダウンロードフォルダー"
 
@@ -224,15 +235,19 @@ msgstr "ダウンロードフォルダー"
 msgid "Downloading {name}"
 msgstr "{name} をダウンロード中"
 
-#: release_tracker.py:1587
+#: release_tracker.py:1597
 msgid "Edit"
 msgstr "編集"
 
-#: release_tracker.py:1457
+#: release_tracker.py:1467
 msgid "Failed: {failed}"
 msgstr "失敗: {failed}"
 
-#: release_tracker.py:1441
+#: release_tracker.py:1775
+msgid "Files:"
+msgstr "ファイル:"
+
+#: release_tracker.py:1451
 msgid "Fork skipped: {names}"
 msgstr "フォークはスキップされました: {names}"
 
@@ -244,15 +259,15 @@ msgstr "GithubTracker"
 msgid "HTTP {code}"
 msgstr "HTTP {code}"
 
-#: release_tracker.py:1723
+#: release_tracker.py:1796
 msgid "Mark all &seen"
 msgstr "すべて既読にする(&S)"
 
-#: release_tracker.py:1435
+#: release_tracker.py:1445
 msgid "New release: {releases}"
 msgstr "新しいリリース: {releases}"
 
-#: release_tracker.py:1439
+#: release_tracker.py:1449
 msgid "New repository: {names}"
 msgstr "新しいリポジトリ: {names}"
 
@@ -260,32 +275,32 @@ msgstr "新しいリポジトリ: {names}"
 msgid "No download address"
 msgstr "ダウンロードアドレスがありません"
 
-#: release_tracker.py:1455
+#: release_tracker.py:1465
 msgid "No new releases"
 msgstr "新しいリリースはありません"
 
-#: release_tracker.py:2146
+#: release_tracker.py:1749
 msgid "No release notes"
 msgstr "リリースノートはありません"
 
-#: release_tracker.py:2222
+#: release_tracker.py:2402
 msgid "No release notifications today"
 msgstr "本日のリリース通知はありません"
 
-#: release_tracker.py:1910
+#: release_tracker.py:2049
 msgid "No releases yet"
 msgstr "まだリリースはありません"
 
-#: release_tracker.py:1905
+#: release_tracker.py:2039
 msgid "No repositories yet"
 msgstr "まだリポジトリはありません"
 
-#: release_tracker.py:1564
-#: release_tracker.py:2026
+#: release_tracker.py:1574
+#: release_tracker.py:2207
 msgid "Not valid"
 msgstr "無効です"
 
-#: release_tracker.py:1257
+#: release_tracker.py:1267
 msgid "Nothing tracked"
 msgstr "追跡されているものはありません"
 
@@ -294,23 +309,27 @@ msgstr "追跡されているものはありません"
 msgid "Off"
 msgstr "オフ"
 
-#: release_tracker.py:1683
+#: release_tracker.py:2146
+msgid "Open &release page"
+msgstr "リリースぺージを開く(&R)"
+
+#: release_tracker.py:1724
 msgid "Open &repository"
 msgstr "リポジトリを開く(&R)"
 
-#: release_tracker.py:1685
+#: release_tracker.py:1726
 msgid "Open releases &page"
 msgstr "リリースページを開く(&P)"
 
-#: release_tracker.py:1887
+#: release_tracker.py:2021
 msgid "Part of a followed developer. Remove the developer."
 msgstr "フォローしている開発者によるものです。この開発者を削除します。"
 
-#: release_tracker.py:1447
+#: release_tracker.py:1457
 msgid "Rate limit. Try after {time}"
 msgstr "レート制限です。{time}後に再試行してください"
 
-#: release_tracker.py:1693
+#: release_tracker.py:1754
 msgid "Release tracker"
 msgstr "リリーストラッカー"
 
@@ -322,15 +341,19 @@ msgstr "リリーストラッカー..."
 msgid "Release tracker: press once to open it, twice for the menu"
 msgstr "リリーストラッカー: 1回押すと開き、2回押すとメニューを開きます"
 
-#: release_tracker.py:2088
+#: release_tracker.py:2274
 msgid "Releases today, newest first:"
 msgstr "本日のリリース（新しい順）:"
 
-#: release_tracker.py:1893
+#: release_tracker.py:1771
+msgid "Releases:"
+msgstr "リリース:"
+
+#: release_tracker.py:2027
 msgid "Removed {name}"
 msgstr "{name}を削除しました"
 
-#: release_tracker.py:2082
+#: release_tracker.py:2268
 msgid "Report today"
 msgstr "本日のレポート"
 
@@ -338,7 +361,7 @@ msgstr "本日のレポート"
 msgid "Report today..."
 msgstr "本日のレポート..."
 
-#: release_tracker.py:1704
+#: release_tracker.py:1767
 msgid "Repositories:"
 msgstr "リポジトリ:"
 
@@ -350,17 +373,17 @@ msgstr "ダウンロードフォルダを設定"
 msgid "Speech"
 msgstr "音声"
 
-#: release_tracker.py:1512
-#: release_tracker.py:2211
-#: release_tracker.py:2256
+#: release_tracker.py:1522
+#: release_tracker.py:2391
+#: release_tracker.py:2436
 msgid "Tracker not running"
 msgstr "トラッカーが実行されていません"
 
-#: release_tracker.py:1645
+#: release_tracker.py:1655
 msgid "URL copied"
 msgstr "URLをコピーしました"
 
-#: release_tracker.py:2016
+#: release_tracker.py:2197
 msgid "Use a full path"
 msgstr "フルパスを使用"
 
@@ -368,11 +391,11 @@ msgstr "フルパスを使用"
 msgid "bad data"
 msgstr "不正なデータ"
 
-#: release_tracker.py:1111
+#: release_tracker.py:1121
 msgid "check failed: {reason}"
 msgstr "チェックに失敗しました: {reason}"
 
-#: release_tracker.py:1069
+#: release_tracker.py:1076
 msgid "error: {reason}"
 msgstr "エラー: {reason}"
 
@@ -380,8 +403,9 @@ msgstr "エラー: {reason}"
 msgid "network error"
 msgstr "ネットワーク エラー"
 
-#: release_tracker.py:1074
-#: release_tracker.py:1115
+#: release_tracker.py:1081
+#: release_tracker.py:1125
+#: release_tracker.py:1739
 msgid "new"
 msgstr "新規"
 
@@ -392,6 +416,10 @@ msgstr "見つかりません"
 #: release_tracker.py:152
 msgid "rate limit"
 msgstr "レート制限"
+
+#: release_tracker.py:1119
+msgid "stable {tag}"
+msgstr "安定版 {tag}"
 
 #: release_tracker.py:131
 msgid "{days} days"
@@ -405,18 +433,22 @@ msgstr "{hours} 時間"
 msgid "{minutes} minutes"
 msgstr "{minutes} 分"
 
-#: release_tracker.py:1107
+#: release_tracker.py:1114
 msgid "{name} {tag}"
 msgstr "{name} {tag}"
 
-#: release_tracker.py:1101
+#: release_tracker.py:1108
 msgid "{name}, error: {reason}"
 msgstr "{name}、エラー: {reason}"
 
-#: release_tracker.py:1105
+#: release_tracker.py:1112
 msgid "{name}, no releases"
 msgstr "{name}、リリースなし"
 
-#: release_tracker.py:1102
+#: release_tracker.py:1917
+msgid "{name}, source code"
+msgstr "{name}, ソースコード"
+
+#: release_tracker.py:1109
 msgid "{name}, waiting"
 msgstr "{name}、待機中"

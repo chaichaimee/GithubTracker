@@ -38,9 +38,9 @@ MAX_CONCURRENT_FETCHES = 4
 STARTUP_DELAY = 45
 RATE_WAIT_DEFAULT = 900
 RATE_WAIT_MIN = 60
-STORE_VERSION = 5
-# Stored data older than this lacks the download files and their checksums, so every repository is fetched again once.
-ETAG_RESET_BELOW = 5
+STORE_VERSION = 6
+# Stored data older than this lacks the download files, their checksums or the longer release list, so every repository is fetched again once.
+ETAG_RESET_BELOW = 6
 ASSETS_KEPT = 12
 ADDON_NAME = "GithubTracker"
 SETTINGS_FILE = ADDON_NAME + "_settings.json"
@@ -59,7 +59,7 @@ RECENT_DAYS = 180
 RECENT_RECHECK_SECONDS = 6 * 3600
 DORMANT_RECHECK_SECONDS = 24 * 3600
 TITLE_MAX = 60
-RECENT_KEPT = 5
+RECENT_KEPT = 10
 NOTES_KEPT = 700
 UNSEEN_KEPT = 200
 HISTORY_KEPT = 50
@@ -1023,6 +1023,13 @@ class Store:
         with self._lock:
             return sum(1 for item in self._unseen if repoKey(item["repo"]) == repoKey(repo))
 
+    def unseenReleaseIds(self, repo):
+        with self._lock:
+            return {
+                item["id"] for item in self._unseen
+                if item["kind"] == "release" and repoKey(item["repo"]) == repoKey(repo)
+            }
+
     def totalUnseen(self):
         with self._lock:
             return len(self._unseen)
@@ -1100,13 +1107,16 @@ class Store:
                 reason = errorText(entry["error"]["kind"], entry["error"]["detail"])
                 return Row("repo", name, target, _("{name}, error: {reason}").format(name=label, reason=reason))
             return Row("repo", name, target, _("{name}, waiting").format(name=label))
-        latest = latestOf(entry["recent"])
-        if latest is None:
+        newest = entry["recent"][0] if entry["recent"] else None
+        if newest is None:
             text = _("{name}, no releases").format(name=label)
         else:
-            text = _("{name} {tag}").format(name=label, tag=latest["tag"])
-            if latest["prerelease"]:
+            text = _("{name} {tag}").format(name=label, tag=newest["tag"])
+            if newest["prerelease"]:
                 text += " " + _("(pre-release)")
+                stable = latestOf(entry["recent"])
+                if stable is not None and not stable["prerelease"]:
+                    text += ", " + _("stable {tag}").format(tag=stable["tag"])
         if entry["error"]:
             text += ", " + _("check failed: {reason}").format(
                 reason=errorText(entry["error"]["kind"], entry["error"]["detail"]),
@@ -1647,10 +1657,41 @@ def copyUrlText(text):
         ui.message(_("Could not copy"))
 
 
+_ARM_RE = re.compile(r"arm64|aarch64")
+_X64_RE = re.compile(r"x86[_-]64|amd64|x64|win64")
+_X86_RE = re.compile(r"win32|ia32|i[3-6]86|(?<![a-z0-9])x86(?![_-]?64)")
+_WINDOWS_RE = re.compile(r"(?<![a-z])win(dows|32|64)?(?![a-z])")
+_LINUX_RE = re.compile(r"linux|ubuntu|debian|appimage")
+_MAC_RE = re.compile(r"macos|(?<![a-z])mac(?![a-z])|darwin|osx")
+
+
+def platformOf(name):
+    """The system and processor a file name states, such as Windows 64-bit; empty when the name says neither."""
+    lowered = name.lower()
+    parts = []
+    if _WINDOWS_RE.search(lowered):
+        parts.append("Windows")
+    elif _LINUX_RE.search(lowered):
+        parts.append("Linux")
+    elif _MAC_RE.search(lowered):
+        parts.append("macOS")
+    if _ARM_RE.search(lowered):
+        parts.append("ARM64")
+    elif _X64_RE.search(lowered):
+        parts.append(_("64-bit"))
+    elif _X86_RE.search(lowered):
+        parts.append(_("32-bit"))
+    return " ".join(parts)
+
+
 def assetLabel(asset):
-    if not asset["size"]:
-        return asset["name"]
-    return "%s, %s" % (asset["name"], release_download.formatSize(asset["size"]))
+    parts = [asset["name"]]
+    if asset["size"]:
+        parts.append(release_download.formatSize(asset["size"]))
+    platform = platformOf(asset["name"])
+    if platform:
+        parts.append(platform)
+    return ", ".join(parts)
 
 
 def fillReleaseMenu(menu, repo, tag, assets, download, copyText, openUrl):
@@ -1688,6 +1729,26 @@ def fillReleaseMenu(menu, repo, tag, assets, download, copyText, openUrl):
     menu.Bind(wx.EVT_MENU, lambda evt: copyText(repoPage), item)
 
 
+def releaseRowText(release, isNew):
+    text = release["tag"]
+    if release["prerelease"]:
+        text += " " + _("(pre-release)")
+    if release["published"]:
+        text += ", " + release["published"]
+    if isNew:
+        text += ", " + _("new")
+    return text
+
+
+def releaseDetailsText(release):
+    head = release["tag"]
+    if release["prerelease"]:
+        head += " " + _("(pre-release)")
+    if release["published"]:
+        head += ", " + release["published"]
+    return head + "\n" + (release["notes"] or _("No release notes"))
+
+
 class TrackerDialog(wx.Dialog):
     def __init__(self, parent, tracker):
         super().__init__(parent, title=_("Release tracker"), style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
@@ -1695,6 +1756,8 @@ class TrackerDialog(wx.Dialog):
         self._finished = False
         self._ownerRows = []
         self._repoRows = []
+        self._releaseRows = []
+        self._fileRows = []
         panel = wx.Panel(self)
         mainSizer = wx.BoxSizer(wx.VERTICAL)
         ownerLabel = wx.StaticText(panel, label=_("Developers:"))
@@ -1705,9 +1768,19 @@ class TrackerDialog(wx.Dialog):
         mainSizer.Add(repoLabel, 0, wx.LEFT | wx.RIGHT, 10)
         self.repoList = wx.ListBox(panel, style=wx.LB_SINGLE, size=(560, 170))
         mainSizer.Add(self.repoList, 1, wx.ALL | wx.EXPAND, 10)
+        releaseLabel = wx.StaticText(panel, label=_("Releases:"))
+        mainSizer.Add(releaseLabel, 0, wx.LEFT | wx.RIGHT, 10)
+        self.releaseList = wx.ListBox(panel, style=wx.LB_SINGLE, size=(560, 100))
+        mainSizer.Add(self.releaseList, 0, wx.ALL | wx.EXPAND, 10)
+        fileLabel = wx.StaticText(panel, label=_("Files:"))
+        mainSizer.Add(fileLabel, 0, wx.LEFT | wx.RIGHT, 10)
+        self.fileList = wx.ListBox(panel, style=wx.LB_SINGLE, size=(560, 100))
+        mainSizer.Add(self.fileList, 0, wx.ALL | wx.EXPAND, 10)
         self._activeList = self.ownerList
         self.ownerList.Bind(wx.EVT_LISTBOX, self._onOwnerChanged)
-        for listBox in (self.ownerList, self.repoList):
+        self.repoList.Bind(wx.EVT_LISTBOX, self._onRepoChanged)
+        self.releaseList.Bind(wx.EVT_LISTBOX, self._onReleaseChanged)
+        for listBox in (self.ownerList, self.repoList, self.releaseList, self.fileList):
             listBox.Bind(wx.EVT_SET_FOCUS, self._onListFocus)
             listBox.Bind(wx.EVT_RIGHT_DOWN, self._onRightDown)
             listBox.Bind(wx.EVT_CONTEXT_MENU, self._onContextMenu)
@@ -1775,9 +1848,8 @@ class TrackerDialog(wx.Dialog):
         self.CentreOnScreen()
         self.refresh()
         self.ownerList.SetFocus()
-        log.info("GithubTracker: dialog opened, %d developers, first: %s" % (
-            len(self._ownerRows), self._ownerRows[0].text if self._ownerRows else "none",
-        ))
+        first = self._ownerRows[0].text if self._ownerRows else "none"
+        log.info("GithubTracker: dialog opened, %d developers, first: %s" % (len(self._ownerRows), first))
 
     def refresh(self, keepOwner=None):
         """Rebuild both lists from the stored data and keep the selected developer and repository."""
@@ -1800,14 +1872,70 @@ class TrackerDialog(wx.Dialog):
         owner = self._selectedOwner()
         self._repoRows = self._tracker.store.repoRows(owner.name) if owner else []
         self.repoList.Set([row.text for row in self._repoRows])
-        if not self._repoRows:
+        if self._repoRows:
+            index = 0
+            for position, row in enumerate(self._repoRows):
+                if keepName and repoKey(row.name) == repoKey(keepName):
+                    index = position
+                    break
+            self.repoList.SetSelection(index)
+        self._fillReleases()
+
+    def _fillReleases(self):
+        """The recent releases of the selected repository, newest first, each with its own tag."""
+        previous = self._selectedRelease()
+        keepId = previous["id"] if previous else None
+        repo = self._selectedRepo()
+        store = self._tracker.store
+        self._releaseRows = store.recentOf(repo.name) if repo else []
+        newIds = store.unseenReleaseIds(repo.name) if repo else set()
+        self.releaseList.Set([releaseRowText(release, release["id"] in newIds) for release in self._releaseRows])
+        if self._releaseRows:
+            index = 0
+            for position, release in enumerate(self._releaseRows):
+                if keepId is not None and release["id"] == keepId:
+                    index = position
+                    break
+            self.releaseList.SetSelection(index)
+        self._fillFiles()
+
+    def _fillFiles(self):
+        """The files of the selected release: every uploaded .zip or add-on package, then the source code zip of its tag."""
+        previous = self._selectedFile()
+        keepUrl = previous["url"] if previous else None
+        repo = self._selectedRepo()
+        release = self._selectedRelease()
+        self._fileRows = []
+        texts = []
+        if repo is not None and release is not None:
+            for asset in release["assets"]:
+                self._fileRows.append(asset)
+                texts.append(assetLabel(asset))
+            source = sourceZip(repo.name, release["tag"])
+            if source is not None:
+                self._fileRows.append(source)
+                texts.append(_("{name}, source code").format(name=source["name"]))
+        self.fileList.Set(texts)
+        if not self._fileRows:
             return
         index = 0
-        for position, row in enumerate(self._repoRows):
-            if keepName and repoKey(row.name) == repoKey(keepName):
+        for position, asset in enumerate(self._fileRows):
+            if keepUrl is not None and asset["url"] == keepUrl:
                 index = position
                 break
-        self.repoList.SetSelection(index)
+        self.fileList.SetSelection(index)
+
+    def _selectedFile(self):
+        index = self.fileList.GetSelection()
+        if index == wx.NOT_FOUND or index >= len(self._fileRows):
+            return None
+        return self._fileRows[index]
+
+    def _selectedRelease(self):
+        index = self.releaseList.GetSelection()
+        if index == wx.NOT_FOUND or index >= len(self._releaseRows):
+            return None
+        return self._releaseRows[index]
 
     def _selectedOwner(self):
         index = self.ownerList.GetSelection()
@@ -1823,12 +1951,18 @@ class TrackerDialog(wx.Dialog):
 
     def _current(self):
         """The row of the list that had the focus last: a repository or, otherwise, a developer."""
-        if self._activeList is self.repoList and self._selectedRepo() is not None:
+        if self._activeList in (self.repoList, self.releaseList, self.fileList) and self._selectedRepo() is not None:
             return self._selectedRepo()
         return self._selectedOwner()
 
     def _onOwnerChanged(self, event):
         self._fillRepos()
+
+    def _onRepoChanged(self, event):
+        self._fillReleases()
+
+    def _onReleaseChanged(self, event):
+        self._fillFiles()
 
     def _onListFocus(self, event):
         self._activeList = event.GetEventObject()
@@ -1905,6 +2039,11 @@ class TrackerDialog(wx.Dialog):
             body = "\n".join(lines) if lines else _("No repositories yet")
             dialogs.showReport(self._tracker.store.titleOf(row.name), body)
             return
+        if self._activeList in (self.releaseList, self.fileList) and self._selectedRelease() is not None:
+            dialogs.showReport(shortName(row.name), releaseDetailsText(self._selectedRelease()))
+            self._tracker.store.markSeen(row.name)
+            self.refresh()
+            return
         releases = self._tracker.store.recentOf(row.name)
         if not releases:
             ui.message(_("No releases yet"))
@@ -1937,8 +2076,10 @@ class TrackerDialog(wx.Dialog):
         if row.kind == "developer":
             self._openUrl("https://github.com/" + row.name)
             return
-        latest = latestOf(self._tracker.store.recentOf(row.name))
-        url = latest["url"] if latest and latest["url"] else "https://github.com/%s/releases" % row.name
+        shown = self._selectedRelease() if self._activeList in (self.releaseList, self.fileList) else None
+        if shown is None:
+            shown = latestOf(self._tracker.store.recentOf(row.name))
+        url = shown["url"] if shown and shown["url"] else "https://github.com/%s/releases" % row.name
         if self._openUrl(url):
             self._tracker.store.markSeen(row.name)
             self.refresh()
@@ -1951,6 +2092,10 @@ class TrackerDialog(wx.Dialog):
             listBox.SetSelection(index)
             if listBox is self.ownerList:
                 self._fillRepos()
+            elif listBox is self.repoList:
+                self._fillReleases()
+            elif listBox is self.releaseList:
+                self._fillFiles()
         event.Skip()
 
     def _onContextMenu(self, event):
@@ -1968,8 +2113,15 @@ class TrackerDialog(wx.Dialog):
             menu.Bind(wx.EVT_MENU, lambda evt: self._openUrl(page), item)
             item = menu.Append(wx.ID_ANY, _("Copy &URL"))
             menu.Bind(wx.EVT_MENU, lambda evt: self._copyText(page), item)
+        elif listBox is self.fileList:
+            self._fillFileMenu(menu)
+        elif listBox is self.releaseList:
+            self._fillReleaseItemMenu(menu, row)
         else:
             self._fillRepoMenu(menu, row)
+        if not menu.GetMenuItemCount():
+            menu.Destroy()
+            return
         position = event.GetPosition()
         if position == wx.DefaultPosition:
             position = wx.Point(20, 20)
@@ -1984,6 +2136,35 @@ class TrackerDialog(wx.Dialog):
             menu, row.name, latest["tag"] if latest else "", self._tracker.store.latestAssets(row.name),
             lambda asset, named: self._download(row, asset, named), self._copyText, self._openUrl,
         )
+
+    def _fillReleaseItemMenu(self, menu, row):
+        """The menu of one release in the Releases list: its own files, source zip and links."""
+        release = self._selectedRelease()
+        if release is None:
+            return
+        if release["url"]:
+            item = menu.Append(wx.ID_ANY, _("Open &release page"))
+            menu.Bind(wx.EVT_MENU, lambda evt: self._openUrl(release["url"]), item)
+        fillReleaseMenu(
+            menu, row.name, release["tag"], release["assets"],
+            lambda asset, named: self._downloadRelease(row.name, release, asset, named), self._copyText, self._openUrl,
+        )
+
+    def _fillFileMenu(self, menu):
+        asset = self._selectedFile()
+        if asset is None:
+            return
+        item = menu.Append(wx.ID_ANY, _("&Download"))
+        menu.Bind(wx.EVT_MENU, lambda evt: self._downloadFile(asset), item)
+        item = menu.Append(wx.ID_ANY, _("Copy download &URL"))
+        menu.Bind(wx.EVT_MENU, lambda evt: self._copyText(asset["url"]), item)
+
+    def _downloadFile(self, asset):
+        release_download.beginDownload(asset["name"], asset, self._tracker.store.downloadFolder)
+
+    def _downloadRelease(self, repo, release, asset, named):
+        label = asset["name"] if named else "%s %s" % (shortName(repo), release["tag"])
+        release_download.beginDownload(label, asset, self._tracker.store.downloadFolder)
 
     def _download(self, row, asset, named):
         """named: the release has several files, so the file name tells which one is downloaded."""
@@ -2053,7 +2234,12 @@ class TrackerDialog(wx.Dialog):
             if focus is self.ownerList and self._repoRows:
                 self.repoList.SetFocus()
                 return
-            if focus is self.ownerList or focus is self.repoList:
+            if focus is self.fileList:
+                asset = self._selectedFile()
+                if asset is not None:
+                    self._downloadFile(asset)
+                return
+            if focus is self.ownerList or focus is self.repoList or focus is self.releaseList:
                 self._onDetails(None)
                 return
         event.Skip()
@@ -2138,13 +2324,7 @@ class ReportDialog(wx.Dialog):
         item = self._selectedItem()
         if item is None:
             return
-        head = item["tag"]
-        if item["prerelease"]:
-            head += " " + _("(pre-release)")
-        if item["published"]:
-            head += ", " + item["published"]
-        body = head + "\n" + (item["notes"] or _("No release notes"))
-        dialogs.showReport(item["repo"], body)
+        dialogs.showReport(item["repo"], releaseDetailsText(item))
         self._tracker.store.markSeen(item["repo"])
         refreshDialog()
 

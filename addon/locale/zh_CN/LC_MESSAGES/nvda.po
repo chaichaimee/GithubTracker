@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GithubTracker 2026.12.0\n"
+"Project-Id-Version: GithubTracker 2027.1.0\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-12-15 13:43+0700\n"
+"POT-Creation-Date: 2026-12-15 17:34+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -12,24 +12,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: ChaiBot Addon\n"
 
-#: release_tracker.py:1534
+#: release_tracker.py:1544
 msgid "&Add"
 msgstr "&添加"
 
-#: release_tracker.py:1717
+#: release_tracker.py:1790
 msgid "&Add..."
 msgstr "添加(&A)..."
 
-#: release_tracker.py:1750
+#: release_tracker.py:1823
 msgid "&Browse..."
 msgstr "&浏览..."
 
-#: release_tracker.py:1535
-#: release_tracker.py:1598
+#: release_tracker.py:1545
+#: release_tracker.py:1608
 msgid "&Cancel"
 msgstr "取消(&C)"
 
-#: release_tracker.py:1720
+#: release_tracker.py:1793
 msgid "&Check now"
 msgstr "检查更新(&C)"
 
@@ -37,61 +37,63 @@ msgstr "检查更新(&C)"
 msgid "&Copy"
 msgstr "复制(&C)"
 
-#: release_tracker.py:1721
-#: release_tracker.py:2097
+#: release_tracker.py:1794
+#: release_tracker.py:2283
 msgid "&Details"
 msgstr "详细信息(&D)"
 
-#: release_tracker.py:1529
-#: release_tracker.py:1591
+#: release_tracker.py:1539
+#: release_tracker.py:1601
 msgid "&Display name:"
 msgstr "显示名称(&D):"
 
-#: release_tracker.py:1661
-#: release_tracker.py:1677
+#: release_tracker.py:1702
+#: release_tracker.py:1718
+#: release_tracker.py:2157
 msgid "&Download"
 msgstr "下载(&D)"
 
-#: release_tracker.py:1663
+#: release_tracker.py:1704
 msgid "&Download {size}"
 msgstr "下载 {size}(&D)"
 
-#: release_tracker.py:1718
-#: release_tracker.py:1965
+#: release_tracker.py:1791
+#: release_tracker.py:2110
 msgid "&Edit..."
 msgstr "编辑(&E)..."
 
-#: release_tracker.py:1731
+#: release_tracker.py:1804
 msgid "&Interval:"
 msgstr "检查间隔(&I):"
 
-#: release_tracker.py:1735
+#: release_tracker.py:1808
 msgid "&Notify:"
 msgstr "通知方式(&N):"
 
-#: release_tracker.py:1722
-#: release_tracker.py:1967
-#: release_tracker.py:2098
+#: release_tracker.py:1795
+#: release_tracker.py:2112
+#: release_tracker.py:2284
 msgid "&Open page"
 msgstr "打开页面(&O)"
 
-#: release_tracker.py:1719
+#: release_tracker.py:1792
 msgid "&Remove"
 msgstr "删除(&R)"
 
-#: release_tracker.py:1597
+#: release_tracker.py:1607
 msgid "&Save"
 msgstr "保存(&S)"
 
-#: release_tracker.py:1758
+#: release_tracker.py:1831
 msgid "&Token:"
 msgstr "令牌(&T):"
 
-#: release_tracker.py:1109
-#: release_tracker.py:1429
-#: release_tracker.py:1916
-#: release_tracker.py:2076
-#: release_tracker.py:2143
+#: release_tracker.py:1116
+#: release_tracker.py:1439
+#: release_tracker.py:1735
+#: release_tracker.py:1746
+#: release_tracker.py:2055
+#: release_tracker.py:2262
 msgid "(pre-release)"
 msgstr "(预发布版本)"
 
@@ -107,27 +109,35 @@ msgstr "...已截断"
 msgid "1 hour"
 msgstr "1 小时"
 
+#: release_tracker.py:1683
+msgid "32-bit"
+msgstr "32位"
+
+#: release_tracker.py:1681
+msgid "64-bit"
+msgstr "64位"
+
 #: release_download.py:175
 msgid "A download is already in progress"
 msgstr "下载正在进行中"
 
-#: release_tracker.py:1519
+#: release_tracker.py:1529
 msgid "Add"
 msgstr "添加"
 
-#: release_tracker.py:1859
+#: release_tracker.py:1993
 msgid "Added {name}"
 msgstr "已添加 {name}"
 
-#: release_tracker.py:1999
+#: release_tracker.py:2180
 msgid "All seen"
 msgstr "全部标记为已读"
 
-#: release_tracker.py:1260
+#: release_tracker.py:1270
 msgid "Already checking"
 msgstr "已经在检查中"
 
-#: release_tracker.py:1853
+#: release_tracker.py:1987
 msgid "Already tracked"
 msgstr "已在跟踪中"
 
@@ -135,7 +145,7 @@ msgstr "已在跟踪中"
 msgid "Beep"
 msgstr "蜂鸣提示"
 
-#: release_tracker.py:1450
+#: release_tracker.py:1460
 msgid "Check failed: {reason}"
 msgstr "检查失败: {reason}"
 
@@ -148,8 +158,8 @@ msgid "Checking releases..."
 msgstr "正在检查版本..."
 
 #: dialogs.py:32
-#: release_tracker.py:1766
-#: release_tracker.py:2099
+#: release_tracker.py:1839
+#: release_tracker.py:2285
 msgid "Close"
 msgstr "关闭"
 
@@ -157,45 +167,46 @@ msgstr "关闭"
 msgid "Copied"
 msgstr "已复制"
 
-#: release_tracker.py:1969
+#: release_tracker.py:2114
 msgid "Copy &URL"
 msgstr "复制网址(&U)"
 
-#: release_tracker.py:1666
-#: release_tracker.py:1678
+#: release_tracker.py:1707
+#: release_tracker.py:1719
+#: release_tracker.py:2159
 msgid "Copy download &URL"
 msgstr "复制下载链接(&U)"
 
-#: release_tracker.py:1687
+#: release_tracker.py:1728
 msgid "Copy repository &link"
 msgstr "复制仓库(&L)"
 
-#: release_tracker.py:1647
+#: release_tracker.py:1657
 msgid "Could not copy"
 msgstr "无法复制"
 
-#: release_tracker.py:1638
+#: release_tracker.py:1648
 msgid "Could not open the browser"
 msgstr "无法打开浏览器"
 
-#: release_tracker.py:1525
+#: release_tracker.py:1535
 msgid "Developer or repository:"
 msgstr "开发者或仓库："
 
-#: release_tracker.py:1700
+#: release_tracker.py:1763
 msgid "Developers:"
 msgstr "开发者："
 
-#: release_tracker.py:1857
-#: release_tracker.py:1875
+#: release_tracker.py:1991
+#: release_tracker.py:2009
 msgid "Display name updated"
 msgstr "显示名称已更新"
 
-#: release_tracker.py:1746
+#: release_tracker.py:1819
 msgid "Download &folder:"
 msgstr "下载文件夹(&F)："
 
-#: release_tracker.py:1681
+#: release_tracker.py:1722
 msgid "Download &source (zip)"
 msgstr "下载源码 (zip)(&S)"
 
@@ -216,7 +227,7 @@ msgstr "下载失败：文件过大"
 msgid "Download failed: the file was empty"
 msgstr "下载失败：文件为空"
 
-#: release_tracker.py:2041
+#: release_tracker.py:2222
 msgid "Download folder"
 msgstr "下载文件夹"
 
@@ -224,15 +235,19 @@ msgstr "下载文件夹"
 msgid "Downloading {name}"
 msgstr "正在下载 {name}"
 
-#: release_tracker.py:1587
+#: release_tracker.py:1597
 msgid "Edit"
 msgstr "编辑"
 
-#: release_tracker.py:1457
+#: release_tracker.py:1467
 msgid "Failed: {failed}"
 msgstr "失败：{failed}"
 
-#: release_tracker.py:1441
+#: release_tracker.py:1775
+msgid "Files:"
+msgstr "文件："
+
+#: release_tracker.py:1451
 msgid "Fork skipped: {names}"
 msgstr "已跳过分支：{names}"
 
@@ -244,15 +259,15 @@ msgstr "GithubTracker"
 msgid "HTTP {code}"
 msgstr "HTTP {code}"
 
-#: release_tracker.py:1723
+#: release_tracker.py:1796
 msgid "Mark all &seen"
 msgstr "全部标记为已查看(&S)"
 
-#: release_tracker.py:1435
+#: release_tracker.py:1445
 msgid "New release: {releases}"
 msgstr "新版本：{releases}"
 
-#: release_tracker.py:1439
+#: release_tracker.py:1449
 msgid "New repository: {names}"
 msgstr "新仓库：{names}"
 
@@ -260,32 +275,32 @@ msgstr "新仓库：{names}"
 msgid "No download address"
 msgstr "无下载地址"
 
-#: release_tracker.py:1455
+#: release_tracker.py:1465
 msgid "No new releases"
 msgstr "没有新版本"
 
-#: release_tracker.py:2146
+#: release_tracker.py:1749
 msgid "No release notes"
 msgstr "没有版本说明"
 
-#: release_tracker.py:2222
+#: release_tracker.py:2402
 msgid "No release notifications today"
 msgstr "今天没有版本通知"
 
-#: release_tracker.py:1910
+#: release_tracker.py:2049
 msgid "No releases yet"
 msgstr "暂无版本"
 
-#: release_tracker.py:1905
+#: release_tracker.py:2039
 msgid "No repositories yet"
 msgstr "暂无仓库"
 
-#: release_tracker.py:1564
-#: release_tracker.py:2026
+#: release_tracker.py:1574
+#: release_tracker.py:2207
 msgid "Not valid"
 msgstr "无效"
 
-#: release_tracker.py:1257
+#: release_tracker.py:1267
 msgid "Nothing tracked"
 msgstr "未跟踪任何内容"
 
@@ -294,23 +309,27 @@ msgstr "未跟踪任何内容"
 msgid "Off"
 msgstr "关闭"
 
-#: release_tracker.py:1683
+#: release_tracker.py:2146
+msgid "Open &release page"
+msgstr "打开发布页面(&R)"
+
+#: release_tracker.py:1724
 msgid "Open &repository"
 msgstr "打开仓库(&R)"
 
-#: release_tracker.py:1685
+#: release_tracker.py:1726
 msgid "Open releases &page"
 msgstr "打开版本页面(&P)"
 
-#: release_tracker.py:1887
+#: release_tracker.py:2021
 msgid "Part of a followed developer. Remove the developer."
 msgstr "属于关注的开发者。移除该开发者。"
 
-#: release_tracker.py:1447
+#: release_tracker.py:1457
 msgid "Rate limit. Try after {time}"
 msgstr "频率受限。请在 {time} 后重试"
 
-#: release_tracker.py:1693
+#: release_tracker.py:1754
 msgid "Release tracker"
 msgstr "版本跟踪器"
 
@@ -322,15 +341,19 @@ msgstr "版本跟踪器..."
 msgid "Release tracker: press once to open it, twice for the menu"
 msgstr "版本跟踪器：按一次打开，按两次打开菜单"
 
-#: release_tracker.py:2088
+#: release_tracker.py:2274
 msgid "Releases today, newest first:"
 msgstr "今天的版本，从新到旧："
 
-#: release_tracker.py:1893
+#: release_tracker.py:1771
+msgid "Releases:"
+msgstr "发布版本："
+
+#: release_tracker.py:2027
 msgid "Removed {name}"
 msgstr "已移除 {name}"
 
-#: release_tracker.py:2082
+#: release_tracker.py:2268
 msgid "Report today"
 msgstr "今日报告"
 
@@ -338,7 +361,7 @@ msgstr "今日报告"
 msgid "Report today..."
 msgstr "今日报告..."
 
-#: release_tracker.py:1704
+#: release_tracker.py:1767
 msgid "Repositories:"
 msgstr "仓库："
 
@@ -350,17 +373,17 @@ msgstr "设置下载文件夹"
 msgid "Speech"
 msgstr "语音"
 
-#: release_tracker.py:1512
-#: release_tracker.py:2211
-#: release_tracker.py:2256
+#: release_tracker.py:1522
+#: release_tracker.py:2391
+#: release_tracker.py:2436
 msgid "Tracker not running"
 msgstr "追踪器未运行"
 
-#: release_tracker.py:1645
+#: release_tracker.py:1655
 msgid "URL copied"
 msgstr "网址已复制"
 
-#: release_tracker.py:2016
+#: release_tracker.py:2197
 msgid "Use a full path"
 msgstr "使用完整路径"
 
@@ -368,11 +391,11 @@ msgstr "使用完整路径"
 msgid "bad data"
 msgstr "数据错误"
 
-#: release_tracker.py:1111
+#: release_tracker.py:1121
 msgid "check failed: {reason}"
 msgstr "检查失败：{reason}"
 
-#: release_tracker.py:1069
+#: release_tracker.py:1076
 msgid "error: {reason}"
 msgstr "错误：{reason}"
 
@@ -380,8 +403,9 @@ msgstr "错误：{reason}"
 msgid "network error"
 msgstr "网络错误"
 
-#: release_tracker.py:1074
-#: release_tracker.py:1115
+#: release_tracker.py:1081
+#: release_tracker.py:1125
+#: release_tracker.py:1739
 msgid "new"
 msgstr "新建"
 
@@ -392,6 +416,10 @@ msgstr "未找到"
 #: release_tracker.py:152
 msgid "rate limit"
 msgstr "频率限制"
+
+#: release_tracker.py:1119
+msgid "stable {tag}"
+msgstr "稳定版 {tag}"
 
 #: release_tracker.py:131
 msgid "{days} days"
@@ -405,18 +433,22 @@ msgstr "{hours} 小时"
 msgid "{minutes} minutes"
 msgstr "{minutes} 分钟"
 
-#: release_tracker.py:1107
+#: release_tracker.py:1114
 msgid "{name} {tag}"
 msgstr "{name} {tag}"
 
-#: release_tracker.py:1101
+#: release_tracker.py:1108
 msgid "{name}, error: {reason}"
 msgstr "{name}，错误：{reason}"
 
-#: release_tracker.py:1105
+#: release_tracker.py:1112
 msgid "{name}, no releases"
 msgstr "{name}，无版本"
 
-#: release_tracker.py:1102
+#: release_tracker.py:1917
+msgid "{name}, source code"
+msgstr "{name}，源代码"
+
+#: release_tracker.py:1109
 msgid "{name}, waiting"
 msgstr "{name}，正在等待"

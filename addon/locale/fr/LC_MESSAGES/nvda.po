@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GithubTracker 2026.12.0\n"
+"Project-Id-Version: GithubTracker 2027.1.0\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-12-15 13:43+0700\n"
+"POT-Creation-Date: 2026-12-15 17:34+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: French\n"
@@ -12,24 +12,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: ChaiBot Addon\n"
 
-#: release_tracker.py:1534
+#: release_tracker.py:1544
 msgid "&Add"
 msgstr "&Ajouter"
 
-#: release_tracker.py:1717
+#: release_tracker.py:1790
 msgid "&Add..."
 msgstr "&Ajouter..."
 
-#: release_tracker.py:1750
+#: release_tracker.py:1823
 msgid "&Browse..."
 msgstr "&Parcourir..."
 
-#: release_tracker.py:1535
-#: release_tracker.py:1598
+#: release_tracker.py:1545
+#: release_tracker.py:1608
 msgid "&Cancel"
 msgstr "A&nnuler"
 
-#: release_tracker.py:1720
+#: release_tracker.py:1793
 msgid "&Check now"
 msgstr "&Vérifier maintenant"
 
@@ -37,61 +37,63 @@ msgstr "&Vérifier maintenant"
 msgid "&Copy"
 msgstr "&Copier"
 
-#: release_tracker.py:1721
-#: release_tracker.py:2097
+#: release_tracker.py:1794
+#: release_tracker.py:2283
 msgid "&Details"
 msgstr "&Détails"
 
-#: release_tracker.py:1529
-#: release_tracker.py:1591
+#: release_tracker.py:1539
+#: release_tracker.py:1601
 msgid "&Display name:"
 msgstr "Nom d'&affichage :"
 
-#: release_tracker.py:1661
-#: release_tracker.py:1677
+#: release_tracker.py:1702
+#: release_tracker.py:1718
+#: release_tracker.py:2157
 msgid "&Download"
 msgstr "&Télécharger"
 
-#: release_tracker.py:1663
+#: release_tracker.py:1704
 msgid "&Download {size}"
 msgstr "&Télécharger {size}"
 
-#: release_tracker.py:1718
-#: release_tracker.py:1965
+#: release_tracker.py:1791
+#: release_tracker.py:2110
 msgid "&Edit..."
 msgstr "&Modifier..."
 
-#: release_tracker.py:1731
+#: release_tracker.py:1804
 msgid "&Interval:"
 msgstr "&Intervalle :"
 
-#: release_tracker.py:1735
+#: release_tracker.py:1808
 msgid "&Notify:"
 msgstr "&Notifier :"
 
-#: release_tracker.py:1722
-#: release_tracker.py:1967
-#: release_tracker.py:2098
+#: release_tracker.py:1795
+#: release_tracker.py:2112
+#: release_tracker.py:2284
 msgid "&Open page"
 msgstr "&Ouvrir la page"
 
-#: release_tracker.py:1719
+#: release_tracker.py:1792
 msgid "&Remove"
 msgstr "&Supprimer"
 
-#: release_tracker.py:1597
+#: release_tracker.py:1607
 msgid "&Save"
 msgstr "&Enregistrer"
 
-#: release_tracker.py:1758
+#: release_tracker.py:1831
 msgid "&Token:"
 msgstr "&Jeton :"
 
-#: release_tracker.py:1109
-#: release_tracker.py:1429
-#: release_tracker.py:1916
-#: release_tracker.py:2076
-#: release_tracker.py:2143
+#: release_tracker.py:1116
+#: release_tracker.py:1439
+#: release_tracker.py:1735
+#: release_tracker.py:1746
+#: release_tracker.py:2055
+#: release_tracker.py:2262
 msgid "(pre-release)"
 msgstr "(préversion)"
 
@@ -107,27 +109,35 @@ msgstr "...tronqué"
 msgid "1 hour"
 msgstr "1 heure"
 
+#: release_tracker.py:1683
+msgid "32-bit"
+msgstr "32 bits"
+
+#: release_tracker.py:1681
+msgid "64-bit"
+msgstr "64 bits"
+
 #: release_download.py:175
 msgid "A download is already in progress"
 msgstr "Un téléchargement est déjà en cours"
 
-#: release_tracker.py:1519
+#: release_tracker.py:1529
 msgid "Add"
 msgstr "Ajouter"
 
-#: release_tracker.py:1859
+#: release_tracker.py:1993
 msgid "Added {name}"
 msgstr "{name} ajouté"
 
-#: release_tracker.py:1999
+#: release_tracker.py:2180
 msgid "All seen"
 msgstr "Tout vu"
 
-#: release_tracker.py:1260
+#: release_tracker.py:1270
 msgid "Already checking"
 msgstr "Vérification déjà en cours"
 
-#: release_tracker.py:1853
+#: release_tracker.py:1987
 msgid "Already tracked"
 msgstr "Déjà suivi"
 
@@ -135,7 +145,7 @@ msgstr "Déjà suivi"
 msgid "Beep"
 msgstr "Bip"
 
-#: release_tracker.py:1450
+#: release_tracker.py:1460
 msgid "Check failed: {reason}"
 msgstr "Échec de la vérification : {reason}"
 
@@ -148,8 +158,8 @@ msgid "Checking releases..."
 msgstr "Vérification des versions..."
 
 #: dialogs.py:32
-#: release_tracker.py:1766
-#: release_tracker.py:2099
+#: release_tracker.py:1839
+#: release_tracker.py:2285
 msgid "Close"
 msgstr "Fermer"
 
@@ -157,45 +167,46 @@ msgstr "Fermer"
 msgid "Copied"
 msgstr "Copié"
 
-#: release_tracker.py:1969
+#: release_tracker.py:2114
 msgid "Copy &URL"
 msgstr "Copier l'&URL"
 
-#: release_tracker.py:1666
-#: release_tracker.py:1678
+#: release_tracker.py:1707
+#: release_tracker.py:1719
+#: release_tracker.py:2159
 msgid "Copy download &URL"
 msgstr "Copier l'&URL de téléchargement"
 
-#: release_tracker.py:1687
+#: release_tracker.py:1728
 msgid "Copy repository &link"
 msgstr "Copier le &dépôt"
 
-#: release_tracker.py:1647
+#: release_tracker.py:1657
 msgid "Could not copy"
 msgstr "Impossible de copier"
 
-#: release_tracker.py:1638
+#: release_tracker.py:1648
 msgid "Could not open the browser"
 msgstr "Impossible d'ouvrir le navigateur"
 
-#: release_tracker.py:1525
+#: release_tracker.py:1535
 msgid "Developer or repository:"
 msgstr "Développeur ou dépôt :"
 
-#: release_tracker.py:1700
+#: release_tracker.py:1763
 msgid "Developers:"
 msgstr "Développeurs :"
 
-#: release_tracker.py:1857
-#: release_tracker.py:1875
+#: release_tracker.py:1991
+#: release_tracker.py:2009
 msgid "Display name updated"
 msgstr "Nom d'affichage mis à jour"
 
-#: release_tracker.py:1746
+#: release_tracker.py:1819
 msgid "Download &folder:"
 msgstr "Dossier de &téléchargement :"
 
-#: release_tracker.py:1681
+#: release_tracker.py:1722
 msgid "Download &source (zip)"
 msgstr "Télécharger la &source (zip)"
 
@@ -216,7 +227,7 @@ msgstr "Échec du téléchargement : le fichier est trop grand"
 msgid "Download failed: the file was empty"
 msgstr "Échec du téléchargement : le fichier est vide"
 
-#: release_tracker.py:2041
+#: release_tracker.py:2222
 msgid "Download folder"
 msgstr "Dossier de téléchargement"
 
@@ -224,15 +235,19 @@ msgstr "Dossier de téléchargement"
 msgid "Downloading {name}"
 msgstr "Téléchargement de {name}"
 
-#: release_tracker.py:1587
+#: release_tracker.py:1597
 msgid "Edit"
 msgstr "Modifier"
 
-#: release_tracker.py:1457
+#: release_tracker.py:1467
 msgid "Failed: {failed}"
 msgstr "Échec : {failed}"
 
-#: release_tracker.py:1441
+#: release_tracker.py:1775
+msgid "Files:"
+msgstr "Fichiers :"
+
+#: release_tracker.py:1451
 msgid "Fork skipped: {names}"
 msgstr "Fork ignoré : {names}"
 
@@ -244,15 +259,15 @@ msgstr "GithubTracker"
 msgid "HTTP {code}"
 msgstr "HTTP {code}"
 
-#: release_tracker.py:1723
+#: release_tracker.py:1796
 msgid "Mark all &seen"
 msgstr "Tout marquer comme &vu"
 
-#: release_tracker.py:1435
+#: release_tracker.py:1445
 msgid "New release: {releases}"
 msgstr "Nouvelle version : {releases}"
 
-#: release_tracker.py:1439
+#: release_tracker.py:1449
 msgid "New repository: {names}"
 msgstr "Nouveau dépôt : {names}"
 
@@ -260,32 +275,32 @@ msgstr "Nouveau dépôt : {names}"
 msgid "No download address"
 msgstr "Aucune adresse de téléchargement"
 
-#: release_tracker.py:1455
+#: release_tracker.py:1465
 msgid "No new releases"
 msgstr "Aucune nouvelle version"
 
-#: release_tracker.py:2146
+#: release_tracker.py:1749
 msgid "No release notes"
 msgstr "Aucune note de version"
 
-#: release_tracker.py:2222
+#: release_tracker.py:2402
 msgid "No release notifications today"
 msgstr "Aucune notification de version aujourd'hui"
 
-#: release_tracker.py:1910
+#: release_tracker.py:2049
 msgid "No releases yet"
 msgstr "Aucune version pour le moment"
 
-#: release_tracker.py:1905
+#: release_tracker.py:2039
 msgid "No repositories yet"
 msgstr "Aucun dépôt pour le moment"
 
-#: release_tracker.py:1564
-#: release_tracker.py:2026
+#: release_tracker.py:1574
+#: release_tracker.py:2207
 msgid "Not valid"
 msgstr "Non valide"
 
-#: release_tracker.py:1257
+#: release_tracker.py:1267
 msgid "Nothing tracked"
 msgstr "Rien n'est suivi"
 
@@ -294,23 +309,27 @@ msgstr "Rien n'est suivi"
 msgid "Off"
 msgstr "Désactivé"
 
-#: release_tracker.py:1683
+#: release_tracker.py:2146
+msgid "Open &release page"
+msgstr "Ouvrir la page des &versions"
+
+#: release_tracker.py:1724
 msgid "Open &repository"
 msgstr "&Ouvrir le dépôt"
 
-#: release_tracker.py:1685
+#: release_tracker.py:1726
 msgid "Open releases &page"
 msgstr "Ouvrir la &page des versions"
 
-#: release_tracker.py:1887
+#: release_tracker.py:2021
 msgid "Part of a followed developer. Remove the developer."
 msgstr "Fait partie d'un développeur suivi. Supprimer le développeur."
 
-#: release_tracker.py:1447
+#: release_tracker.py:1457
 msgid "Rate limit. Try after {time}"
 msgstr "Limite de taux atteinte. Réessayez après {time}"
 
-#: release_tracker.py:1693
+#: release_tracker.py:1754
 msgid "Release tracker"
 msgstr "Suivi des versions"
 
@@ -322,15 +341,19 @@ msgstr "Suivi des versions..."
 msgid "Release tracker: press once to open it, twice for the menu"
 msgstr "Suivi des versions : appuyez une fois pour l'ouvrir, deux fois pour le menu"
 
-#: release_tracker.py:2088
+#: release_tracker.py:2274
 msgid "Releases today, newest first:"
 msgstr "Versions du jour, de la plus récente à la plus ancienne :"
 
-#: release_tracker.py:1893
+#: release_tracker.py:1771
+msgid "Releases:"
+msgstr "Versions :"
+
+#: release_tracker.py:2027
 msgid "Removed {name}"
 msgstr "{name} supprimé"
 
-#: release_tracker.py:2082
+#: release_tracker.py:2268
 msgid "Report today"
 msgstr "Rapport du jour"
 
@@ -338,7 +361,7 @@ msgstr "Rapport du jour"
 msgid "Report today..."
 msgstr "Rapport du jour..."
 
-#: release_tracker.py:1704
+#: release_tracker.py:1767
 msgid "Repositories:"
 msgstr "Dépôts :"
 
@@ -350,17 +373,17 @@ msgstr "Définir un dossier de téléchargement"
 msgid "Speech"
 msgstr "Synthèse vocale"
 
-#: release_tracker.py:1512
-#: release_tracker.py:2211
-#: release_tracker.py:2256
+#: release_tracker.py:1522
+#: release_tracker.py:2391
+#: release_tracker.py:2436
 msgid "Tracker not running"
 msgstr "Suivi non actif"
 
-#: release_tracker.py:1645
+#: release_tracker.py:1655
 msgid "URL copied"
 msgstr "URL copiée"
 
-#: release_tracker.py:2016
+#: release_tracker.py:2197
 msgid "Use a full path"
 msgstr "Utiliser un chemin complet"
 
@@ -368,11 +391,11 @@ msgstr "Utiliser un chemin complet"
 msgid "bad data"
 msgstr "données erronées"
 
-#: release_tracker.py:1111
+#: release_tracker.py:1121
 msgid "check failed: {reason}"
 msgstr "échec de la vérification : {reason}"
 
-#: release_tracker.py:1069
+#: release_tracker.py:1076
 msgid "error: {reason}"
 msgstr "erreur : {reason}"
 
@@ -380,8 +403,9 @@ msgstr "erreur : {reason}"
 msgid "network error"
 msgstr "erreur réseau"
 
-#: release_tracker.py:1074
-#: release_tracker.py:1115
+#: release_tracker.py:1081
+#: release_tracker.py:1125
+#: release_tracker.py:1739
 msgid "new"
 msgstr "nouveau"
 
@@ -392,6 +416,11 @@ msgstr "introuvable"
 #: release_tracker.py:152
 msgid "rate limit"
 msgstr "limite de taux"
+
+#: release_tracker.py:1119
+# keep-identical
+msgid "stable {tag}"
+msgstr "stable {tag}"
 
 #: release_tracker.py:131
 msgid "{days} days"
@@ -406,18 +435,22 @@ msgstr "{hours} heures"
 msgid "{minutes} minutes"
 msgstr "{minutes} minutes"
 
-#: release_tracker.py:1107
+#: release_tracker.py:1114
 msgid "{name} {tag}"
 msgstr "{name} {tag}"
 
-#: release_tracker.py:1101
+#: release_tracker.py:1108
 msgid "{name}, error: {reason}"
 msgstr "{name}, erreur : {reason}"
 
-#: release_tracker.py:1105
+#: release_tracker.py:1112
 msgid "{name}, no releases"
 msgstr "{name}, aucune version"
 
-#: release_tracker.py:1102
+#: release_tracker.py:1917
+msgid "{name}, source code"
+msgstr "{name}, code source"
+
+#: release_tracker.py:1109
 msgid "{name}, waiting"
 msgstr "{name}, en attente"

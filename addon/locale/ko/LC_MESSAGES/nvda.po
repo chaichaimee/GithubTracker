@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GithubTracker 2026.12.0\n"
+"Project-Id-Version: GithubTracker 2027.1.0\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-12-15 13:43+0700\n"
+"POT-Creation-Date: 2026-12-15 17:34+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: Korean\n"
@@ -12,24 +12,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: ChaiBot Addon\n"
 
-#: release_tracker.py:1534
+#: release_tracker.py:1544
 msgid "&Add"
 msgstr "&추가"
 
-#: release_tracker.py:1717
+#: release_tracker.py:1790
 msgid "&Add..."
 msgstr "추가(&A)..."
 
-#: release_tracker.py:1750
+#: release_tracker.py:1823
 msgid "&Browse..."
 msgstr "찾아보기(&B)..."
 
-#: release_tracker.py:1535
-#: release_tracker.py:1598
+#: release_tracker.py:1545
+#: release_tracker.py:1608
 msgid "&Cancel"
 msgstr "취소(&C)"
 
-#: release_tracker.py:1720
+#: release_tracker.py:1793
 msgid "&Check now"
 msgstr "지금 확인(&C)"
 
@@ -37,61 +37,63 @@ msgstr "지금 확인(&C)"
 msgid "&Copy"
 msgstr "복사(&C)"
 
-#: release_tracker.py:1721
-#: release_tracker.py:2097
+#: release_tracker.py:1794
+#: release_tracker.py:2283
 msgid "&Details"
 msgstr "자세히(&D)"
 
-#: release_tracker.py:1529
-#: release_tracker.py:1591
+#: release_tracker.py:1539
+#: release_tracker.py:1601
 msgid "&Display name:"
 msgstr "표시 이름(&D):"
 
-#: release_tracker.py:1661
-#: release_tracker.py:1677
+#: release_tracker.py:1702
+#: release_tracker.py:1718
+#: release_tracker.py:2157
 msgid "&Download"
 msgstr "다운로드(&D)"
 
-#: release_tracker.py:1663
+#: release_tracker.py:1704
 msgid "&Download {size}"
 msgstr "{size} 다운로드(&D)"
 
-#: release_tracker.py:1718
-#: release_tracker.py:1965
+#: release_tracker.py:1791
+#: release_tracker.py:2110
 msgid "&Edit..."
 msgstr "편집(&E)..."
 
-#: release_tracker.py:1731
+#: release_tracker.py:1804
 msgid "&Interval:"
 msgstr "주기(&I):"
 
-#: release_tracker.py:1735
+#: release_tracker.py:1808
 msgid "&Notify:"
 msgstr "알림(&N):"
 
-#: release_tracker.py:1722
-#: release_tracker.py:1967
-#: release_tracker.py:2098
+#: release_tracker.py:1795
+#: release_tracker.py:2112
+#: release_tracker.py:2284
 msgid "&Open page"
 msgstr "페이지 열기(&O)"
 
-#: release_tracker.py:1719
+#: release_tracker.py:1792
 msgid "&Remove"
 msgstr "제거(&R)"
 
-#: release_tracker.py:1597
+#: release_tracker.py:1607
 msgid "&Save"
 msgstr "저장(&S)"
 
-#: release_tracker.py:1758
+#: release_tracker.py:1831
 msgid "&Token:"
 msgstr "토큰(&T):"
 
-#: release_tracker.py:1109
-#: release_tracker.py:1429
-#: release_tracker.py:1916
-#: release_tracker.py:2076
-#: release_tracker.py:2143
+#: release_tracker.py:1116
+#: release_tracker.py:1439
+#: release_tracker.py:1735
+#: release_tracker.py:1746
+#: release_tracker.py:2055
+#: release_tracker.py:2262
 msgid "(pre-release)"
 msgstr "(사전 출시 버전)"
 
@@ -107,27 +109,35 @@ msgstr "...잘림"
 msgid "1 hour"
 msgstr "1시간"
 
+#: release_tracker.py:1683
+msgid "32-bit"
+msgstr "32비트"
+
+#: release_tracker.py:1681
+msgid "64-bit"
+msgstr "64비트"
+
 #: release_download.py:175
 msgid "A download is already in progress"
 msgstr "다운로드가 이미 진행 중입니다"
 
-#: release_tracker.py:1519
+#: release_tracker.py:1529
 msgid "Add"
 msgstr "추가"
 
-#: release_tracker.py:1859
+#: release_tracker.py:1993
 msgid "Added {name}"
 msgstr "{name} 추가됨"
 
-#: release_tracker.py:1999
+#: release_tracker.py:2180
 msgid "All seen"
 msgstr "모두 읽음"
 
-#: release_tracker.py:1260
+#: release_tracker.py:1270
 msgid "Already checking"
 msgstr "이미 확인 중입니다"
 
-#: release_tracker.py:1853
+#: release_tracker.py:1987
 msgid "Already tracked"
 msgstr "이미 추적 중입니다"
 
@@ -135,7 +145,7 @@ msgstr "이미 추적 중입니다"
 msgid "Beep"
 msgstr "비프음"
 
-#: release_tracker.py:1450
+#: release_tracker.py:1460
 msgid "Check failed: {reason}"
 msgstr "확인 실패: {reason}"
 
@@ -148,8 +158,8 @@ msgid "Checking releases..."
 msgstr "버전 확인 중..."
 
 #: dialogs.py:32
-#: release_tracker.py:1766
-#: release_tracker.py:2099
+#: release_tracker.py:1839
+#: release_tracker.py:2285
 msgid "Close"
 msgstr "닫기"
 
@@ -157,45 +167,46 @@ msgstr "닫기"
 msgid "Copied"
 msgstr "복사됨"
 
-#: release_tracker.py:1969
+#: release_tracker.py:2114
 msgid "Copy &URL"
 msgstr "URL 복사(&U)"
 
-#: release_tracker.py:1666
-#: release_tracker.py:1678
+#: release_tracker.py:1707
+#: release_tracker.py:1719
+#: release_tracker.py:2159
 msgid "Copy download &URL"
 msgstr "다운로드 URL 복사(&U)"
 
-#: release_tracker.py:1687
+#: release_tracker.py:1728
 msgid "Copy repository &link"
 msgstr "저장소 및 링크 복사(&l)"
 
-#: release_tracker.py:1647
+#: release_tracker.py:1657
 msgid "Could not copy"
 msgstr "복사할 수 없습니다"
 
-#: release_tracker.py:1638
+#: release_tracker.py:1648
 msgid "Could not open the browser"
 msgstr "브라우저를 열 수 없습니다."
 
-#: release_tracker.py:1525
+#: release_tracker.py:1535
 msgid "Developer or repository:"
 msgstr "개발자 또는 저장소:"
 
-#: release_tracker.py:1700
+#: release_tracker.py:1763
 msgid "Developers:"
 msgstr "개발자:"
 
-#: release_tracker.py:1857
-#: release_tracker.py:1875
+#: release_tracker.py:1991
+#: release_tracker.py:2009
 msgid "Display name updated"
 msgstr "표시 이름이 업데이트되었습니다."
 
-#: release_tracker.py:1746
+#: release_tracker.py:1819
 msgid "Download &folder:"
 msgstr "폴더 다운로드(&F):"
 
-#: release_tracker.py:1681
+#: release_tracker.py:1722
 msgid "Download &source (zip)"
 msgstr "소스 다운로드 (zip)(&S)"
 
@@ -216,7 +227,7 @@ msgstr "다운로드 실패: 파일이 너무 큽니다"
 msgid "Download failed: the file was empty"
 msgstr "다운로드 실패: 파일이 비어 있습니다"
 
-#: release_tracker.py:2041
+#: release_tracker.py:2222
 msgid "Download folder"
 msgstr "다운로드 폴더"
 
@@ -224,15 +235,19 @@ msgstr "다운로드 폴더"
 msgid "Downloading {name}"
 msgstr "{name} 다운로드 중"
 
-#: release_tracker.py:1587
+#: release_tracker.py:1597
 msgid "Edit"
 msgstr "편집"
 
-#: release_tracker.py:1457
+#: release_tracker.py:1467
 msgid "Failed: {failed}"
 msgstr "실패: {failed}"
 
-#: release_tracker.py:1441
+#: release_tracker.py:1775
+msgid "Files:"
+msgstr "파일:"
+
+#: release_tracker.py:1451
 msgid "Fork skipped: {names}"
 msgstr "건너뛴 포크: {names}"
 
@@ -244,15 +259,15 @@ msgstr "깃허브 트래커"
 msgid "HTTP {code}"
 msgstr "HTTP {code}"
 
-#: release_tracker.py:1723
+#: release_tracker.py:1796
 msgid "Mark all &seen"
 msgstr "모두 읽은 것으로 표시(&S)"
 
-#: release_tracker.py:1435
+#: release_tracker.py:1445
 msgid "New release: {releases}"
 msgstr "새 버전: {releases}"
 
-#: release_tracker.py:1439
+#: release_tracker.py:1449
 msgid "New repository: {names}"
 msgstr "새 저장소: {names}"
 
@@ -260,32 +275,32 @@ msgstr "새 저장소: {names}"
 msgid "No download address"
 msgstr "다운로드 주소 없음"
 
-#: release_tracker.py:1455
+#: release_tracker.py:1465
 msgid "No new releases"
 msgstr "새 릴리스 없음"
 
-#: release_tracker.py:2146
+#: release_tracker.py:1749
 msgid "No release notes"
 msgstr "릴리스 정보 없음"
 
-#: release_tracker.py:2222
+#: release_tracker.py:2402
 msgid "No release notifications today"
 msgstr "오늘 릴리스 알림 없음"
 
-#: release_tracker.py:1910
+#: release_tracker.py:2049
 msgid "No releases yet"
 msgstr "아직 릴리스 없음"
 
-#: release_tracker.py:1905
+#: release_tracker.py:2039
 msgid "No repositories yet"
 msgstr "아직 저장소 없음"
 
-#: release_tracker.py:1564
-#: release_tracker.py:2026
+#: release_tracker.py:1574
+#: release_tracker.py:2207
 msgid "Not valid"
 msgstr "유효하지 않음"
 
-#: release_tracker.py:1257
+#: release_tracker.py:1267
 msgid "Nothing tracked"
 msgstr "추적 중인 항목 없음"
 
@@ -294,23 +309,27 @@ msgstr "추적 중인 항목 없음"
 msgid "Off"
 msgstr "끄기"
 
-#: release_tracker.py:1683
+#: release_tracker.py:2146
+msgid "Open &release page"
+msgstr "릴리스 페이지 열기(&R)"
+
+#: release_tracker.py:1724
 msgid "Open &repository"
 msgstr "저장소 열기(&R)"
 
-#: release_tracker.py:1685
+#: release_tracker.py:1726
 msgid "Open releases &page"
 msgstr "릴리스 페이지 열기(&P)"
 
-#: release_tracker.py:1887
+#: release_tracker.py:2021
 msgid "Part of a followed developer. Remove the developer."
 msgstr "팔로우하는 개발자의 항목입니다. 개발자를 삭제하세요."
 
-#: release_tracker.py:1447
+#: release_tracker.py:1457
 msgid "Rate limit. Try after {time}"
 msgstr "요청 제한을 초과했습니다. {time} 후에 다시 시도하세요."
 
-#: release_tracker.py:1693
+#: release_tracker.py:1754
 msgid "Release tracker"
 msgstr "릴리스 추적기"
 
@@ -322,15 +341,19 @@ msgstr "릴리스 추적기..."
 msgid "Release tracker: press once to open it, twice for the menu"
 msgstr "릴리스 추적기: 한 번 누르면 열기, 두 번 누르면 메뉴"
 
-#: release_tracker.py:2088
+#: release_tracker.py:2274
 msgid "Releases today, newest first:"
 msgstr "오늘의 릴리스, 최신순:"
 
-#: release_tracker.py:1893
+#: release_tracker.py:1771
+msgid "Releases:"
+msgstr "릴리스:"
+
+#: release_tracker.py:2027
 msgid "Removed {name}"
 msgstr "{name} 삭제됨"
 
-#: release_tracker.py:2082
+#: release_tracker.py:2268
 msgid "Report today"
 msgstr "오늘 보고서"
 
@@ -338,7 +361,7 @@ msgstr "오늘 보고서"
 msgid "Report today..."
 msgstr "오늘 보고서..."
 
-#: release_tracker.py:1704
+#: release_tracker.py:1767
 msgid "Repositories:"
 msgstr "저장소:"
 
@@ -350,17 +373,17 @@ msgstr "다운로드 폴더 설정"
 msgid "Speech"
 msgstr "음성"
 
-#: release_tracker.py:1512
-#: release_tracker.py:2211
-#: release_tracker.py:2256
+#: release_tracker.py:1522
+#: release_tracker.py:2391
+#: release_tracker.py:2436
 msgid "Tracker not running"
 msgstr "트래커가 실행 중이 아님"
 
-#: release_tracker.py:1645
+#: release_tracker.py:1655
 msgid "URL copied"
 msgstr "URL이 복사되었습니다"
 
-#: release_tracker.py:2016
+#: release_tracker.py:2197
 msgid "Use a full path"
 msgstr "전체 경로 사용"
 
@@ -368,11 +391,11 @@ msgstr "전체 경로 사용"
 msgid "bad data"
 msgstr "잘못된 데이터"
 
-#: release_tracker.py:1111
+#: release_tracker.py:1121
 msgid "check failed: {reason}"
 msgstr "확인 실패: {reason}"
 
-#: release_tracker.py:1069
+#: release_tracker.py:1076
 msgid "error: {reason}"
 msgstr "오류: {reason}"
 
@@ -380,8 +403,9 @@ msgstr "오류: {reason}"
 msgid "network error"
 msgstr "네트워크 오류"
 
-#: release_tracker.py:1074
-#: release_tracker.py:1115
+#: release_tracker.py:1081
+#: release_tracker.py:1125
+#: release_tracker.py:1739
 msgid "new"
 msgstr "신규"
 
@@ -392,6 +416,10 @@ msgstr "찾을 수 없음"
 #: release_tracker.py:152
 msgid "rate limit"
 msgstr "요청 제한 초과"
+
+#: release_tracker.py:1119
+msgid "stable {tag}"
+msgstr "안정 버전 {tag}"
 
 #: release_tracker.py:131
 msgid "{days} days"
@@ -405,18 +433,22 @@ msgstr "{hours}시간"
 msgid "{minutes} minutes"
 msgstr "{minutes}분"
 
-#: release_tracker.py:1107
+#: release_tracker.py:1114
 msgid "{name} {tag}"
 msgstr "{name} {tag}"
 
-#: release_tracker.py:1101
+#: release_tracker.py:1108
 msgid "{name}, error: {reason}"
 msgstr "{name}, 오류: {reason}"
 
-#: release_tracker.py:1105
+#: release_tracker.py:1112
 msgid "{name}, no releases"
 msgstr "{name}, 릴리스 없음"
 
-#: release_tracker.py:1102
+#: release_tracker.py:1917
+msgid "{name}, source code"
+msgstr "{name}, 소스 코드"
+
+#: release_tracker.py:1109
 msgid "{name}, waiting"
 msgstr "{name}, 대기 중"

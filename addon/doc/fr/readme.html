@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html>
 <head>
 <meta charset="UTF-8">
 <title>Extension NVDA GithubTracker</title>
@@ -64,10 +64,10 @@ b {
 <div class="container">
 
 <div class="section">
-    <img src="https://www.nvaccess.org/files/nvda/documentation/userGuide/images/nvda.ico" alt="Logo NVDA" class="nvda-logo">
+    <img src="https://www.nvaccess.org/files/nvda/documentation/userGuide/images/nvda.ico" alt="Logo de NVDA" class="nvda-logo">
     <h1>GithubTracker</h1>
     <br>
-    <p style="text-align: center;">Ne manquez plus aucune nouvelle version des développeurs que vous suivez sur GitHub.</p>
+    <p style="text-align: center;">Suivez les versions (releases) d'autres développeurs sur GitHub, recevez une notification dès qu'une nouveauté apparaît et téléchargez-la sans quitter NVDA.</p>
 </div>
 <br>
 <div class="section">
@@ -75,230 +75,239 @@ b {
     <p style="text-align: center;"><b>URL :</b> https://github.com/chaichaimee/GithubTracker</p>
 </div>
 <br>
-
 <div class="section">
-<h3>Introduction</h3>
+<h2>Introduction</h2>
 <br>
-<p>GithubTracker garde un œil sur GitHub pour vous. Ajoutez les développeurs ou les dépôts individuels qui vous intéressent, et l'extension les vérifiera en arrière-plan pour vous avertir dès qu'une nouvelle version apparaît. Vous pourrez ensuite lire les notes de version, ouvrir la page de la version ou télécharger le fichier directement sur votre ordinateur, le tout à partir de listes et de menus simples et accessibles au clavier.</p>
+<p>GithubTracker surveille les développeurs et les dépôts que vous choisissez sur GitHub et vous avertit lorsqu'une nouvelle version est publiée. Au lieu de visiter GitHub encore et encore, vous gardez une seule liste dans NVDA et laissez l'extension effectuer la vérification en arrière-plan.</p>
 <br>
-<p>Elle est conçue pour les personnes qui suivent des auteurs d'extensions et d'autres développeurs : au lieu de visiter chaque dépôt pour voir si quelque chose de nouveau a été publié, le suivi vous apporte l'information, marque ce qui est nouveau et conserve un rapport quotidien de chaque version annoncée.</p>
+<p>Lorsqu'une nouvelle version apparaît, vous pouvez lire ses notes de version, ouvrir sa page et télécharger le paquet de l'extension ou l'archive directement dans votre dossier Téléchargements, le tout au clavier et avec une restitution vocale claire.</p>
+<br>
 </div>
 <br>
-
 <div class="section">
 <h3>Raccourcis clavier</h3>
+<br>
 <div class="hotkey">
 <b>Alt+Windows+G</b><br>
-Simple pression : Ouvre la fenêtre du suivi des versions (si le menu est ouvert, le ferme)<br>
-Double pression : Ouvre le menu GithubTracker
+Appui simple : Ouvre la fenêtre « Release Tracker »<br>
+Double appui : Ouvre le menu rapide
+</div>
 </div>
 <br>
-<p>Le geste peut être modifié dans la boîte de dialogue « Gestes de commande » de NVDA, sous la catégorie « GithubTracker ».</p>
-</div>
-<br>
-
 <div class="section">
-<h3>Fonctionnalités</h3>
+<h2>Fonctionnalités</h2>
 <br>
-
 <div class="feature-item">
-<h4>Le menu GithubTracker</h4>
-<p>Un petit menu flottant s'ouvre lors d'une double pression. Utilisez <b>Flèche haut</b> et <b>Flèche bas</b> pour vous déplacer (la sélection passe du dernier élément au premier et inversement), <b>Entrée</b> pour exécuter l'élément sélectionné et <b>Échap</b> pour le fermer. Le menu se ferme également seul après 20 secondes sans appui sur une touche et lorsque vous basculez vers une autre fenêtre. Après un choix, vous revenez à la fenêtre dans laquelle vous travailliez.</p>
+<h3>Suivre des développeurs et des dépôts</h3>
 <br>
-<p>Le menu contient trois éléments :</p>
+<p>Vous pouvez suivre un développeur entier ou un seul dépôt. Lorsque vous suivez un développeur, GithubTracker liste tous les dépôts propres à ce développeur et surveille chacun d'eux. Les forks et les dépôts archivés sont exclus. Lorsque le développeur publie un tout nouveau dépôt, vous en êtes informé.</p>
 <br>
-<p>1. <b>Suivi des versions...</b> ouvre la fenêtre principale du suivi des versions.<br>
-2. <b>Rapport du jour...</b> ouvre la liste des versions annoncées aujourd'hui.<br>
-3. <b>Vérifier les nouvelles versions maintenant</b> vérifie immédiatement tout ce que vous suivez et annonce « Recherche des versions... » au démarrage.</p>
+<p>Le champ Ajouter accepte une adresse GitHub complète, la forme propriétaire/nom ou simplement le nom du propriétaire. Par exemple, github.com/chaichaimee suit un développeur, tandis que chaichaimee/GithubTracker suit un dépôt.</p>
+<br>
+<p>Un dépôt que vous ajoutez par son nom et qui s'avère être un fork est ignoré, et vous entendez que le fork a été ignoré.</p>
+<br>
+<p>Pour ajouter un développeur ou un dépôt :</p>
+<br>
+<ol>
+<li>Appuyez une fois sur Alt+Windows+G pour ouvrir la fenêtre « Release Tracker ».</li>
+<li>Appuyez sur Alt+A pour choisir « Ajouter ».</li>
+<li>Dans le champ « Développeur ou dépôt », saisissez l'adresse ou le nom.</li>
+<li>Le champ « Nom affiché » se remplit automatiquement avec le nom du propriétaire. Saisissez un autre nom si vous préférez un intitulé plus convivial.</li>
+<li>Appuyez sur Entrée. Si le texte n'est pas une adresse ou un nom valide, vous entendez « Non valide » et restez dans le champ.</li>
+<li>Vous entendez « Ajouté » suivi du nom, et une vérification de la nouvelle entrée démarre aussitôt.</li>
+</ol>
+<br>
+<p>Si l'entrée figure déjà dans votre liste, vous entendez « Déjà suivi ». Si seul le nom affiché était différent, vous entendez « Nom affiché mis à jour ».</p>
+<br>
 </div>
 <br>
-
 <div class="feature-item">
-<h4>La fenêtre de suivi des versions</h4>
-<p>C'est la fenêtre principale. Elle comporte deux listes : <b>Développeurs</b> et <b>Dépôts</b>. La liste des dépôts affiche toujours les dépôts du développeur sélectionné dans la liste des développeurs.</p>
+<h3>La fenêtre « Release Tracker »</h3>
 <br>
-<p>Chaque ligne est lue en termes clairs :</p>
+<p>La fenêtre contient quatre listes qui se suivent. Le déplacement dans une liste met à jour la suivante.</p>
 <br>
-<p>- Une ligne de développeur affiche le nom affiché, par exemple « Chai Chaimee, nouveau ».<br>
-- Une ligne de dépôt affiche le nom du dépôt et l'étiquette (tag) de sa dernière version, par exemple « GithubTracker 1.2.0 ».<br>
-- « (préversion) » est ajouté lorsque la dernière version est une préversion (pre-release). La dernière version est la plus récente qui ne soit pas une préversion ; s'il n'y en a aucune, la plus récente tout simplement.<br>
-- « nouveau » est ajouté lorsqu'il existe une version (ou, pour un développeur suivi, un dépôt) que vous n'avez pas encore consultée.<br>
-- « en attente » signifie que le dépôt n'a pas encore été vérifié. « aucune version » signifie qu'il n'en a aucune.<br>
-- « erreur : ... » ou « échec de la vérification : ... » indique la raison lorsque GitHub n'a pas pu être interrogé : introuvable, erreur réseau, limite de requêtes, données incorrectes ou code HTTP.</p>
+<ul>
+<li>Développeurs : Chaque développeur ou propriétaire que vous suivez, affiché sous son nom affiché.</li>
+<li>Dépôts : Les dépôts du développeur sélectionné, chacun avec sa balise de version la plus récente. Une préversion est marquée (préversion) et la dernière balise stable est ajoutée après celle-ci. Un dépôt qui n'a pas encore de version indique « aucune version », et celui qui n'a pas encore été vérifié indique « en attente ». Un problème s'affiche comme « erreur » avec la raison.</li>
+<li>Versions : Les versions récentes du dépôt sélectionné, de la plus récente à la plus ancienne, avec la balise, la mention (préversion) et la date de publication.</li>
+<li>Fichiers : Les fichiers téléchargeables de la version sélectionnée, chacun avec sa taille et, lorsque le nom du fichier l'indique, le système tel que Windows 64 bits, 32 bits ou ARM64. Le dernier élément est toujours l'archive ZIP du code source de cette version.</li>
+</ul>
 <br>
-<p>Les développeurs marqués « nouveau » arrivent en premier. Les autres suivent par ordre alphabétique de leur nom affiché. Dans la liste des dépôts, les dépôts ayant une nouvelle version arrivent en premier et les autres conservent leur ordre.</p>
+<p>Sous les listes, vous trouvez ces boutons : Ajouter, Modifier, Supprimer, Vérifier maintenant, Détails, Ouvrir la page et Tout marquer comme vu. Viennent ensuite les paramètres Intervalle, Notifier, Dossier de téléchargement et Jeton, ainsi que le bouton Fermer.</p>
 <br>
-<p>Utilisation au clavier :</p>
+<p>Touches dans la fenêtre :</p>
 <br>
-<p>- <b>Entrée</b> sur un développeur passe aux dépôts de ce développeur (ou ouvre « Détails » s'il n'y en a aucun).<br>
-- <b>Entrée</b> sur un dépôt ouvre ses « Détails ».<br>
-- <b>Échap</b> ferme la fenêtre.<br>
-- La touche menu contextuel ou un clic droit ouvre un menu pour la ligne sélectionnée (voir « Menus contextuels »).</p>
+<ul>
+<li>Entrée sur la liste « Développeurs » passe à la liste « Dépôts ».</li>
+<li>Entrée sur la liste « Dépôts » ou la liste « Versions » ouvre la fenêtre « Détails ».</li>
+<li>Entrée sur la liste « Fichiers » télécharge le fichier sélectionné.</li>
+<li>Échap ferme la fenêtre.</li>
+</ul>
 <br>
-<p>Les boutons sont : <b>Ajouter...</b> (Alt+A), <b>Modifier...</b> (Alt+E), <b>Supprimer</b> (Alt+R), <b>Vérifier maintenant</b> (Alt+C), <b>Détails</b> (Alt+D), <b>Ouvrir la page</b> (Alt+O), <b>Tout marquer comme vu</b> (Alt+S) et <b>Fermer</b>.</p>
 </div>
 <br>
-
 <div class="feature-item">
-<h4>Ajouter un développeur ou un dépôt</h4>
-<p>Vous pouvez suivre un développeur entier — ce qui suit tous les dépôts propres à ce développeur (les forks et les dépôts archivés sont exclus) — ou suivre un seul dépôt.</p>
+<h3>Marqueurs de nouvelles versions</h3>
 <br>
-<div class="tap-explanation">
-<p><b>Étape par étape :</b></p>
-<p>1. Dans la fenêtre de suivi des versions, appuyez sur <b>Alt+A</b> (Ajouter...).<br>
-2. Dans « Développeur ou dépôt », saisissez ou collez ce que vous souhaitez suivre. Ces formats sont acceptés : <b>chaichaimee</b>, <b>chaichaimee/GithubTracker</b>, <b>https://github.com/chaichaimee</b> et <b>https://github.com/chaichaimee/GithubTracker</b>.<br>
-3. Le champ « Nom affiché » se remplit automatiquement avec le nom déjà utilisé pour ce développeur ou le nom de compte du développeur. Saisissez votre propre nom si vous préférez ; une fois que vous l'avez fait, il n'est plus rempli automatiquement.<br>
-4. Appuyez sur <b>Entrée</b> ou sur le bouton « Ajouter ». Si le texte n'est pas un développeur ou un dépôt valide, vous entendez « Non valide » et restez dans le champ.<br>
-5. Vous entendez « Ajouté » suivi du nom, et une vérification démarre aussitôt.</p>
+<p>Les développeurs et les dépôts comportant un élément que vous n'avez pas encore consulté portent le mot « nouveau » à la fin de leur ligne. Ces éléments apparaissent toujours en premier dans les listes « Développeurs » et « Dépôts ». Si plusieurs éléments sont nouveaux, ils conservent leur ordre habituel, suivis des éléments qui ne sont pas nouveaux.</p>
+<br>
+<p>Le marqueur d'un dépôt est effacé lorsque vous ouvrez ses Détails ou sa page. « Tout marquer comme vu » efface tous les marqueurs d'un coup et vocalise « Tout vu ».</p>
+<br>
 </div>
 <br>
-<p>Si vous ajoutez un élément déjà suivi, vous entendez « Déjà suivi ». Si seul le nom affiché a changé, vous entendez « Nom affiché mis à jour ». Un dépôt ajouté par son nom est vérifié une fois ; s'il s'avère être un fork, il est écarté et signalé comme « Fork ignoré ».</p>
-<br>
-<p>La première vérification d'un nouveau développeur ou dépôt ne fait que constater l'existant. Les versions et dépôts trouvés lors de cette première vérification ne sont pas annoncés comme nouveaux.</p>
-</div>
-<br>
-
 <div class="feature-item">
-<h4>Noms affichés</h4>
-<p>Chaque développeur est présenté avec un nom affiché pouvant aller jusqu'à 60 caractères. Pour le modifier, sélectionnez le développeur et appuyez sur <b>Alt+E</b> (Modifier...), saisissez le nouveau nom et appuyez sur <b>Entrée</b>. Laisser le champ vide, ou saisir le nom du compte lui-même, revient au nom du compte.</p>
+<h3>Vérification automatique</h3>
+<br>
+<p>GithubTracker vérifie GitHub en arrière-plan. Le choix « Intervalle » propose Désactivé, 15 minutes, 30 minutes, 1 heure, 2 heures, 4 heures, 12 heures, 24 heures et 7 jours. La valeur par défaut est 1 heure. Avec « Désactivé », rien n'est vérifié tant que vous n'utilisez pas « Vérifier maintenant ».</p>
+<br>
+<p>La première vérification en arrière-plan s'exécute peu après le démarrage de NVDA. Pour économiser les requêtes, un dépôt qui n'a pas eu de version depuis longtemps est interrogé moins souvent qu'un dépôt actif. Un dépôt ayant eu une version au cours des 30 derniers jours est interrogé à chaque vérification, un dépôt plus calme environ toutes les 6 heures, et un dépôt silencieux depuis environ six mois environ une fois par jour. « Vérifier maintenant » interroge toujours chaque dépôt.</p>
+<br>
+<p>Si GitHub indique que vous avez effectué trop de requêtes, la vérification se met en pause et vous entendez « Limite de requêtes » suivi de l'heure à partir de laquelle vous pourrez réessayer.</p>
+<br>
 </div>
 <br>
-
 <div class="feature-item">
-<h4>Lire les notes de version</h4>
-<div class="tap-explanation">
-<p><b>Étape par étape :</b></p>
-<p>1. Sélectionnez un dépôt dans la liste des dépôts.<br>
-2. Appuyez sur <b>Entrée</b> ou <b>Alt+D</b> (Détails).<br>
-3. Une fenêtre en lecture seule s'ouvre avec les dernières versions de ce dépôt, jusqu'à cinq. Chacune affiche l'étiquette, « (préversion) » le cas échéant, la date de publication et les notes de version (les 700 premiers caractères).<br>
-4. Appuyez sur le bouton <b>Copier</b> pour placer l'intégralité du texte dans le presse-papiers, ou sur <b>Échap</b> pour fermer.<br>
-5. Le dépôt est désormais marqué comme vu et sa mention « nouveau » disparaît.</p>
+<h3>Notifications</h3>
+<br>
+<p>Le choix « Notifier » détermine la manière dont vous êtes informé des nouvelles versions trouvées lors d'une vérification en arrière-plan :</p>
+<br>
+<ul>
+<li>Voix : Un bref bip, puis un message vocal tel que « Nouvelle version : chaichaimee/GithubTracker 2027.1.0 ». Les nouveaux dépôts et les forks ignorés sont annoncés de la même façon.</li>
+<li>Bip : Deux brefs bips ascendants et aucune parole.</li>
+<li>Désactivé : Aucun son. Les marqueurs « nouveau » apparaissent toujours dans les listes.</li>
+</ul>
+<br>
 </div>
 <br>
-<p>« Détails » sur un développeur affiche plutôt la liste des dépôts de ce développeur. Si un dépôt n'a aucune version, vous entendez « Aucune version pour l'instant ».</p>
-</div>
-<br>
-
 <div class="feature-item">
-<h4>Ouvrir des pages et marquer des versions comme vues</h4>
-<p><b>Ouvrir la page</b> (Alt+O) ouvre GitHub dans votre navigateur : pour un développeur, le profil du développeur ; pour un dépôt, la page de sa dernière version (ou sa page des versions s'il n'y en a pas encore). Ouvrir la page d'un dépôt le marque comme vu.</p>
+<h3>Vérifier maintenant</h3>
 <br>
-<p><b>Tout marquer comme vu</b> (Alt+S) efface toutes les mentions « nouveau » d'un coup et annonce « Tout marqué comme vu ».</p>
+<p>Utilisez le bouton « Vérifier maintenant », ou « Vérifier les nouvelles versions maintenant » dans le menu rapide, pour rechercher des nouveautés immédiatement.</p>
+<br>
+<ol>
+<li>Démarrez la vérification. Pendant qu'elle s'exécute, vous entendez un léger bip toutes les deux secondes environ.</li>
+<li>Lorsqu'elle se termine, le résultat est vocalisé. Il liste les nouvelles versions, les nouveaux dépôts et les forks ignorés.</li>
+<li>S'il n'y a rien de nouveau, vous entendez « Aucune nouvelle version ». Un problème est également annoncé, par exemple « Échec de la vérification » avec la raison, ou l'heure de limite de requêtes.</li>
+</ol>
+<br>
+<p>Si rien n'est suivi, vous entendez « Rien de suivi ». Si une vérification est déjà en cours, vous entendez « Vérification déjà en cours ».</p>
+<br>
 </div>
 <br>
-
 <div class="feature-item">
-<h4>Vérifications automatiques et notifications</h4>
-<p>Tant que NVDA est actif, l'extension vérifie votre liste en arrière-plan. La première vérification en arrière-plan a lieu 45 secondes après le démarrage de NVDA. Deux réglages en bas de la fenêtre contrôlent ce comportement :</p>
+<h3>Détails de la version</h3>
 <br>
-<p>- <b>Intervalle</b> (Alt+I) : fréquence de vérification. Les choix sont : Désactivé, 15 minutes, 30 minutes, 1 heure, 2 heures, 4 heures, 12 heures, 24 heures et 7 jours. La valeur par défaut est 1 heure. Avec « Désactivé », aucune vérification en arrière-plan n'a lieu, mais vous pouvez toujours vérifier manuellement.<br>
-- <b>Notifier</b> (Alt+N) : manière dont une nouvelle version est annoncée. <b>Voix</b> (par défaut) émet un bref bip puis parle, par exemple « Nouvelle version : chaichaimee/GithubTracker 1.2.0 ». <b>Bip</b> émet uniquement deux brefs bips. <b>Désactivé</b> reste silencieux ; les mentions « nouveau » apparaissent toujours dans les listes.</p>
+<p>« Détails » ouvre une fenêtre en lecture seule contenant le texte de la sélection. Elle comporte un bouton « Copier » qui copie tout dans le presse-papiers et un bouton « Fermer ». Échap la ferme.</p>
 <br>
-<p>Un nouveau dépôt d'un développeur que vous suivez est annoncé comme « Nouveau dépôt », suivi de son nom.</p>
+<ul>
+<li>Sur un développeur : La liste des dépôts de ce développeur avec leur état.</li>
+<li>Sur un dépôt : Ses versions récentes avec balise, date et notes de version.</li>
+<li>Sur une version ou un fichier : Les notes de cette version. Si l'auteur n'en a écrit aucune, vous lisez « Aucune note de version ».</li>
+</ul>
 <br>
-<p>Pour économiser les requêtes, les dépôts inactifs depuis longtemps sont interrogés moins souvent en arrière-plan : un dépôt dont la dernière version date de plus de 30 jours est interrogé toutes les 6 heures, et un dépôt datant de plus de 180 jours, ou sans version, toutes les 24 heures. Les dépôts ayant une version récente sont interrogés à chaque vérification. <b>Vérifier maintenant</b> interroge toujours chaque dépôt.</p>
+<p>Les notes de version très longues sont raccourcies. L'ouverture de « Détails » efface le marqueur « nouveau » de ce dépôt.</p>
+<br>
 </div>
 <br>
-
 <div class="feature-item">
-<h4>Vérifier maintenant</h4>
-<p>Appuyez sur <b>Alt+C</b> dans la fenêtre, ou choisissez « Vérifier les nouvelles versions maintenant » dans le menu, pour tout vérifier immédiatement. Un léger bip de progression se répète pendant la vérification. Lorsqu'elle se termine, vous entendez un résumé, par exemple :</p>
+<h3>Télécharger des versions</h3>
 <br>
-<p>- « Nouvelle version : ... » suivi de chaque nouvelle version, « Nouveau dépôt : ... » et « Fork ignoré : ... ».<br>
-- « Aucune nouvelle version » lorsqu'il n'y a rien de nouveau.<br>
-- « Limite de requêtes. Réessayer après » et une heure, lorsque GitHub a demandé à l'extension d'attendre. Les vérifications en arrière-plan sont mises en pause jusque-là.<br>
-- « Échec de la vérification » avec la raison, ou « Échec » avec un nombre, lorsque certaines vérifications n'ont pas pu être effectuées.</p>
+<p>GithubTracker propose les paquets d'extension (.nvda-addon) et les archives ZIP que le développeur a téléversés pour une version, ainsi que l'archive ZIP du code source de la balise de version.</p>
 <br>
-<p>Si rien n'est suivi, vous entendez « Rien de suivi », et si une vérification est déjà en cours, vous entendez « Vérification déjà en cours ».</p>
+<p>Pour télécharger une version :</p>
+<br>
+<ol>
+<li>Sélectionnez le dépôt dans la liste « Dépôts » pour prendre sa dernière version, ou sélectionnez une version dans la liste « Versions ».</li>
+<li>Ouvrez le menu contextuel avec la touche Application ou un clic droit.</li>
+<li>Choisissez « Télécharger ». Lorsque la version comporte un seul fichier, le menu affiche sa taille. Lorsqu'elle comporte plusieurs fichiers, « Télécharger » ouvre un sous-menu qui liste chaque fichier avec sa taille et son système, et vous choisissez celui dont vous avez besoin.</li>
+<li>Vous entendez « Téléchargement » suivi du nom. Le téléchargement s'effectue en arrière-plan, vous pouvez donc continuer à travailler.</li>
+<li>Un bip vous indique que le fichier est enregistré. Si un problème survient, vous entendez un message tel que « Échec du téléchargement ».</li>
+</ol>
+<br>
+<p>Dans la liste « Fichiers », vous pouvez également appuyer sur Entrée pour télécharger le fichier sélectionné, ou ouvrir son menu contextuel pour « Télécharger » et « Copier l'URL de téléchargement ».</p>
+<br>
+<p>Les fichiers sont enregistrés dans le dossier de téléchargement défini dans la fenêtre. Lorsque le champ est vide, le dossier Téléchargements de Windows est utilisé. Utilisez « Parcourir » pour choisir un dossier, ou saisissez un chemin complet. Un chemin incomplet est refusé avec « Utilisez un chemin complet ».</p>
+<br>
+<p>Un seul téléchargement s'exécute à la fois, et vous entendez « Un téléchargement est déjà en cours » si vous en lancez un autre. Les téléchargements proviennent uniquement de github.com. Lorsque GitHub fournit une somme de contrôle (checksum), le fichier enregistré est vérifié par rapport à celle-ci, et les fichiers vides, trop volumineux ou non concordants sont rejetés.</p>
+<br>
 </div>
 <br>
-
 <div class="feature-item">
-<h4>Rapport du jour</h4>
-<p>Choisissez « Rapport du jour... » dans le menu pour voir chaque version annoncée aujourd'hui, de la plus récente à la plus ancienne. Chaque ligne se lit comme « chaichaimee/GithubTracker 1.2.0, 14:35 ». L'extension mémorise les 50 dernières versions annoncées. Si rien n'a été annoncé aujourd'hui, vous entendez « Aucune notification de version aujourd'hui ».</p>
+<h3>Menus contextuels</h3>
 <br>
-<p>Dans le rapport, <b>Entrée</b> ou <b>Détails</b> affiche les notes de version et <b>Ouvrir la page</b> ouvre la version sur GitHub. Le menu contextuel propose les mêmes options de téléchargement et de liens que la fenêtre de suivi. La liste s'actualise automatiquement après chaque vérification.</p>
+<p>Chaque liste dispose d'un menu contextuel, ouvert avec la touche Application ou un clic droit. Les éléments dépendent de ce qui est sélectionné.</p>
+<br>
+<ul>
+<li>Développeur : Modifier, Ouvrir la page et Copier l'URL.</li>
+<li>Dépôt : Télécharger, Copier l'URL de téléchargement, Télécharger les sources (ZIP), Ouvrir le dépôt, Ouvrir la page des versions et Copier le lien du dépôt.</li>
+<li>Version : Ouvrir la page de la version, suivi des mêmes éléments qu'un dépôt pour cette version.</li>
+<li>Fichier : Télécharger et Copier l'URL de téléchargement.</li>
+</ul>
+<br>
+<p>« Ouvrir la page », « Ouvrir le dépôt » et « Ouvrir la page des versions » affichent la page dans votre navigateur web. Les éléments « Copier » placent l'adresse dans le presse-papiers et vous entendez « URL copiée ».</p>
+<br>
 </div>
 <br>
-
 <div class="feature-item">
-<h4>Menus contextuels</h4>
-<p>Appuyez sur la touche menu contextuel (ou faites un clic droit) sur une ligne :</p>
+<h3>Modifier et supprimer des entrées</h3>
 <br>
-<p><b>Sur un développeur :</b> Modifier..., Ouvrir la page, Copier l'URL.</p>
+<p>« Modifier » change le nom affiché du développeur sélectionné. Laissez le nom vide pour revenir au nom du propriétaire.</p>
 <br>
-<p><b>Sur un dépôt, et sur une version dans le rapport du jour :</b></p>
-<p>- <b>Télécharger</b> : enregistre le fichier de la version. Lorsque la version comporte un fichier, l'élément indique sa taille, par exemple « Télécharger 1,56 Mo ». Lorsqu'elle comporte plusieurs fichiers, Télécharger ouvre une liste des fichiers, chacun avec sa taille.<br>
-- <b>Copier l'URL de téléchargement</b> : copie l'adresse du fichier (également une liste lorsqu'il y a plusieurs fichiers).<br>
-- <b>Télécharger le code source (zip)</b> : enregistre le code source de cette version sous forme d'archive zip.<br>
-- <b>Ouvrir le dépôt</b>, <b>Ouvrir la page des versions</b> et <b>Copier le lien du dépôt</b>.</p>
+<p>« Supprimer » supprime l'entrée sélectionnée et annonce « Supprimé » avec le nom. La suppression d'un développeur supprime également chaque dépôt listé sous ce nom. Un dépôt issu d'un développeur suivi ne peut pas être supprimé seul. Vous entendez « Fait partie d'un développeur suivi. Supprimez le développeur. »</p>
 <br>
-<p>Les paquets d'extension (.nvda-addon) sont listés en premier, puis les fichiers zip, jusqu'à 12 fichiers par version.</p>
 </div>
 <br>
-
 <div class="feature-item">
-<h4>Télécharger une version</h4>
-<div class="tap-explanation">
-<p><b>Étape par étape :</b></p>
-<p>1. Sélectionnez un dépôt (ou une version dans le rapport du jour) et ouvrez son menu contextuel.<br>
-2. Choisissez <b>Télécharger</b> et, s'il y a plusieurs fichiers, choisissez le fichier souhaité.<br>
-3. Vous entendez « Téléchargement en cours » suivi du nom. Le téléchargement s'effectue en arrière-plan, vous pouvez donc continuer à travailler.<br>
-4. Lorsqu'il est terminé, vous entendez un bref bip et le fichier se trouve dans votre dossier de téléchargement.</p>
+<h3>Rapport du jour</h3>
+<br>
+<p>« Rapport du jour » liste les notifications de version reçues aujourd'hui, de la plus récente à la plus ancienne. Chaque ligne affiche le dépôt, la balise et l'heure. GithubTracker mémorise les 50 dernières notifications.</p>
+<br>
+<ol>
+<li>Appuyez deux fois sur Alt+Windows+G pour ouvrir le menu rapide.</li>
+<li>Choisissez « Rapport du jour ».</li>
+<li>Parcourez la liste. Appuyez sur Entrée ou choisissez « Détails » pour lire les notes de version, ou choisissez « Ouvrir la page » pour voir la version sur GitHub.</li>
+<li>Ouvrez le menu contextuel sur une ligne pour télécharger les fichiers de cette version.</li>
+</ol>
+<br>
+<p>S'il n'y a eu aucune notification aujourd'hui, vous entendez « Aucune notification de version aujourd'hui ». Le rapport se met à jour tout seul lorsqu'une nouvelle vérification se termine.</p>
+<br>
 </div>
 <br>
-<p>Le fichier est d'abord écrit sous un nom temporaire et renommé uniquement lorsqu'il est complet. Les fichiers de plus de 256 Mo sont refusés. Lorsque GitHub fournit une somme de contrôle (checksum) pour le fichier, l'extension la vérifie et refuse un fichier qui ne correspond pas. Un seul téléchargement s'exécute à la fois (« Un téléchargement est déjà en cours »). Messages que vous pouvez entendre : « Échec du téléchargement », « Échec du téléchargement : le fichier est trop volumineux », « Échec du téléchargement : le fichier était vide » et « Échec du téléchargement : le fichier ne correspond pas à sa somme de contrôle ».</p>
-</div>
-<br>
-
 <div class="feature-item">
-<h4>Dossier de téléchargement</h4>
-<p>Le champ <b>Dossier de téléchargement</b> (Alt+F) définit l'emplacement d'enregistrement des fichiers. Il doit s'agir d'un chemin complet, sinon vous entendez « Utilisez un chemin complet ». Appuyez sur <b>Parcourir...</b> (Alt+B) pour choisir un dossier plutôt que de le saisir. Laissez le champ vide pour utiliser le dossier « Téléchargements » de Windows. Si Windows ne peut pas déterminer cet emplacement, vous entendez « Définissez un dossier de téléchargement ».</p>
+<h3>Le menu rapide</h3>
+<br>
+<p>Un double appui sur Alt+Windows+G ouvre un petit menu au centre de l'écran. Il comporte trois éléments : « Release tracker », « Rapport du jour » et « Vérifier les nouvelles versions maintenant ».</p>
+<br>
+<ul>
+<li>Flèche haut et Flèche bas permettent de parcourir les éléments et bouclent aux deux extrémités.</li>
+<li>Entrée exécute l'élément sélectionné. Le choix de « Vérifier les nouvelles versions maintenant » annonce « Vérification des versions ».</li>
+<li>Échap ferme le menu.</li>
+<li>Le menu se ferme de lui-même si vous le laissez inactif pendant environ 20 secondes ou si vous passez à une autre fenêtre.</li>
+<li>Un appui simple sur Alt+Windows+G lorsque le menu est ouvert le ferme également.</li>
+</ul>
+<br>
+<p>Lorsque le menu se ferme, le focus revient à la fenêtre que vous utilisiez.</p>
+<br>
 </div>
 <br>
-
 <div class="feature-item">
-<h4>Jeton GitHub</h4>
-<p>Le champ facultatif <b>Jeton</b> (Alt+T) contient un jeton d'accès GitHub. Son texte est masqué. Lorsqu'un jeton est défini, il est envoyé avec les requêtes adressées à l'API GitHub, et uniquement à l'API GitHub. Un champ vide supprime le jeton. Si le texte ne ressemble pas à un jeton, vous entendez « Non valide » et la valeur enregistrée s'affiche à nouveau.</p>
+<h3>Jeton GitHub</h3>
+<br>
+<p>Le champ « Jeton » accepte un jeton d'accès GitHub facultatif. Il est masqué pendant la saisie et utilisé chaque fois que GithubTracker contacte GitHub. Un texte qui ne ressemble pas à un jeton est refusé avec « Non valide », et le jeton enregistré s'affiche à nouveau. Laissez le champ vide pour fonctionner sans jeton.</p>
+<br>
 </div>
 <br>
-
 <div class="feature-item">
-<h4>Supprimer</h4>
-<p>Sélectionnez une ligne et appuyez sur <b>Alt+R</b> (Supprimer).</p>
+<h3>Les paramètres sont enregistrés pour vous</h3>
 <br>
-<p>- Sur un développeur : le développeur et chaque dépôt listé sous ce nom cessent d'être suivis.<br>
-- Sur un dépôt ajouté par son nom : ce dépôt cesse d'être suivi.<br>
-- Sur un dépôt issu d'un développeur suivi : vous entendez « Fait partie d'un développeur suivi. Supprimez le développeur. » Supprimez le développeur pour ne plus le suivre.</p>
+<p>Vos développeurs et dépôts suivis, noms affichés, intervalle, mode de notification, dossier de téléchargement et jeton sont enregistrés automatiquement. Ils sont conservés au redémarrage de NVDA, vous n'avez donc jamais besoin de tout reconfigurer deux fois.</p>
 <br>
-<p>Vous entendez « Supprimé » suivi du nom.</p>
 </div>
 <br>
-
-<div class="feature-item">
-<h4>Utilisation du réseau</h4>
-<div class="note">
-<p>GithubTracker se connecte à Internet pour fonctionner. Il contacte uniquement GitHub :</p>
-<br>
-<p>- <b>api.github.com</b> pour lire la liste des dépôts d'un développeur et les versions de chaque dépôt.<br>
-- <b>github.com</b> pour télécharger un fichier de version ou une archive zip du code source, uniquement lorsque vous choisissez Télécharger.<br>
-- Votre navigateur ouvre des pages GitHub uniquement lorsque vous choisissez Ouvrir la page ou Ouvrir le dépôt.</p>
-<br>
-<p>Si vous saisissez un jeton, il est envoyé uniquement à l'API GitHub. Rien n'est envoyé à qui que ce soit d'autre.</p>
 </div>
-</div>
-<br>
-
-<div class="feature-item">
-<h4>Où vos données sont conservées</h4>
-<p>Votre liste, vos paramètres et l'historique des notifications sont enregistrés sur votre ordinateur, dans le dossier de configuration de NVDA sous ChaiChaimee\GithubTracker. Chaque développeur possède son propre fichier dans le dossier « Developers » à cet emplacement. Vos paramètres sont enregistrés lorsque vous les modifiez et lorsque NVDA se ferme.</p>
-</div>
-
-</div>
-
 <br><br>
 <h2>Me soutenir</h2>
-    <p>Si cet outil vous a facilité la tâche, envisagez de soutenir la prochaine mise à jour avec un petit don.</p>
+    <p>Si cet outil vous a facilité la vie, envisagez de soutenir la prochaine mise à jour avec un petit don.</p>
 <br>
 <p>
   <a href="https://buy.stripe.com/dRm9AU1xQ3Ds22N6VK1VK01">
@@ -306,10 +315,10 @@ Double pression : Ouvre le menu GithubTracker
   </a>
 </p>
 <br>
-<p>Votre soutien compte énormément. Construisons quelque chose de formidable ensemble</p>
+<p>Votre soutien compte énormément. Construisons ensemble quelque chose de formidable</p>
 <br>
   <div class="footer-note">
-<p>&copy; 2026 Chai Chaimee Extension NVDA Publié sous licence GNU GPL</p>
+<p>&copy; 2026 Chai Chaimee Extension NVDA Publiée sous licence GNU GPL</p>
 </div>
 
 </div> <!-- End container -->
