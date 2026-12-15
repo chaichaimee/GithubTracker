@@ -1,0 +1,422 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: GithubTracker 2026.12.0\n"
+"Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
+"POT-Creation-Date: 2026-12-15 13:43+0700\n"
+"PO-Revision-Date: \n"
+"Last-Translator: chaiBot and Malee Yamazaki\n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: ChaiBot Addon\n"
+
+#: release_tracker.py:1534
+msgid "&Add"
+msgstr "&添加"
+
+#: release_tracker.py:1717
+msgid "&Add..."
+msgstr "添加(&A)..."
+
+#: release_tracker.py:1750
+msgid "&Browse..."
+msgstr "&浏览..."
+
+#: release_tracker.py:1535
+#: release_tracker.py:1598
+msgid "&Cancel"
+msgstr "取消(&C)"
+
+#: release_tracker.py:1720
+msgid "&Check now"
+msgstr "检查更新(&C)"
+
+#: dialogs.py:31
+msgid "&Copy"
+msgstr "复制(&C)"
+
+#: release_tracker.py:1721
+#: release_tracker.py:2097
+msgid "&Details"
+msgstr "详细信息(&D)"
+
+#: release_tracker.py:1529
+#: release_tracker.py:1591
+msgid "&Display name:"
+msgstr "显示名称(&D):"
+
+#: release_tracker.py:1661
+#: release_tracker.py:1677
+msgid "&Download"
+msgstr "下载(&D)"
+
+#: release_tracker.py:1663
+msgid "&Download {size}"
+msgstr "下载 {size}(&D)"
+
+#: release_tracker.py:1718
+#: release_tracker.py:1965
+msgid "&Edit..."
+msgstr "编辑(&E)..."
+
+#: release_tracker.py:1731
+msgid "&Interval:"
+msgstr "检查间隔(&I):"
+
+#: release_tracker.py:1735
+msgid "&Notify:"
+msgstr "通知方式(&N):"
+
+#: release_tracker.py:1722
+#: release_tracker.py:1967
+#: release_tracker.py:2098
+msgid "&Open page"
+msgstr "打开页面(&O)"
+
+#: release_tracker.py:1719
+msgid "&Remove"
+msgstr "删除(&R)"
+
+#: release_tracker.py:1597
+msgid "&Save"
+msgstr "保存(&S)"
+
+#: release_tracker.py:1758
+msgid "&Token:"
+msgstr "令牌(&T):"
+
+#: release_tracker.py:1109
+#: release_tracker.py:1429
+#: release_tracker.py:1916
+#: release_tracker.py:2076
+#: release_tracker.py:2143
+msgid "(pre-release)"
+msgstr "(预发布版本)"
+
+#: release_download.py:157
+msgid "... shortened"
+msgstr "... 已缩短"
+
+#: dialogs.py:17
+msgid "...truncated"
+msgstr "...已截断"
+
+#: release_tracker.py:134
+msgid "1 hour"
+msgstr "1 小时"
+
+#: release_download.py:175
+msgid "A download is already in progress"
+msgstr "下载正在进行中"
+
+#: release_tracker.py:1519
+msgid "Add"
+msgstr "添加"
+
+#: release_tracker.py:1859
+msgid "Added {name}"
+msgstr "已添加 {name}"
+
+#: release_tracker.py:1999
+msgid "All seen"
+msgstr "全部标记为已读"
+
+#: release_tracker.py:1260
+msgid "Already checking"
+msgstr "已经在检查中"
+
+#: release_tracker.py:1853
+msgid "Already tracked"
+msgstr "已在跟踪中"
+
+#: release_tracker.py:140
+msgid "Beep"
+msgstr "蜂鸣提示"
+
+#: release_tracker.py:1450
+msgid "Check failed: {reason}"
+msgstr "检查失败: {reason}"
+
+#: addonCore.py:95
+msgid "Check new releases now"
+msgstr "立即检查新版本"
+
+#: addonCore.py:95
+msgid "Checking releases..."
+msgstr "正在检查版本..."
+
+#: dialogs.py:32
+#: release_tracker.py:1766
+#: release_tracker.py:2099
+msgid "Close"
+msgstr "关闭"
+
+#: dialogs.py:48
+msgid "Copied"
+msgstr "已复制"
+
+#: release_tracker.py:1969
+msgid "Copy &URL"
+msgstr "复制网址(&U)"
+
+#: release_tracker.py:1666
+#: release_tracker.py:1678
+msgid "Copy download &URL"
+msgstr "复制下载链接(&U)"
+
+#: release_tracker.py:1687
+msgid "Copy repository &link"
+msgstr "复制仓库(&L)"
+
+#: release_tracker.py:1647
+msgid "Could not copy"
+msgstr "无法复制"
+
+#: release_tracker.py:1638
+msgid "Could not open the browser"
+msgstr "无法打开浏览器"
+
+#: release_tracker.py:1525
+msgid "Developer or repository:"
+msgstr "开发者或仓库："
+
+#: release_tracker.py:1700
+msgid "Developers:"
+msgstr "开发者："
+
+#: release_tracker.py:1857
+#: release_tracker.py:1875
+msgid "Display name updated"
+msgstr "显示名称已更新"
+
+#: release_tracker.py:1746
+msgid "Download &folder:"
+msgstr "下载文件夹(&F)："
+
+#: release_tracker.py:1681
+msgid "Download &source (zip)"
+msgstr "下载源码 (zip)(&S)"
+
+#: release_download.py:243
+msgid "Download failed"
+msgstr "下载失败"
+
+#: release_download.py:219
+msgid "Download failed: the file does not match its checksum"
+msgstr "下载失败：文件校验和不匹配"
+
+#: release_download.py:201
+#: release_download.py:211
+msgid "Download failed: the file is too large"
+msgstr "下载失败：文件过大"
+
+#: release_download.py:217
+msgid "Download failed: the file was empty"
+msgstr "下载失败：文件为空"
+
+#: release_tracker.py:2041
+msgid "Download folder"
+msgstr "下载文件夹"
+
+#: release_download.py:182
+msgid "Downloading {name}"
+msgstr "正在下载 {name}"
+
+#: release_tracker.py:1587
+msgid "Edit"
+msgstr "编辑"
+
+#: release_tracker.py:1457
+msgid "Failed: {failed}"
+msgstr "失败：{failed}"
+
+#: release_tracker.py:1441
+msgid "Fork skipped: {names}"
+msgstr "已跳过分支：{names}"
+
+#: addonCore.py:33
+msgid "GithubTracker"
+msgstr "GithubTracker"
+
+#: release_tracker.py:155
+msgid "HTTP {code}"
+msgstr "HTTP {code}"
+
+#: release_tracker.py:1723
+msgid "Mark all &seen"
+msgstr "全部标记为已查看(&S)"
+
+#: release_tracker.py:1435
+msgid "New release: {releases}"
+msgstr "新版本：{releases}"
+
+#: release_tracker.py:1439
+msgid "New repository: {names}"
+msgstr "新仓库：{names}"
+
+#: release_download.py:172
+msgid "No download address"
+msgstr "无下载地址"
+
+#: release_tracker.py:1455
+msgid "No new releases"
+msgstr "没有新版本"
+
+#: release_tracker.py:2146
+msgid "No release notes"
+msgstr "没有版本说明"
+
+#: release_tracker.py:2222
+msgid "No release notifications today"
+msgstr "今天没有版本通知"
+
+#: release_tracker.py:1910
+msgid "No releases yet"
+msgstr "暂无版本"
+
+#: release_tracker.py:1905
+msgid "No repositories yet"
+msgstr "暂无仓库"
+
+#: release_tracker.py:1564
+#: release_tracker.py:2026
+msgid "Not valid"
+msgstr "无效"
+
+#: release_tracker.py:1257
+msgid "Nothing tracked"
+msgstr "未跟踪任何内容"
+
+#: release_tracker.py:127
+#: release_tracker.py:142
+msgid "Off"
+msgstr "关闭"
+
+#: release_tracker.py:1683
+msgid "Open &repository"
+msgstr "打开仓库(&R)"
+
+#: release_tracker.py:1685
+msgid "Open releases &page"
+msgstr "打开版本页面(&P)"
+
+#: release_tracker.py:1887
+msgid "Part of a followed developer. Remove the developer."
+msgstr "属于关注的开发者。移除该开发者。"
+
+#: release_tracker.py:1447
+msgid "Rate limit. Try after {time}"
+msgstr "频率受限。请在 {time} 后重试"
+
+#: release_tracker.py:1693
+msgid "Release tracker"
+msgstr "版本跟踪器"
+
+#: addonCore.py:93
+msgid "Release tracker..."
+msgstr "版本跟踪器..."
+
+#: addonCore.py:66
+msgid "Release tracker: press once to open it, twice for the menu"
+msgstr "版本跟踪器：按一次打开，按两次打开菜单"
+
+#: release_tracker.py:2088
+msgid "Releases today, newest first:"
+msgstr "今天的版本，从新到旧："
+
+#: release_tracker.py:1893
+msgid "Removed {name}"
+msgstr "已移除 {name}"
+
+#: release_tracker.py:2082
+msgid "Report today"
+msgstr "今日报告"
+
+#: addonCore.py:94
+msgid "Report today..."
+msgstr "今日报告..."
+
+#: release_tracker.py:1704
+msgid "Repositories:"
+msgstr "仓库："
+
+#: release_download.py:179
+msgid "Set a download folder"
+msgstr "设置下载文件夹"
+
+#: release_tracker.py:143
+msgid "Speech"
+msgstr "语音"
+
+#: release_tracker.py:1512
+#: release_tracker.py:2211
+#: release_tracker.py:2256
+msgid "Tracker not running"
+msgstr "追踪器未运行"
+
+#: release_tracker.py:1645
+msgid "URL copied"
+msgstr "网址已复制"
+
+#: release_tracker.py:2016
+msgid "Use a full path"
+msgstr "使用完整路径"
+
+#: release_tracker.py:154
+msgid "bad data"
+msgstr "数据错误"
+
+#: release_tracker.py:1111
+msgid "check failed: {reason}"
+msgstr "检查失败：{reason}"
+
+#: release_tracker.py:1069
+msgid "error: {reason}"
+msgstr "错误：{reason}"
+
+#: release_tracker.py:150
+msgid "network error"
+msgstr "网络错误"
+
+#: release_tracker.py:1074
+#: release_tracker.py:1115
+msgid "new"
+msgstr "新建"
+
+#: release_tracker.py:148
+msgid "not found"
+msgstr "未找到"
+
+#: release_tracker.py:152
+msgid "rate limit"
+msgstr "频率限制"
+
+#: release_tracker.py:131
+msgid "{days} days"
+msgstr "{days} 天"
+
+#: release_tracker.py:135
+msgid "{hours} hours"
+msgstr "{hours} 小时"
+
+#: release_tracker.py:129
+msgid "{minutes} minutes"
+msgstr "{minutes} 分钟"
+
+#: release_tracker.py:1107
+msgid "{name} {tag}"
+msgstr "{name} {tag}"
+
+#: release_tracker.py:1101
+msgid "{name}, error: {reason}"
+msgstr "{name}，错误：{reason}"
+
+#: release_tracker.py:1105
+msgid "{name}, no releases"
+msgstr "{name}，无版本"
+
+#: release_tracker.py:1102
+msgid "{name}, waiting"
+msgstr "{name}，正在等待"

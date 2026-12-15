@@ -1,0 +1,422 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: GithubTracker 2026.12.0\n"
+"Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
+"POT-Creation-Date: 2026-12-15 13:43+0700\n"
+"PO-Revision-Date: \n"
+"Last-Translator: chaiBot and Malee Yamazaki\n"
+"Language-Team: Hindi\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: ChaiBot Addon\n"
+
+#: release_tracker.py:1534
+msgid "&Add"
+msgstr "&जोड़ें"
+
+#: release_tracker.py:1717
+msgid "&Add..."
+msgstr "&जोड़ें..."
+
+#: release_tracker.py:1750
+msgid "&Browse..."
+msgstr "&ब्राउज़..."
+
+#: release_tracker.py:1535
+#: release_tracker.py:1598
+msgid "&Cancel"
+msgstr "रद्द करें (&C)"
+
+#: release_tracker.py:1720
+msgid "&Check now"
+msgstr "&अभी जाँचें"
+
+#: dialogs.py:31
+msgid "&Copy"
+msgstr "&कॉपी"
+
+#: release_tracker.py:1721
+#: release_tracker.py:2097
+msgid "&Details"
+msgstr "&विवरण"
+
+#: release_tracker.py:1529
+#: release_tracker.py:1591
+msgid "&Display name:"
+msgstr "&प्रदर्शन नाम:"
+
+#: release_tracker.py:1661
+#: release_tracker.py:1677
+msgid "&Download"
+msgstr "डाउनलोड (&D)"
+
+#: release_tracker.py:1663
+msgid "&Download {size}"
+msgstr "{size} &डाउनलोड करें"
+
+#: release_tracker.py:1718
+#: release_tracker.py:1965
+msgid "&Edit..."
+msgstr "&संपादित करें..."
+
+#: release_tracker.py:1731
+msgid "&Interval:"
+msgstr "&अंतराल:"
+
+#: release_tracker.py:1735
+msgid "&Notify:"
+msgstr "&सूचियों में शामिल करें:"
+
+#: release_tracker.py:1722
+#: release_tracker.py:1967
+#: release_tracker.py:2098
+msgid "&Open page"
+msgstr "&पेज खोलें"
+
+#: release_tracker.py:1719
+msgid "&Remove"
+msgstr "हटाएं(&R)"
+
+#: release_tracker.py:1597
+msgid "&Save"
+msgstr "सहेजें (&S)"
+
+#: release_tracker.py:1758
+msgid "&Token:"
+msgstr "&टोकन:"
+
+#: release_tracker.py:1109
+#: release_tracker.py:1429
+#: release_tracker.py:1916
+#: release_tracker.py:2076
+#: release_tracker.py:2143
+msgid "(pre-release)"
+msgstr "(प्री-रिलीज़)"
+
+#: release_download.py:157
+msgid "... shortened"
+msgstr "... छोटा किया गया"
+
+#: dialogs.py:17
+msgid "...truncated"
+msgstr "...काटा गया"
+
+#: release_tracker.py:134
+msgid "1 hour"
+msgstr "1 घंटा"
+
+#: release_download.py:175
+msgid "A download is already in progress"
+msgstr "एक डाउनलोड पहले से प्रगति पर है"
+
+#: release_tracker.py:1519
+msgid "Add"
+msgstr "जोड़ें"
+
+#: release_tracker.py:1859
+msgid "Added {name}"
+msgstr "{name} जोड़ा गया"
+
+#: release_tracker.py:1999
+msgid "All seen"
+msgstr "सभी देखे गए"
+
+#: release_tracker.py:1260
+msgid "Already checking"
+msgstr "पहले से जाँच हो रही है"
+
+#: release_tracker.py:1853
+msgid "Already tracked"
+msgstr "पहले से ट्रैक किया गया"
+
+#: release_tracker.py:140
+msgid "Beep"
+msgstr "बीप"
+
+#: release_tracker.py:1450
+msgid "Check failed: {reason}"
+msgstr "जाँच विफल: {reason}"
+
+#: addonCore.py:95
+msgid "Check new releases now"
+msgstr "नए रिलीज़ की अभी जाँच करें"
+
+#: addonCore.py:95
+msgid "Checking releases..."
+msgstr "रिलीज़ की जाँच हो रही है..."
+
+#: dialogs.py:32
+#: release_tracker.py:1766
+#: release_tracker.py:2099
+msgid "Close"
+msgstr "बंद करें"
+
+#: dialogs.py:48
+msgid "Copied"
+msgstr "कॉपी किया गया"
+
+#: release_tracker.py:1969
+msgid "Copy &URL"
+msgstr "यूआरएल कॉपी करें (&C)"
+
+#: release_tracker.py:1666
+#: release_tracker.py:1678
+msgid "Copy download &URL"
+msgstr "डाउनलोड &URL कॉपी करें"
+
+#: release_tracker.py:1687
+msgid "Copy repository &link"
+msgstr "रिपॉजिटरी कॉपी करें (&L)"
+
+#: release_tracker.py:1647
+msgid "Could not copy"
+msgstr "कॉपी नहीं कर सका"
+
+#: release_tracker.py:1638
+msgid "Could not open the browser"
+msgstr "ब्राउज़र नहीं खोला जा सका"
+
+#: release_tracker.py:1525
+msgid "Developer or repository:"
+msgstr "डेवलपर या रिपॉजिटरी:"
+
+#: release_tracker.py:1700
+msgid "Developers:"
+msgstr "डेवलपर्स:"
+
+#: release_tracker.py:1857
+#: release_tracker.py:1875
+msgid "Display name updated"
+msgstr "डिस्प्ले नाम अपडेट किया गया"
+
+#: release_tracker.py:1746
+msgid "Download &folder:"
+msgstr "डाउनलोड फ़ोल्डर (&F):"
+
+#: release_tracker.py:1681
+msgid "Download &source (zip)"
+msgstr "सोर्स डाउनलोड करें (zip) (&S)"
+
+#: release_download.py:243
+msgid "Download failed"
+msgstr "डाउनलोड विफल"
+
+#: release_download.py:219
+msgid "Download failed: the file does not match its checksum"
+msgstr "डाउनलोड विफल: फ़ाइल का चेकसम मेल नहीं खाता"
+
+#: release_download.py:201
+#: release_download.py:211
+msgid "Download failed: the file is too large"
+msgstr "डाउनलोड विफल: फ़ाइल बहुत बड़ी है"
+
+#: release_download.py:217
+msgid "Download failed: the file was empty"
+msgstr "डाउनलोड विफल: फ़ाइल खाली थी"
+
+#: release_tracker.py:2041
+msgid "Download folder"
+msgstr "डाउनलोड फ़ोल्डर"
+
+#: release_download.py:182
+msgid "Downloading {name}"
+msgstr "{name} डाउनलोड हो रहा है"
+
+#: release_tracker.py:1587
+msgid "Edit"
+msgstr "संपादित करें"
+
+#: release_tracker.py:1457
+msgid "Failed: {failed}"
+msgstr "विफल: {failed}"
+
+#: release_tracker.py:1441
+msgid "Fork skipped: {names}"
+msgstr "फ़ॉर्क छोड़ दिया गया: {names}"
+
+#: addonCore.py:33
+msgid "GithubTracker"
+msgstr "GithubTracker"
+
+#: release_tracker.py:155
+msgid "HTTP {code}"
+msgstr "HTTP {code}"
+
+#: release_tracker.py:1723
+msgid "Mark all &seen"
+msgstr "सभी को देखा गया के रूप में चिह्नित करें (&S)"
+
+#: release_tracker.py:1435
+msgid "New release: {releases}"
+msgstr "नया रिलीज़: {releases}"
+
+#: release_tracker.py:1439
+msgid "New repository: {names}"
+msgstr "नई रिपॉजिटरी: {names}"
+
+#: release_download.py:172
+msgid "No download address"
+msgstr "कोई डाउनलोड पता नहीं"
+
+#: release_tracker.py:1455
+msgid "No new releases"
+msgstr "कोई नया रिलीज़ नहीं"
+
+#: release_tracker.py:2146
+msgid "No release notes"
+msgstr "कोई रिलीज़ नोट्स नहीं"
+
+#: release_tracker.py:2222
+msgid "No release notifications today"
+msgstr "आज कोई रिलीज़ सूचनाएँ नहीं"
+
+#: release_tracker.py:1910
+msgid "No releases yet"
+msgstr "अभी तक कोई रिलीज़ नहीं"
+
+#: release_tracker.py:1905
+msgid "No repositories yet"
+msgstr "अभी तक कोई रिपॉजिटरी नहीं"
+
+#: release_tracker.py:1564
+#: release_tracker.py:2026
+msgid "Not valid"
+msgstr "अमान्य"
+
+#: release_tracker.py:1257
+msgid "Nothing tracked"
+msgstr "कुछ भी ट्रैक नहीं किया जा रहा"
+
+#: release_tracker.py:127
+#: release_tracker.py:142
+msgid "Off"
+msgstr "बंद"
+
+#: release_tracker.py:1683
+msgid "Open &repository"
+msgstr "रिपॉजिटरी खोलें (&r)"
+
+#: release_tracker.py:1685
+msgid "Open releases &page"
+msgstr "रिलीज़ पेज खोलें (&p)"
+
+#: release_tracker.py:1887
+msgid "Part of a followed developer. Remove the developer."
+msgstr "फ़ॉलो किए गए डेवलपर का हिस्सा। डेवलपर को हटाएँ।"
+
+#: release_tracker.py:1447
+msgid "Rate limit. Try after {time}"
+msgstr "दर सीमा। {time} के बाद प्रयास करें"
+
+#: release_tracker.py:1693
+msgid "Release tracker"
+msgstr "रिलीज़ ट्रैकर"
+
+#: addonCore.py:93
+msgid "Release tracker..."
+msgstr "रिलीज़ ट्रैकर..."
+
+#: addonCore.py:66
+msgid "Release tracker: press once to open it, twice for the menu"
+msgstr "रिलीज़ ट्रैकर: इसे खोलने के लिए एक बार दबाएँ, मेनू के लिए दो बार"
+
+#: release_tracker.py:2088
+msgid "Releases today, newest first:"
+msgstr "आज के रिलीज़, सबसे नए पहले:"
+
+#: release_tracker.py:1893
+msgid "Removed {name}"
+msgstr "{name} को हटाया गया"
+
+#: release_tracker.py:2082
+msgid "Report today"
+msgstr "आज की रिपोर्ट"
+
+#: addonCore.py:94
+msgid "Report today..."
+msgstr "आज की रिपोर्ट..."
+
+#: release_tracker.py:1704
+msgid "Repositories:"
+msgstr "रिपॉजिटरी:"
+
+#: release_download.py:179
+msgid "Set a download folder"
+msgstr "डाउनलोड फ़ोल्डर सेट करें"
+
+#: release_tracker.py:143
+msgid "Speech"
+msgstr "स्पीच"
+
+#: release_tracker.py:1512
+#: release_tracker.py:2211
+#: release_tracker.py:2256
+msgid "Tracker not running"
+msgstr "ट्रैकर नहीं चल रहा है"
+
+#: release_tracker.py:1645
+msgid "URL copied"
+msgstr "यूआरएल कॉपी किया गया"
+
+#: release_tracker.py:2016
+msgid "Use a full path"
+msgstr "पूर्ण पथ का उपयोग करें"
+
+#: release_tracker.py:154
+msgid "bad data"
+msgstr "खराब डेटा"
+
+#: release_tracker.py:1111
+msgid "check failed: {reason}"
+msgstr "जाँच विफल: {reason}"
+
+#: release_tracker.py:1069
+msgid "error: {reason}"
+msgstr "त्रुटि: {reason}"
+
+#: release_tracker.py:150
+msgid "network error"
+msgstr "नेटवर्क त्रुटि"
+
+#: release_tracker.py:1074
+#: release_tracker.py:1115
+msgid "new"
+msgstr "नया"
+
+#: release_tracker.py:148
+msgid "not found"
+msgstr "नहीं मिला"
+
+#: release_tracker.py:152
+msgid "rate limit"
+msgstr "दर सीमा"
+
+#: release_tracker.py:131
+msgid "{days} days"
+msgstr "{days} दिन"
+
+#: release_tracker.py:135
+msgid "{hours} hours"
+msgstr "{hours} घंटे"
+
+#: release_tracker.py:129
+msgid "{minutes} minutes"
+msgstr "{minutes} मिनट"
+
+#: release_tracker.py:1107
+msgid "{name} {tag}"
+msgstr "{name} {tag}"
+
+#: release_tracker.py:1101
+msgid "{name}, error: {reason}"
+msgstr "{name}, त्रुटि: {reason}"
+
+#: release_tracker.py:1105
+msgid "{name}, no releases"
+msgstr "{name}, कोई रिलीज़ नहीं"
+
+#: release_tracker.py:1102
+msgid "{name}, waiting"
+msgstr "{name}, प्रतीक्षा कर रहा है"

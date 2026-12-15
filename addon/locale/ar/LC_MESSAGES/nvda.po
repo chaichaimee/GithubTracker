@@ -1,0 +1,422 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: GithubTracker 2026.12.0\n"
+"Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
+"POT-Creation-Date: 2026-12-15 13:43+0700\n"
+"PO-Revision-Date: \n"
+"Last-Translator: chaiBot and Malee Yamazaki\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: ChaiBot Addon\n"
+
+#: release_tracker.py:1534
+msgid "&Add"
+msgstr "&إضافة"
+
+#: release_tracker.py:1717
+msgid "&Add..."
+msgstr "إضافة..."
+
+#: release_tracker.py:1750
+msgid "&Browse..."
+msgstr "استعراض..."
+
+#: release_tracker.py:1535
+#: release_tracker.py:1598
+msgid "&Cancel"
+msgstr "إ&لغاء"
+
+#: release_tracker.py:1720
+msgid "&Check now"
+msgstr "&التحقق الآن"
+
+#: dialogs.py:31
+msgid "&Copy"
+msgstr "&نسخ"
+
+#: release_tracker.py:1721
+#: release_tracker.py:2097
+msgid "&Details"
+msgstr "التفاصيل&"
+
+#: release_tracker.py:1529
+#: release_tracker.py:1591
+msgid "&Display name:"
+msgstr "اسم ال&عرض:"
+
+#: release_tracker.py:1661
+#: release_tracker.py:1677
+msgid "&Download"
+msgstr "تنزيل(&D)"
+
+#: release_tracker.py:1663
+msgid "&Download {size}"
+msgstr "تنزيل {size}&"
+
+#: release_tracker.py:1718
+#: release_tracker.py:1965
+msgid "&Edit..."
+msgstr "تحرير..."
+
+#: release_tracker.py:1731
+msgid "&Interval:"
+msgstr "ال&فاصل الزمني:"
+
+#: release_tracker.py:1735
+msgid "&Notify:"
+msgstr "الإ&شعار:"
+
+#: release_tracker.py:1722
+#: release_tracker.py:1967
+#: release_tracker.py:2098
+msgid "&Open page"
+msgstr "فتح ال&صفحة"
+
+#: release_tracker.py:1719
+msgid "&Remove"
+msgstr "إ&زالة"
+
+#: release_tracker.py:1597
+msgid "&Save"
+msgstr "ح&فظ"
+
+#: release_tracker.py:1758
+msgid "&Token:"
+msgstr "الرمز& المميز:"
+
+#: release_tracker.py:1109
+#: release_tracker.py:1429
+#: release_tracker.py:1916
+#: release_tracker.py:2076
+#: release_tracker.py:2143
+msgid "(pre-release)"
+msgstr "(إصدار تجريبي)"
+
+#: release_download.py:157
+msgid "... shortened"
+msgstr "... تم اختصارها"
+
+#: dialogs.py:17
+msgid "...truncated"
+msgstr "...مبتور"
+
+#: release_tracker.py:134
+msgid "1 hour"
+msgstr "ساعة واحدة"
+
+#: release_download.py:175
+msgid "A download is already in progress"
+msgstr "يوجد تنزيل قيد التنفيذ بالفعل"
+
+#: release_tracker.py:1519
+msgid "Add"
+msgstr "إضافة"
+
+#: release_tracker.py:1859
+msgid "Added {name}"
+msgstr "تمت إضافة {name}"
+
+#: release_tracker.py:1999
+msgid "All seen"
+msgstr "تم رؤية الكل"
+
+#: release_tracker.py:1260
+msgid "Already checking"
+msgstr "جاري التحقق بالفعل"
+
+#: release_tracker.py:1853
+msgid "Already tracked"
+msgstr "تتم متابعته بالفعل"
+
+#: release_tracker.py:140
+msgid "Beep"
+msgstr "صوت تنبيه"
+
+#: release_tracker.py:1450
+msgid "Check failed: {reason}"
+msgstr "فشل التحقق: {reason}"
+
+#: addonCore.py:95
+msgid "Check new releases now"
+msgstr "التحقق من الإصدارات الجديدة الآن"
+
+#: addonCore.py:95
+msgid "Checking releases..."
+msgstr "جاري التحقق من الإصدارات..."
+
+#: dialogs.py:32
+#: release_tracker.py:1766
+#: release_tracker.py:2099
+msgid "Close"
+msgstr "إغلاق"
+
+#: dialogs.py:48
+msgid "Copied"
+msgstr "تم النسخ"
+
+#: release_tracker.py:1969
+msgid "Copy &URL"
+msgstr "نسخ عنوان &URL"
+
+#: release_tracker.py:1666
+#: release_tracker.py:1678
+msgid "Copy download &URL"
+msgstr "نسخ &رابط التنزيل"
+
+#: release_tracker.py:1687
+msgid "Copy repository &link"
+msgstr "نسخ المستودع &l"
+
+#: release_tracker.py:1647
+msgid "Could not copy"
+msgstr "تعذر النسخ"
+
+#: release_tracker.py:1638
+msgid "Could not open the browser"
+msgstr "تعذر فتح المتصفح"
+
+#: release_tracker.py:1525
+msgid "Developer or repository:"
+msgstr "المطور أو المستودع:"
+
+#: release_tracker.py:1700
+msgid "Developers:"
+msgstr "المطورون:"
+
+#: release_tracker.py:1857
+#: release_tracker.py:1875
+msgid "Display name updated"
+msgstr "تم تحديث اسم العرض"
+
+#: release_tracker.py:1746
+msgid "Download &folder:"
+msgstr "مجلد التنزيل &f"
+
+#: release_tracker.py:1681
+msgid "Download &source (zip)"
+msgstr "تنزيل المصدر &s (zip)"
+
+#: release_download.py:243
+msgid "Download failed"
+msgstr "فشل التنزيل"
+
+#: release_download.py:219
+msgid "Download failed: the file does not match its checksum"
+msgstr "فشل التنزيل: الملف لا يتطابق مع المجموع الاختباري الخاص به"
+
+#: release_download.py:201
+#: release_download.py:211
+msgid "Download failed: the file is too large"
+msgstr "فشل التنزيل: الملف كبير جداً"
+
+#: release_download.py:217
+msgid "Download failed: the file was empty"
+msgstr "فشل التنزيل: الملف فارغ"
+
+#: release_tracker.py:2041
+msgid "Download folder"
+msgstr "مجلد التنزيل"
+
+#: release_download.py:182
+msgid "Downloading {name}"
+msgstr "جاري تنزيل {name}"
+
+#: release_tracker.py:1587
+msgid "Edit"
+msgstr "تحرير"
+
+#: release_tracker.py:1457
+msgid "Failed: {failed}"
+msgstr "فشل: {failed}"
+
+#: release_tracker.py:1441
+msgid "Fork skipped: {names}"
+msgstr "تم تخطي الفرع: {names}"
+
+#: addonCore.py:33
+msgid "GithubTracker"
+msgstr "GithubTracker"
+
+#: release_tracker.py:155
+msgid "HTTP {code}"
+msgstr "HTTP {code}"
+
+#: release_tracker.py:1723
+msgid "Mark all &seen"
+msgstr "تمييز الكل كمقروء &s"
+
+#: release_tracker.py:1435
+msgid "New release: {releases}"
+msgstr "إصدار جديد: {releases}"
+
+#: release_tracker.py:1439
+msgid "New repository: {names}"
+msgstr "مستودع جديد: {names}"
+
+#: release_download.py:172
+msgid "No download address"
+msgstr "لا يوجد عنوان تنزيل"
+
+#: release_tracker.py:1455
+msgid "No new releases"
+msgstr "لا توجد إصدارات جديدة"
+
+#: release_tracker.py:2146
+msgid "No release notes"
+msgstr "لا توجد ملاحظات الإصدار"
+
+#: release_tracker.py:2222
+msgid "No release notifications today"
+msgstr "لا توجد إشعارات إصدارات اليوم"
+
+#: release_tracker.py:1910
+msgid "No releases yet"
+msgstr "لا توجد إصدارات حتى الآن"
+
+#: release_tracker.py:1905
+msgid "No repositories yet"
+msgstr "لا توجد مستودعات حتى الآن"
+
+#: release_tracker.py:1564
+#: release_tracker.py:2026
+msgid "Not valid"
+msgstr "غير صالح"
+
+#: release_tracker.py:1257
+msgid "Nothing tracked"
+msgstr "لا يوجد ما يتم تتبعه"
+
+#: release_tracker.py:127
+#: release_tracker.py:142
+msgid "Off"
+msgstr "متوقف"
+
+#: release_tracker.py:1683
+msgid "Open &repository"
+msgstr "فتح الم&ستودع"
+
+#: release_tracker.py:1685
+msgid "Open releases &page"
+msgstr "فتح &صفحة الإصدارات"
+
+#: release_tracker.py:1887
+msgid "Part of a followed developer. Remove the developer."
+msgstr "جزء من مطور تتابعه. إزالة المطور."
+
+#: release_tracker.py:1447
+msgid "Rate limit. Try after {time}"
+msgstr "تجاوز الحد المسموح. حاول بعد {time}"
+
+#: release_tracker.py:1693
+msgid "Release tracker"
+msgstr "متتبع الإصدارات"
+
+#: addonCore.py:93
+msgid "Release tracker..."
+msgstr "متتبع الإصدارات..."
+
+#: addonCore.py:66
+msgid "Release tracker: press once to open it, twice for the menu"
+msgstr "متتبع الإصدارات: اضغط مرة لفتحه، ومرتين للقائمة"
+
+#: release_tracker.py:2088
+msgid "Releases today, newest first:"
+msgstr "إصدارات اليوم، الأحدث أولاً:"
+
+#: release_tracker.py:1893
+msgid "Removed {name}"
+msgstr "تمت إزالة {name}"
+
+#: release_tracker.py:2082
+msgid "Report today"
+msgstr "تقرير اليوم"
+
+#: addonCore.py:94
+msgid "Report today..."
+msgstr "تقرير اليوم..."
+
+#: release_tracker.py:1704
+msgid "Repositories:"
+msgstr "المستودعات:"
+
+#: release_download.py:179
+msgid "Set a download folder"
+msgstr "تعيين مجلد التنزيل"
+
+#: release_tracker.py:143
+msgid "Speech"
+msgstr "النطق"
+
+#: release_tracker.py:1512
+#: release_tracker.py:2211
+#: release_tracker.py:2256
+msgid "Tracker not running"
+msgstr "المتتبع لا يعمل"
+
+#: release_tracker.py:1645
+msgid "URL copied"
+msgstr "تم نسخ عنوان URL"
+
+#: release_tracker.py:2016
+msgid "Use a full path"
+msgstr "استخدم مساراً كاملاً"
+
+#: release_tracker.py:154
+msgid "bad data"
+msgstr "بيانات غير صالحة"
+
+#: release_tracker.py:1111
+msgid "check failed: {reason}"
+msgstr "فشل التحقق: {reason}"
+
+#: release_tracker.py:1069
+msgid "error: {reason}"
+msgstr "خطأ: {reason}"
+
+#: release_tracker.py:150
+msgid "network error"
+msgstr "خطأ في الشبكة"
+
+#: release_tracker.py:1074
+#: release_tracker.py:1115
+msgid "new"
+msgstr "جديد"
+
+#: release_tracker.py:148
+msgid "not found"
+msgstr "غير موجود"
+
+#: release_tracker.py:152
+msgid "rate limit"
+msgstr "تجاوز حد الاستخدام"
+
+#: release_tracker.py:131
+msgid "{days} days"
+msgstr "{days} أيام"
+
+#: release_tracker.py:135
+msgid "{hours} hours"
+msgstr "{hours} ساعات"
+
+#: release_tracker.py:129
+msgid "{minutes} minutes"
+msgstr "{minutes} دقائق"
+
+#: release_tracker.py:1107
+msgid "{name} {tag}"
+msgstr "{name} {tag}"
+
+#: release_tracker.py:1101
+msgid "{name}, error: {reason}"
+msgstr "{name}، خطأ: {reason}"
+
+#: release_tracker.py:1105
+msgid "{name}, no releases"
+msgstr "{name}، لا توجد إ اصدارات"
+
+#: release_tracker.py:1102
+msgid "{name}, waiting"
+msgstr "{name}، جاري الانتظار"

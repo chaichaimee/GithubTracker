@@ -1,0 +1,422 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: GithubTracker 2026.12.0\n"
+"Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
+"POT-Creation-Date: 2026-12-15 13:43+0700\n"
+"PO-Revision-Date: \n"
+"Last-Translator: chaiBot and Malee Yamazaki\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: ChaiBot Addon\n"
+
+#: release_tracker.py:1534
+msgid "&Add"
+msgstr "&追加"
+
+#: release_tracker.py:1717
+msgid "&Add..."
+msgstr "追加(&A)..."
+
+#: release_tracker.py:1750
+msgid "&Browse..."
+msgstr "参照(&B)..."
+
+#: release_tracker.py:1535
+#: release_tracker.py:1598
+msgid "&Cancel"
+msgstr "キャンセル(&C)"
+
+#: release_tracker.py:1720
+msgid "&Check now"
+msgstr "今すぐ確認(&C)"
+
+#: dialogs.py:31
+msgid "&Copy"
+msgstr "コピー(&C)"
+
+#: release_tracker.py:1721
+#: release_tracker.py:2097
+msgid "&Details"
+msgstr "詳細(&D)"
+
+#: release_tracker.py:1529
+#: release_tracker.py:1591
+msgid "&Display name:"
+msgstr "表示名(&D):"
+
+#: release_tracker.py:1661
+#: release_tracker.py:1677
+msgid "&Download"
+msgstr "ダウンロード(&D)"
+
+#: release_tracker.py:1663
+msgid "&Download {size}"
+msgstr "{size} をダウンロード(&D)"
+
+#: release_tracker.py:1718
+#: release_tracker.py:1965
+msgid "&Edit..."
+msgstr "編集(&E)..."
+
+#: release_tracker.py:1731
+msgid "&Interval:"
+msgstr "間隔(&I):"
+
+#: release_tracker.py:1735
+msgid "&Notify:"
+msgstr "通知(&N):"
+
+#: release_tracker.py:1722
+#: release_tracker.py:1967
+#: release_tracker.py:2098
+msgid "&Open page"
+msgstr "ページを開く(&O)"
+
+#: release_tracker.py:1719
+msgid "&Remove"
+msgstr "削除(&R)"
+
+#: release_tracker.py:1597
+msgid "&Save"
+msgstr "保存(&S)"
+
+#: release_tracker.py:1758
+msgid "&Token:"
+msgstr "トークン(&T):"
+
+#: release_tracker.py:1109
+#: release_tracker.py:1429
+#: release_tracker.py:1916
+#: release_tracker.py:2076
+#: release_tracker.py:2143
+msgid "(pre-release)"
+msgstr "(プレリリース)"
+
+#: release_download.py:157
+msgid "... shortened"
+msgstr "...省略されました"
+
+#: dialogs.py:17
+msgid "...truncated"
+msgstr "...省略されました"
+
+#: release_tracker.py:134
+msgid "1 hour"
+msgstr "1時間"
+
+#: release_download.py:175
+msgid "A download is already in progress"
+msgstr "ダウンロードはすでに進行中です"
+
+#: release_tracker.py:1519
+msgid "Add"
+msgstr "追加"
+
+#: release_tracker.py:1859
+msgid "Added {name}"
+msgstr "{name} を追加しました"
+
+#: release_tracker.py:1999
+msgid "All seen"
+msgstr "すべて既読"
+
+#: release_tracker.py:1260
+msgid "Already checking"
+msgstr "すでに確認中です"
+
+#: release_tracker.py:1853
+msgid "Already tracked"
+msgstr "すでに追跡されています"
+
+#: release_tracker.py:140
+msgid "Beep"
+msgstr "ビープ音"
+
+#: release_tracker.py:1450
+msgid "Check failed: {reason}"
+msgstr "確認に失敗しました: {reason}"
+
+#: addonCore.py:95
+msgid "Check new releases now"
+msgstr "今すぐ新しいリリースを確認"
+
+#: addonCore.py:95
+msgid "Checking releases..."
+msgstr "リリースを確認しています..."
+
+#: dialogs.py:32
+#: release_tracker.py:1766
+#: release_tracker.py:2099
+msgid "Close"
+msgstr "閉じる"
+
+#: dialogs.py:48
+msgid "Copied"
+msgstr "コピーしました"
+
+#: release_tracker.py:1969
+msgid "Copy &URL"
+msgstr "URLをコピー(&U)"
+
+#: release_tracker.py:1666
+#: release_tracker.py:1678
+msgid "Copy download &URL"
+msgstr "ダウンロードURLをコピー(&U)"
+
+#: release_tracker.py:1687
+msgid "Copy repository &link"
+msgstr "リポジトリをコピー(&L)"
+
+#: release_tracker.py:1647
+msgid "Could not copy"
+msgstr "コピーできませんでした"
+
+#: release_tracker.py:1638
+msgid "Could not open the browser"
+msgstr "ブラウザーを開けませんでした"
+
+#: release_tracker.py:1525
+msgid "Developer or repository:"
+msgstr "開発者またはリポジトリ:"
+
+#: release_tracker.py:1700
+msgid "Developers:"
+msgstr "開発者:"
+
+#: release_tracker.py:1857
+#: release_tracker.py:1875
+msgid "Display name updated"
+msgstr "表示名が更新されました"
+
+#: release_tracker.py:1746
+msgid "Download &folder:"
+msgstr "ダウンロードフォルダー(&F):"
+
+#: release_tracker.py:1681
+msgid "Download &source (zip)"
+msgstr "ソースをダウンロード (zip)(&S)"
+
+#: release_download.py:243
+msgid "Download failed"
+msgstr "ダウンロード失敗"
+
+#: release_download.py:219
+msgid "Download failed: the file does not match its checksum"
+msgstr "ダウンロード失敗: ファイルのチェックサムが一致しません"
+
+#: release_download.py:201
+#: release_download.py:211
+msgid "Download failed: the file is too large"
+msgstr "ダウンロード失敗: ファイルが大きすぎます"
+
+#: release_download.py:217
+msgid "Download failed: the file was empty"
+msgstr "ダウンロード失敗: ファイルが空です"
+
+#: release_tracker.py:2041
+msgid "Download folder"
+msgstr "ダウンロードフォルダー"
+
+#: release_download.py:182
+msgid "Downloading {name}"
+msgstr "{name} をダウンロード中"
+
+#: release_tracker.py:1587
+msgid "Edit"
+msgstr "編集"
+
+#: release_tracker.py:1457
+msgid "Failed: {failed}"
+msgstr "失敗: {failed}"
+
+#: release_tracker.py:1441
+msgid "Fork skipped: {names}"
+msgstr "フォークはスキップされました: {names}"
+
+#: addonCore.py:33
+msgid "GithubTracker"
+msgstr "GithubTracker"
+
+#: release_tracker.py:155
+msgid "HTTP {code}"
+msgstr "HTTP {code}"
+
+#: release_tracker.py:1723
+msgid "Mark all &seen"
+msgstr "すべて既読にする(&S)"
+
+#: release_tracker.py:1435
+msgid "New release: {releases}"
+msgstr "新しいリリース: {releases}"
+
+#: release_tracker.py:1439
+msgid "New repository: {names}"
+msgstr "新しいリポジトリ: {names}"
+
+#: release_download.py:172
+msgid "No download address"
+msgstr "ダウンロードアドレスがありません"
+
+#: release_tracker.py:1455
+msgid "No new releases"
+msgstr "新しいリリースはありません"
+
+#: release_tracker.py:2146
+msgid "No release notes"
+msgstr "リリースノートはありません"
+
+#: release_tracker.py:2222
+msgid "No release notifications today"
+msgstr "本日のリリース通知はありません"
+
+#: release_tracker.py:1910
+msgid "No releases yet"
+msgstr "まだリリースはありません"
+
+#: release_tracker.py:1905
+msgid "No repositories yet"
+msgstr "まだリポジトリはありません"
+
+#: release_tracker.py:1564
+#: release_tracker.py:2026
+msgid "Not valid"
+msgstr "無効です"
+
+#: release_tracker.py:1257
+msgid "Nothing tracked"
+msgstr "追跡されているものはありません"
+
+#: release_tracker.py:127
+#: release_tracker.py:142
+msgid "Off"
+msgstr "オフ"
+
+#: release_tracker.py:1683
+msgid "Open &repository"
+msgstr "リポジトリを開く(&R)"
+
+#: release_tracker.py:1685
+msgid "Open releases &page"
+msgstr "リリースページを開く(&P)"
+
+#: release_tracker.py:1887
+msgid "Part of a followed developer. Remove the developer."
+msgstr "フォローしている開発者によるものです。この開発者を削除します。"
+
+#: release_tracker.py:1447
+msgid "Rate limit. Try after {time}"
+msgstr "レート制限です。{time}後に再試行してください"
+
+#: release_tracker.py:1693
+msgid "Release tracker"
+msgstr "リリーストラッカー"
+
+#: addonCore.py:93
+msgid "Release tracker..."
+msgstr "リリーストラッカー..."
+
+#: addonCore.py:66
+msgid "Release tracker: press once to open it, twice for the menu"
+msgstr "リリーストラッカー: 1回押すと開き、2回押すとメニューを開きます"
+
+#: release_tracker.py:2088
+msgid "Releases today, newest first:"
+msgstr "本日のリリース（新しい順）:"
+
+#: release_tracker.py:1893
+msgid "Removed {name}"
+msgstr "{name}を削除しました"
+
+#: release_tracker.py:2082
+msgid "Report today"
+msgstr "本日のレポート"
+
+#: addonCore.py:94
+msgid "Report today..."
+msgstr "本日のレポート..."
+
+#: release_tracker.py:1704
+msgid "Repositories:"
+msgstr "リポジトリ:"
+
+#: release_download.py:179
+msgid "Set a download folder"
+msgstr "ダウンロードフォルダを設定"
+
+#: release_tracker.py:143
+msgid "Speech"
+msgstr "音声"
+
+#: release_tracker.py:1512
+#: release_tracker.py:2211
+#: release_tracker.py:2256
+msgid "Tracker not running"
+msgstr "トラッカーが実行されていません"
+
+#: release_tracker.py:1645
+msgid "URL copied"
+msgstr "URLをコピーしました"
+
+#: release_tracker.py:2016
+msgid "Use a full path"
+msgstr "フルパスを使用"
+
+#: release_tracker.py:154
+msgid "bad data"
+msgstr "不正なデータ"
+
+#: release_tracker.py:1111
+msgid "check failed: {reason}"
+msgstr "チェックに失敗しました: {reason}"
+
+#: release_tracker.py:1069
+msgid "error: {reason}"
+msgstr "エラー: {reason}"
+
+#: release_tracker.py:150
+msgid "network error"
+msgstr "ネットワーク エラー"
+
+#: release_tracker.py:1074
+#: release_tracker.py:1115
+msgid "new"
+msgstr "新規"
+
+#: release_tracker.py:148
+msgid "not found"
+msgstr "見つかりません"
+
+#: release_tracker.py:152
+msgid "rate limit"
+msgstr "レート制限"
+
+#: release_tracker.py:131
+msgid "{days} days"
+msgstr "{days} 日"
+
+#: release_tracker.py:135
+msgid "{hours} hours"
+msgstr "{hours} 時間"
+
+#: release_tracker.py:129
+msgid "{minutes} minutes"
+msgstr "{minutes} 分"
+
+#: release_tracker.py:1107
+msgid "{name} {tag}"
+msgstr "{name} {tag}"
+
+#: release_tracker.py:1101
+msgid "{name}, error: {reason}"
+msgstr "{name}、エラー: {reason}"
+
+#: release_tracker.py:1105
+msgid "{name}, no releases"
+msgstr "{name}、リリースなし"
+
+#: release_tracker.py:1102
+msgid "{name}, waiting"
+msgstr "{name}、待機中"

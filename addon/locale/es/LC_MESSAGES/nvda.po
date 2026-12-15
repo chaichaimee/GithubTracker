@@ -1,0 +1,425 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: GithubTracker 2026.12.0\n"
+"Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
+"POT-Creation-Date: 2026-12-15 13:43+0700\n"
+"PO-Revision-Date: \n"
+"Last-Translator: chaiBot and Malee Yamazaki\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: ChaiBot Addon\n"
+
+#: release_tracker.py:1534
+msgid "&Add"
+msgstr "&Añadir"
+
+#: release_tracker.py:1717
+msgid "&Add..."
+msgstr "&Añadir..."
+
+#: release_tracker.py:1750
+msgid "&Browse..."
+msgstr "&Examinar..."
+
+#: release_tracker.py:1535
+#: release_tracker.py:1598
+msgid "&Cancel"
+msgstr "&Cancelar"
+
+#: release_tracker.py:1720
+msgid "&Check now"
+msgstr "&Comprobar ahora"
+
+#: dialogs.py:31
+msgid "&Copy"
+msgstr "&Copiar"
+
+#: release_tracker.py:1721
+#: release_tracker.py:2097
+msgid "&Details"
+msgstr "&Detalles"
+
+#: release_tracker.py:1529
+#: release_tracker.py:1591
+msgid "&Display name:"
+msgstr "&Nombre para mostrar:"
+
+#: release_tracker.py:1661
+#: release_tracker.py:1677
+msgid "&Download"
+msgstr "&Descargar"
+
+#: release_tracker.py:1663
+msgid "&Download {size}"
+msgstr "&Descargar {size}"
+
+#: release_tracker.py:1718
+#: release_tracker.py:1965
+msgid "&Edit..."
+msgstr "&Editar..."
+
+#: release_tracker.py:1731
+msgid "&Interval:"
+msgstr "&Intervalo:"
+
+#: release_tracker.py:1735
+msgid "&Notify:"
+msgstr "&Notificar:"
+
+#: release_tracker.py:1722
+#: release_tracker.py:1967
+#: release_tracker.py:2098
+msgid "&Open page"
+msgstr "&Abrir página"
+
+#: release_tracker.py:1719
+msgid "&Remove"
+msgstr "E&liminar"
+
+#: release_tracker.py:1597
+msgid "&Save"
+msgstr "&Guardar"
+
+#: release_tracker.py:1758
+# keep-identical
+msgid "&Token:"
+msgstr "&Token:"
+
+#: release_tracker.py:1109
+#: release_tracker.py:1429
+#: release_tracker.py:1916
+#: release_tracker.py:2076
+#: release_tracker.py:2143
+msgid "(pre-release)"
+msgstr "(versión preliminar)"
+
+#: release_download.py:157
+msgid "... shortened"
+msgstr "... acortado"
+
+#: dialogs.py:17
+msgid "...truncated"
+msgstr "...truncado"
+
+#: release_tracker.py:134
+msgid "1 hour"
+msgstr "1 hora"
+
+#: release_download.py:175
+msgid "A download is already in progress"
+msgstr "Ya hay una descarga en curso"
+
+#: release_tracker.py:1519
+msgid "Add"
+msgstr "Añadir"
+
+#: release_tracker.py:1859
+msgid "Added {name}"
+msgstr "Añadido {name}"
+
+#: release_tracker.py:1999
+msgid "All seen"
+msgstr "Todo visto"
+
+#: release_tracker.py:1260
+msgid "Already checking"
+msgstr "Ya se está comprobando"
+
+#: release_tracker.py:1853
+msgid "Already tracked"
+msgstr "Ya rastreado"
+
+#: release_tracker.py:140
+msgid "Beep"
+msgstr "Pitido"
+
+#: release_tracker.py:1450
+msgid "Check failed: {reason}"
+msgstr "Error al comprobar: {reason}"
+
+#: addonCore.py:95
+msgid "Check new releases now"
+msgstr "Comprobar nuevas versiones ahora"
+
+#: addonCore.py:95
+msgid "Checking releases..."
+msgstr "Comprobando versiones..."
+
+#: dialogs.py:32
+#: release_tracker.py:1766
+#: release_tracker.py:2099
+msgid "Close"
+msgstr "Cerrar"
+
+#: dialogs.py:48
+msgid "Copied"
+msgstr "Copiado"
+
+#: release_tracker.py:1969
+msgid "Copy &URL"
+msgstr "Copiar &URL"
+
+#: release_tracker.py:1666
+#: release_tracker.py:1678
+msgid "Copy download &URL"
+msgstr "Copiar &URL de descarga"
+
+#: release_tracker.py:1687
+msgid "Copy repository &link"
+msgstr "Copiar &enlace del repositorio"
+
+#: release_tracker.py:1647
+msgid "Could not copy"
+msgstr "No se pudo copiar"
+
+#: release_tracker.py:1638
+msgid "Could not open the browser"
+msgstr "No se pudo abrir el navegador"
+
+#: release_tracker.py:1525
+msgid "Developer or repository:"
+msgstr "Desarrollador o repositorio:"
+
+#: release_tracker.py:1700
+msgid "Developers:"
+msgstr "Desarrolladores:"
+
+#: release_tracker.py:1857
+#: release_tracker.py:1875
+msgid "Display name updated"
+msgstr "Nombre para mostrar actualizado"
+
+#: release_tracker.py:1746
+msgid "Download &folder:"
+msgstr "Carpeta de &descarga:"
+
+#: release_tracker.py:1681
+msgid "Download &source (zip)"
+msgstr "Descargar &código fuente (zip)"
+
+#: release_download.py:243
+msgid "Download failed"
+msgstr "Descarga fallida"
+
+#: release_download.py:219
+msgid "Download failed: the file does not match its checksum"
+msgstr "Error en la descarga: el archivo no coincide con su suma de comprobación"
+
+#: release_download.py:201
+#: release_download.py:211
+msgid "Download failed: the file is too large"
+msgstr "Error en la descarga: el archivo es demasiado grande"
+
+#: release_download.py:217
+msgid "Download failed: the file was empty"
+msgstr "Error en la descarga: el archivo está vacío"
+
+#: release_tracker.py:2041
+msgid "Download folder"
+msgstr "Carpeta de descargas"
+
+#: release_download.py:182
+msgid "Downloading {name}"
+msgstr "Descargando {name}"
+
+#: release_tracker.py:1587
+msgid "Edit"
+msgstr "Editar"
+
+#: release_tracker.py:1457
+msgid "Failed: {failed}"
+msgstr "Erróneos: {failed}"
+
+#: release_tracker.py:1441
+msgid "Fork skipped: {names}"
+msgstr "Bifurcación omitida: {names}"
+
+#: addonCore.py:33
+msgid "GithubTracker"
+msgstr "GithubTracker"
+
+#: release_tracker.py:155
+msgid "HTTP {code}"
+msgstr "HTTP {code}"
+
+#: release_tracker.py:1723
+msgid "Mark all &seen"
+msgstr "Marcar todo como &visto"
+
+#: release_tracker.py:1435
+msgid "New release: {releases}"
+msgstr "Nueva versión: {releases}"
+
+#: release_tracker.py:1439
+msgid "New repository: {names}"
+msgstr "Nuevo repositorio: {names}"
+
+#: release_download.py:172
+msgid "No download address"
+msgstr "Sin dirección de descarga"
+
+#: release_tracker.py:1455
+msgid "No new releases"
+msgstr "No hay nuevas versiones"
+
+#: release_tracker.py:2146
+msgid "No release notes"
+msgstr "No hay notas de la versión"
+
+#: release_tracker.py:2222
+msgid "No release notifications today"
+msgstr "No hay notificaciones de versiones hoy"
+
+#: release_tracker.py:1910
+msgid "No releases yet"
+msgstr "Aún no hay versiones"
+
+#: release_tracker.py:1905
+msgid "No repositories yet"
+msgstr "Aún no hay repositorios"
+
+#: release_tracker.py:1564
+#: release_tracker.py:2026
+msgid "Not valid"
+msgstr "No válido"
+
+#: release_tracker.py:1257
+msgid "Nothing tracked"
+msgstr "Nada rastreado"
+
+#: release_tracker.py:127
+#: release_tracker.py:142
+msgid "Off"
+msgstr "Desactivado"
+
+#: release_tracker.py:1683
+msgid "Open &repository"
+msgstr "Abrir &repositorio"
+
+#: release_tracker.py:1685
+msgid "Open releases &page"
+msgstr "Abrir &página de versiones"
+
+#: release_tracker.py:1887
+msgid "Part of a followed developer. Remove the developer."
+msgstr "Parte de un desarrollador seguido. Eliminar el desarrollador."
+
+#: release_tracker.py:1447
+msgid "Rate limit. Try after {time}"
+msgstr "Límite de peticiones. Inténtelo después de {time}"
+
+#: release_tracker.py:1693
+msgid "Release tracker"
+msgstr "Rastrero de versiones"
+
+#: addonCore.py:93
+msgid "Release tracker..."
+msgstr "Rastrero de versiones..."
+
+#: addonCore.py:66
+msgid "Release tracker: press once to open it, twice for the menu"
+msgstr "Rastrero de versiones: presione una vez para abrirlo, dos veces para el menú"
+
+#: release_tracker.py:2088
+msgid "Releases today, newest first:"
+msgstr "Versiones de hoy, la más reciente primero:"
+
+#: release_tracker.py:1893
+msgid "Removed {name}"
+msgstr "Se eliminó {name}"
+
+#: release_tracker.py:2082
+msgid "Report today"
+msgstr "Informe de hoy"
+
+#: addonCore.py:94
+msgid "Report today..."
+msgstr "Informe de hoy..."
+
+#: release_tracker.py:1704
+msgid "Repositories:"
+msgstr "Repositorios:"
+
+#: release_download.py:179
+msgid "Set a download folder"
+msgstr "Establecer una carpeta de descarga"
+
+#: release_tracker.py:143
+msgid "Speech"
+msgstr "Voz"
+
+#: release_tracker.py:1512
+#: release_tracker.py:2211
+#: release_tracker.py:2256
+msgid "Tracker not running"
+msgstr "El rastreador no se está ejecutando"
+
+#: release_tracker.py:1645
+msgid "URL copied"
+msgstr "URL copiada"
+
+#: release_tracker.py:2016
+msgid "Use a full path"
+msgstr "Utilizar una ruta completa"
+
+#: release_tracker.py:154
+msgid "bad data"
+msgstr "datos erróneos"
+
+#: release_tracker.py:1111
+msgid "check failed: {reason}"
+msgstr "comprobación fallida: {reason}"
+
+#: release_tracker.py:1069
+# keep-identical
+msgid "error: {reason}"
+msgstr "error: {reason}"
+
+#: release_tracker.py:150
+msgid "network error"
+msgstr "error de red"
+
+#: release_tracker.py:1074
+#: release_tracker.py:1115
+msgid "new"
+msgstr "nuevo"
+
+#: release_tracker.py:148
+msgid "not found"
+msgstr "no encontrado"
+
+#: release_tracker.py:152
+msgid "rate limit"
+msgstr "límite de peticiones"
+
+#: release_tracker.py:131
+msgid "{days} days"
+msgstr "{days} días"
+
+#: release_tracker.py:135
+msgid "{hours} hours"
+msgstr "{hours} horas"
+
+#: release_tracker.py:129
+msgid "{minutes} minutes"
+msgstr "{minutes} minutos"
+
+#: release_tracker.py:1107
+msgid "{name} {tag}"
+msgstr "{name} {tag}"
+
+#: release_tracker.py:1101
+# keep-identical
+msgid "{name}, error: {reason}"
+msgstr "{name}, error: {reason}"
+
+#: release_tracker.py:1105
+msgid "{name}, no releases"
+msgstr "{name}, sin versiones"
+
+#: release_tracker.py:1102
+msgid "{name}, waiting"
+msgstr "{name}, esperando"

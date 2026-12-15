@@ -1,0 +1,422 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: GithubTracker 2026.12.0\n"
+"Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
+"POT-Creation-Date: 2026-12-15 13:43+0700\n"
+"PO-Revision-Date: \n"
+"Last-Translator: chaiBot and Malee Yamazaki\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: ChaiBot Addon\n"
+
+#: release_tracker.py:1534
+msgid "&Add"
+msgstr "&เพิ่ม"
+
+#: release_tracker.py:1717
+msgid "&Add..."
+msgstr "เพิ่ม..."
+
+#: release_tracker.py:1750
+msgid "&Browse..."
+msgstr "&เรียกดู..."
+
+#: release_tracker.py:1535
+#: release_tracker.py:1598
+msgid "&Cancel"
+msgstr "ยกเลิก (&C)"
+
+#: release_tracker.py:1720
+msgid "&Check now"
+msgstr "ตรวจสอบทันที(&C)"
+
+#: dialogs.py:31
+msgid "&Copy"
+msgstr "คัดลอก(&C)"
+
+#: release_tracker.py:1721
+#: release_tracker.py:2097
+msgid "&Details"
+msgstr "รายละเอียด(&D)"
+
+#: release_tracker.py:1529
+#: release_tracker.py:1591
+msgid "&Display name:"
+msgstr "ชื่อที่แสดง(&D):"
+
+#: release_tracker.py:1661
+#: release_tracker.py:1677
+msgid "&Download"
+msgstr "ดาวน์โหลด(&D)"
+
+#: release_tracker.py:1663
+msgid "&Download {size}"
+msgstr "ดาวน์โหลด {size}(&D)"
+
+#: release_tracker.py:1718
+#: release_tracker.py:1965
+msgid "&Edit..."
+msgstr "แก้ไข..."
+
+#: release_tracker.py:1731
+msgid "&Interval:"
+msgstr "ช่วงเวลา(&I):"
+
+#: release_tracker.py:1735
+msgid "&Notify:"
+msgstr "แจ้งเตือน(&N):"
+
+#: release_tracker.py:1722
+#: release_tracker.py:1967
+#: release_tracker.py:2098
+msgid "&Open page"
+msgstr "เปิดหน้าเว็บ(&O)"
+
+#: release_tracker.py:1719
+msgid "&Remove"
+msgstr "ลบ(&R)"
+
+#: release_tracker.py:1597
+msgid "&Save"
+msgstr "บันทึก (&S)"
+
+#: release_tracker.py:1758
+msgid "&Token:"
+msgstr "โทเค็น(&T):"
+
+#: release_tracker.py:1109
+#: release_tracker.py:1429
+#: release_tracker.py:1916
+#: release_tracker.py:2076
+#: release_tracker.py:2143
+msgid "(pre-release)"
+msgstr "(รุ่นก่อนวางจำหน่าย)"
+
+#: release_download.py:157
+msgid "... shortened"
+msgstr "... ย่อแล้ว"
+
+#: dialogs.py:17
+msgid "...truncated"
+msgstr "...ถูกตัดทอน"
+
+#: release_tracker.py:134
+msgid "1 hour"
+msgstr "1 ชั่วโมง"
+
+#: release_download.py:175
+msgid "A download is already in progress"
+msgstr "กำลังดำเนินการดาวน์โหลดอยู่แล้ว"
+
+#: release_tracker.py:1519
+msgid "Add"
+msgstr "เพิ่ม"
+
+#: release_tracker.py:1859
+msgid "Added {name}"
+msgstr "เพิ่ม {name} แล้ว"
+
+#: release_tracker.py:1999
+msgid "All seen"
+msgstr "เห็นทั้งหมดแล้ว"
+
+#: release_tracker.py:1260
+msgid "Already checking"
+msgstr "กำลังตรวจสอบอยู่แล้ว"
+
+#: release_tracker.py:1853
+msgid "Already tracked"
+msgstr "ติดตามอยู่แล้ว"
+
+#: release_tracker.py:140
+msgid "Beep"
+msgstr "เสียงบี๊บ"
+
+#: release_tracker.py:1450
+msgid "Check failed: {reason}"
+msgstr "การตรวจสอบล้มเหลว: {reason}"
+
+#: addonCore.py:95
+msgid "Check new releases now"
+msgstr "ตรวจสอบรุ่นใหม่อมตอนนี้"
+
+#: addonCore.py:95
+msgid "Checking releases..."
+msgstr "กำลังตรวจสอบรุ่น..."
+
+#: dialogs.py:32
+#: release_tracker.py:1766
+#: release_tracker.py:2099
+msgid "Close"
+msgstr "ปิด"
+
+#: dialogs.py:48
+msgid "Copied"
+msgstr "คัดลอกแล้ว"
+
+#: release_tracker.py:1969
+msgid "Copy &URL"
+msgstr "คัดลอก &URL"
+
+#: release_tracker.py:1666
+#: release_tracker.py:1678
+msgid "Copy download &URL"
+msgstr "คัดลอก URL การดาวน์โหลด(&U)"
+
+#: release_tracker.py:1687
+msgid "Copy repository &link"
+msgstr "คัดลอกคลังโค้ด (&l)"
+
+#: release_tracker.py:1647
+msgid "Could not copy"
+msgstr "ไม่สามารถคัดลอกได้"
+
+#: release_tracker.py:1638
+msgid "Could not open the browser"
+msgstr "ไม่สามารถเปิดเบราว์เซอร์ได้"
+
+#: release_tracker.py:1525
+msgid "Developer or repository:"
+msgstr "นักพัฒนาหรือคลังโค้ด:"
+
+#: release_tracker.py:1700
+msgid "Developers:"
+msgstr "นักพัฒนา:"
+
+#: release_tracker.py:1857
+#: release_tracker.py:1875
+msgid "Display name updated"
+msgstr "อัปเดตชื่อที่แสดงแล้ว"
+
+#: release_tracker.py:1746
+msgid "Download &folder:"
+msgstr "โฟลเดอร์ดาวน์โหลด (&f)"
+
+#: release_tracker.py:1681
+msgid "Download &source (zip)"
+msgstr "ดาวน์โหลดซอร์สโค้ด (zip) (&s)"
+
+#: release_download.py:243
+msgid "Download failed"
+msgstr "ดาวน์โหลดไม่สำเร็จ"
+
+#: release_download.py:219
+msgid "Download failed: the file does not match its checksum"
+msgstr "ดาวน์โหลดไม่สำเร็จ: ไฟล์ไม่ตรงกับค่าตรวจสอบความถูกต้อง (checksum)"
+
+#: release_download.py:201
+#: release_download.py:211
+msgid "Download failed: the file is too large"
+msgstr "ดาวน์โหลดไม่สำเร็จ: ไฟล์มีขนาดใหญ่เกินไป"
+
+#: release_download.py:217
+msgid "Download failed: the file was empty"
+msgstr "ดาวน์โหลดไม่สำเร็จ: ไฟล์ว่างเปล่า"
+
+#: release_tracker.py:2041
+msgid "Download folder"
+msgstr "โฟลเดอร์ดาวน์โหลด"
+
+#: release_download.py:182
+msgid "Downloading {name}"
+msgstr "กำลังดาวน์โหลด {name}"
+
+#: release_tracker.py:1587
+msgid "Edit"
+msgstr "แก้ไข"
+
+#: release_tracker.py:1457
+msgid "Failed: {failed}"
+msgstr "ไม่สำเร็จ: {failed}"
+
+#: release_tracker.py:1441
+msgid "Fork skipped: {names}"
+msgstr "ข้ามการแยกคลังโค้ด: {names}"
+
+#: addonCore.py:33
+msgid "GithubTracker"
+msgstr "GithubTracker"
+
+#: release_tracker.py:155
+msgid "HTTP {code}"
+msgstr "HTTP {code}"
+
+#: release_tracker.py:1723
+msgid "Mark all &seen"
+msgstr "ทำเครื่องหมายว่าดูทั้งหมดแล้ว (&s)"
+
+#: release_tracker.py:1435
+msgid "New release: {releases}"
+msgstr "รุ่นใหม่: {releases}"
+
+#: release_tracker.py:1439
+msgid "New repository: {names}"
+msgstr "คลังโค้ดใหม่: {names}"
+
+#: release_download.py:172
+msgid "No download address"
+msgstr "ไม่มีที่อยู่สำหรับดาวน์โหลด"
+
+#: release_tracker.py:1455
+msgid "No new releases"
+msgstr "ไม่มีการเผยแพร่ใหม่"
+
+#: release_tracker.py:2146
+msgid "No release notes"
+msgstr "ไม่มีบันทึกประจำรุ่น"
+
+#: release_tracker.py:2222
+msgid "No release notifications today"
+msgstr "ไม่มีการแจ้งเตือนการเผยแพร่ในวันนี้"
+
+#: release_tracker.py:1910
+msgid "No releases yet"
+msgstr "ยังไม่มีการเผยแพร่"
+
+#: release_tracker.py:1905
+msgid "No repositories yet"
+msgstr "ยังไม่มีที่เก็บข้อมูล"
+
+#: release_tracker.py:1564
+#: release_tracker.py:2026
+msgid "Not valid"
+msgstr "ไม่ถูกต้อง"
+
+#: release_tracker.py:1257
+msgid "Nothing tracked"
+msgstr "ไม่มีการติดตาม"
+
+#: release_tracker.py:127
+#: release_tracker.py:142
+msgid "Off"
+msgstr "ปิด"
+
+#: release_tracker.py:1683
+msgid "Open &repository"
+msgstr "เปิด&ที่เก็บข้อมูล"
+
+#: release_tracker.py:1685
+msgid "Open releases &page"
+msgstr "เปิด&หน้าการเผยแพร่"
+
+#: release_tracker.py:1887
+msgid "Part of a followed developer. Remove the developer."
+msgstr "เป็นส่วนหนึ่งของนักพัฒนาที่ติดตามอยู่ ลบนักพัฒนาออก"
+
+#: release_tracker.py:1447
+msgid "Rate limit. Try after {time}"
+msgstr "เกินขีดจำกัดอัตรา ลองอีกครั้งหลังจาก {time}"
+
+#: release_tracker.py:1693
+msgid "Release tracker"
+msgstr "ตัวติดตามการเผยแพร่"
+
+#: addonCore.py:93
+msgid "Release tracker..."
+msgstr "ตัวติดตามการเผยแพร่..."
+
+#: addonCore.py:66
+msgid "Release tracker: press once to open it, twice for the menu"
+msgstr "ตัวติดตามการเผยแพร่: กดหนึ่งครั้งเพื่อเปิด สองครั้งสำหรับเมนู"
+
+#: release_tracker.py:2088
+msgid "Releases today, newest first:"
+msgstr "การเผยแพร่ในวันนี้ เรียงจากใหม่ไปเก่า:"
+
+#: release_tracker.py:1893
+msgid "Removed {name}"
+msgstr "ลบ {name} แล้ว"
+
+#: release_tracker.py:2082
+msgid "Report today"
+msgstr "รายงานวันนี้"
+
+#: addonCore.py:94
+msgid "Report today..."
+msgstr "รายงานวันนี้..."
+
+#: release_tracker.py:1704
+msgid "Repositories:"
+msgstr "ที่เก็บข้อมูล:"
+
+#: release_download.py:179
+msgid "Set a download folder"
+msgstr "กำหนดโฟลเดอร์ดาวน์โหลด"
+
+#: release_tracker.py:143
+msgid "Speech"
+msgstr "เสียงพูด"
+
+#: release_tracker.py:1512
+#: release_tracker.py:2211
+#: release_tracker.py:2256
+msgid "Tracker not running"
+msgstr "ตัวติดตามไม่ทำงาน"
+
+#: release_tracker.py:1645
+msgid "URL copied"
+msgstr "คัดลอก URL แล้ว"
+
+#: release_tracker.py:2016
+msgid "Use a full path"
+msgstr "ใช้เส้นทางเต็ม"
+
+#: release_tracker.py:154
+msgid "bad data"
+msgstr "ข้อมูลไม่ถูกต้อง"
+
+#: release_tracker.py:1111
+msgid "check failed: {reason}"
+msgstr "การตรวจสอบล้มเหลว: {reason}"
+
+#: release_tracker.py:1069
+msgid "error: {reason}"
+msgstr "เกิดข้อผิดพลาด: {reason}"
+
+#: release_tracker.py:150
+msgid "network error"
+msgstr "ข้อผิดพลาดของเครือข่าย"
+
+#: release_tracker.py:1074
+#: release_tracker.py:1115
+msgid "new"
+msgstr "ใหม่"
+
+#: release_tracker.py:148
+msgid "not found"
+msgstr "ไม่พบ"
+
+#: release_tracker.py:152
+msgid "rate limit"
+msgstr "ขีดจำกัดอัตราการเรียก"
+
+#: release_tracker.py:131
+msgid "{days} days"
+msgstr "{days} วัน"
+
+#: release_tracker.py:135
+msgid "{hours} hours"
+msgstr "{hours} ชั่วโมง"
+
+#: release_tracker.py:129
+msgid "{minutes} minutes"
+msgstr "{minutes} นาที"
+
+#: release_tracker.py:1107
+msgid "{name} {tag}"
+msgstr "{name} {tag}"
+
+#: release_tracker.py:1101
+msgid "{name}, error: {reason}"
+msgstr "{name} เกิดข้อผิดพลาด: {reason}"
+
+#: release_tracker.py:1105
+msgid "{name}, no releases"
+msgstr "{name} ไม่มีรุ่นที่ปล่อยออกมา"
+
+#: release_tracker.py:1102
+msgid "{name}, waiting"
+msgstr "{name} กำลังรอ"

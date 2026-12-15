@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>GithubTracker NVDA-Erweiterung</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: #fff;
+    padding: 20px 40px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+h1, h2, h3 {
+    text-align: center;
+}
+b {
+    font-weight: bold;
+}
+.section {
+    margin-bottom: 30px;
+}
+.nvda-logo {
+    display: block;
+    margin: 0 auto 20px;
+    width: 120px;
+    height: auto;
+}
+.hotkey {
+    background: #f8f9fa;
+    border-left: 4px solid #3498db;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+}
+.tap-explanation {
+    background: #e8f4fc;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+.feature-item {
+    margin: 15px 0;
+    padding-left: 10px;
+}
+.note {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="section">
+    <img src="https://www.nvaccess.org/files/nvda/documentation/userGuide/images/nvda.ico" alt="NVDA-Logo" class="nvda-logo">
+    <h1>GithubTracker</h1>
+    <br>
+    <p style="text-align: center;">Verpassen Sie keine neue Version der Entwickler, denen Sie auf GitHub folgen.</p>
+</div>
+<br>
+<div class="section">
+    <p style="text-align: center;"><b>Autor:</b> chai chaimee</p>
+    <p style="text-align: center;"><b>URL:</b> https://github.com/chaichaimee/GithubTracker</p>
+</div>
+<br>
+
+<div class="section">
+<h3>Einführung</h3>
+<br>
+<p>GithubTracker behält GitHub für Sie im Blick. Fügen Sie die Entwickler oder einzelnen Repositories hinzu, die Ihnen wichtig sind – die Erweiterung prüft sie im Hintergrund und benachrichtigt Sie, sobald eine neue Version erscheint. Danach können Sie die Versionshinweise lesen, die Release-Seite öffnen oder die Release-Datei direkt auf Ihren Computer herunterladen – alles über übersichtliche, tastaturfreundliche Listen und Menüs.</p>
+<br>
+<p>Die Erweiterung richtet sich an Nutzer, die Add-on-Autoren und anderen Entwicklern folgen: Anstatt jedes Repository einzeln aufzurufen und nachzusehen, ob etwas Neues veröffentlicht wurde, bringt Ihnen der Tracker die Neuigkeiten direkt, markiert Neues und führt einen Tagesbericht über jede angekündigte Version.</p>
+</div>
+<br>
+
+<div class="section">
+<h3>Tastenkombinationen</h3>
+<div class="hotkey">
+<b>Alt+Windows+G</b><br>
+Einmaliges Drücken: Öffnet das Fenster „Release-Tracker“ (schließt das Menü, falls es geöffnet ist)<br>
+Zweimaliges Drücken: Öffnet das GithubTracker-Menü
+</div>
+<br>
+<p>Die Tastenkombination kann im NVDA-Dialog „Tastaturbefehle“ unter der Kategorie „GithubTracker“ geändert werden.</p>
+</div>
+<br>
+
+<div class="section">
+<h3>Funktionen</h3>
+<br>
+
+<div class="feature-item">
+<h4>Das GithubTracker-Menü</h4>
+<p>Bei zweimaligem Drücken öffnet sich ein kleines schwebendes Menü. Mit <b>Pfeil nach oben</b> und <b>Pfeil nach unten</b> bewegen Sie sich darin (die Auswahl springt vom letzten zum ersten Eintrag und umgekehrt), mit <b>Eingabe</b> führen Sie den gewählten Eintrag aus und mit <b>Escape</b> schließen Sie es. Das Menü schließt sich außerdem nach 20 Sekunden ohne Tastendruck automatisch sowie beim Wechseln in ein anderes Fenster. Nach einer Auswahl kehren Sie zum Fenster zurück, in dem Sie gearbeitet haben.</p>
+<br>
+<p>Das Menü enthält drei Einträge:</p>
+<br>
+<p>1. <b>Release-Tracker...</b> öffnet das Hauptfenster „Release-Tracker“.<br>
+2. <b>Heutiger Bericht...</b> öffnet die Liste der heute angekündigten Versionen.<br>
+3. <b>Jetzt auf neue Versionen prüfen</b> überprüft sofort alle verfolgten Einträge und meldet beim Start „Suche nach neuen Versionen...“.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h4>Das Fenster „Release-Tracker“</h4>
+<p>Dies ist das Hauptfenster. Es enthält zwei Listen: <b>Entwickler</b> und <b>Repositories</b>. Die Liste „Repositories“ zeigt stets die Repositories des in der Liste „Entwickler“ ausgewählten Entwicklers.</p>
+<br>
+<p>Jede Zeile wird klar verständlich angesagt:</p>
+<br>
+<p>- Eine Entwicklerzeile zeigt den Anzeigenamen, zum Beispiel „Chai Chaimee, neu“.<br>
+- Eine Repository-Zeile zeigt den Repository-Namen und das Tag der neuesten Version, zum Beispiel „GithubTracker 1.2.0“.<br>
+- „(Vorabversion)“ wird angehängt, wenn die neueste Version eine Vorabversion (Pre-Release) ist. Als neueste Version gilt die aktuellste Nicht-Vorabversion; gibt es keine, die insgesamt neueste Version.<br>
+- „neu“ wird angehängt, wenn es eine Version (oder bei einem verfolgten Entwickler ein Repository) gibt, die Sie noch nicht angesehen haben.<br>
+- „ausstehend“ bedeutet, dass das Repository noch nicht geprüft wurde. „keine Versionen“ bedeutet, dass keine vorhanden sind.<br>
+- „Fehler: ...“ oder „Prüfung fehlgeschlagen: ...“ nennt den Grund, wenn GitHub nicht abgefragt werden konnte: nicht gefunden, Netzwerkfehler, Rate-Limit, ungültige Daten oder ein HTTP-Code.</p>
+<br>
+<p>Entwickler mit der Markierung „neu“ stehen oben. Andere Entwickler folgen in alphabetischer Reihenfolge ihres Anzeigenamens. In der Liste „Repositories“ stehen Repositories mit einer neuen Version oben, die übrigen behalten ihre Reihenfolge.</p>
+<br>
+<p>Tastaturbedienung:</p>
+<br>
+<p>- <b>Eingabe</b> auf einem Entwickler wechselt zu den Repositories dieses Entwicklers (oder öffnet „Details“, wenn keine vorhanden sind).<br>
+- <b>Eingabe</b> auf einem Repository öffnet dessen „Details“.<br>
+- <b>Escape</b> schließt das Fenster.<br>
+- Die Kontextmenütaste oder ein Rechtsklick öffnet ein Menü für die ausgewählte Zeile (siehe „Kontextmenüs“).</p>
+<br>
+<p>Die Schaltflächen sind: <b>Hinzufügen...</b> (Alt+A), <b>Bearbeiten...</b> (Alt+E), <b>Entfernen</b> (Alt+R), <b>Jetzt prüfen</b> (Alt+C), <b>Details</b> (Alt+D), <b>Seite öffnen</b> (Alt+O), <b>Alle als gelesen markieren</b> (Alt+S) und <b>Schließen</b>.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h4>Entwickler oder Repository hinzufügen</h4>
+<p>Sie können einem ganzen Entwickler folgen – dabei werden alle eigenen Repositories dieses Entwicklers verfolgt (Forks und archivierte Repositories werden ausgelassen) – oder einem einzelnen Repository folgen.</p>
+<br>
+<div class="tap-explanation">
+<p><b>Schritt für Schritt:</b></p>
+<p>1. Drücken Sie im Fenster „Release-Tracker“ <b>Alt+A</b> (Hinzufügen...).<br>
+2. Geben oder fügen Sie im Feld „Entwickler oder Repository“ ein, was Sie verfolgen möchten. Folgende Formen werden akzeptiert: <b>chaichaimee</b>, <b>chaichaimee/GithubTracker</b>, <b>https://github.com/chaichaimee</b> und <b>https://github.com/chaichaimee/GithubTracker</b>.<br>
+3. Das Feld „Anzeigename“ füllt sich automatisch mit dem bereits für diesen Entwickler verwendeten Namen oder dem Kontonamen des Entwicklers. Tragen Sie dort bei Bedarf Ihren eigenen Namen ein; sobald Sie dies tun, wird das Feld nicht mehr automatisch ausgefüllt.<br>
+4. Drücken Sie <b>Eingabe</b> oder die Schaltfläche „Hinzufügen“. Ist der Text kein gültiger Entwickler und kein gültiges Repository, hören Sie „Ungültig“ und bleiben im Eingabefeld.<br>
+5. Sie hören „Hinzugefügt“ gefolgt vom Namen, und eine Prüfung startet sofort.</p>
+</div>
+<br>
+<p>Wenn Sie etwas hinzufügen, das bereits verfolgt wird, hören Sie „Bereits verfolgt“. Wurde nur der Anzeigename geändert, hören Sie „Anzeigename aktualisiert“. Ein namentlich hinzugefügtes Repository wird einmal geprüft; stellt sich heraus, dass es ein Fork ist, wird es verworfen und als „Fork übersprungen“ gemeldet.</p>
+<br>
+<p>Die erste Prüfung eines neuen Entwicklers oder Repositories erfasst nur den bestehenden Stand. Versionen und Repositories, die bei dieser ersten Prüfung gefunden werden, werden nicht als neu gemeldet.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h4>Anzeigenamen</h4>
+<p>Jeder Entwickler wird mit einem Anzeigenamen von bis zu 60 Zeichen angezeigt. Zum Ändern wählen Sie den Entwickler aus, drücken <b>Alt+E</b> (Bearbeiten...), geben den neuen Namen ein und drücken <b>Eingabe</b>. Wenn Sie das Feld leer lassen oder den Kontonamen selbst eingeben, wird wieder der Kontoname verwendet.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h4>Versionshinweise lesen</h4>
+<div class="tap-explanation">
+<p><b>Schritt für Schritt:</b></p>
+<p>1. Wählen Sie ein Repository in der Liste „Repositories“ aus.<br>
+2. Drücken Sie <b>Eingabe</b> oder <b>Alt+D</b> (Details).<br>
+3. Ein schreibgeschütztes Fenster mit den neuesten Versionen dieses Repositories (bis zu fünf) öffnet sich. Jeder Eintrag zeigt das Tag, gegebenenfalls „(Vorabversion)“, das Veröffentlichungsdatum und die Versionshinweise (die ersten 700 Zeichen).<br>
+4. Drücken Sie die Schaltfläche <b>Kopieren</b>, um den gesamten Text in die Zwischenablage zu legen, oder <b>Escape</b> zum Schließen.<br>
+5. Das Repository ist nun als gesehen markiert und die Markierung „neu“ verschwindet.</p>
+</div>
+<br>
+<p>„Details“ bei einem Entwickler zeigt stattdessen die Liste der Repositories dieses Entwicklers. Hat ein Repository noch keine Versionen, hören Sie „Noch keine Versionen“.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h4>Seiten öffnen und Versionen als gesehen markieren</h4>
+<p><b>Seite öffnen</b> (Alt+O) öffnet GitHub in Ihrem Browser: bei einem Entwickler das Entwicklerprofil, bei einem Repository die Seite der neuesten Version (bzw. die Releases-Seite, falls noch keine Version vorhanden ist). Das Öffnen einer Repository-Seite markiert es als gesehen.</p>
+<br>
+<p><b>Alle als gelesen markieren</b> (Alt+S) entfernt alle „neu“-Markierungen auf einmal und meldet „Alle als gelesen markiert“.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h4>Automatische Prüfungen und Benachrichtigungen</h4>
+<p>Solange NVDA läuft, prüft die Erweiterung Ihre Liste im Hintergrund. Die erste Hintergrundprüfung erfolgt 45 Sekunden nach dem Start von NVDA. Zwei Einstellungen am unteren Fensterrand steuern dies:</p>
+<br>
+<p>- <b>Intervall</b> (Alt+I): Wie häufig geprüft wird. Zur Auswahl stehen: Aus, 15 Minuten, 30 Minuten, 1 Stunde, 2 Stunden, 4 Stunden, 12 Stunden, 24 Stunden und 7 Tage. Standard ist 1 Stunde. Bei „Aus“ finden keine Hintergrundprüfungen statt, manuelle Prüfungen sind aber weiterhin möglich.<br>
+- <b>Benachrichtigen</b> (Alt+N): Wie eine neue Version angesagt wird. <b>Sprache</b> (Standard) spielt einen kurzen Signalton und spricht dann, zum Beispiel „Neue Version: chaichaimee/GithubTracker 1.2.0“. <b>Signalton</b> spielt nur zwei kurze Signaltöne. <b>Aus</b> bleibt still; die „neu“-Markierungen erscheinen weiterhin in den Listen.</p>
+<br>
+<p>Ein neues Repository eines verfolgten Entwicklers wird als „Neues Repository“ gefolgt vom Namen angesagt.</p>
+<br>
+<p>Um Anfragen zu sparen, werden Repositories, die lange inaktiv waren, im Hintergrund seltener abgefragt: Ein Repository, dessen neueste Version älter als 30 Tage ist, wird alle 6 Stunden abgefragt; eines, dessen Version älter als 180 Tage ist oder das keine Versionen hat, alle 24 Stunden. Repositories mit einer aktuellen Version werden bei jeder Prüfung abgefragt. <b>Jetzt prüfen</b> fragt immer jedes Repository ab.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h4>Jetzt prüfen</h4>
+<p>Drücken Sie im Fenster <b>Alt+C</b> oder wählen Sie im Menü „Jetzt auf neue Versionen prüfen“, um sofort alles zu überprüfen. Während der Prüfung wiederholt sich ein sanfter Fortschrittston. Wenn sie beendet ist, hören Sie eine Zusammenfassung, zum Beispiel:</p>
+<br>
+<p>- „Neue Version: ...“ gefolgt von jeder neuen Version, „Neues Repository: ...“ und „Fork übersprungen: ...“.<br>
+- „Keine neuen Versionen“, wenn nichts Neues vorliegt.<br>
+- „Rate-Limit. Erneut versuchen nach“ und einer Uhrzeit, wenn GitHub die Erweiterung zum Warten aufgefordert hat. Hintergrundprüfungen pausieren bis zu diesem Zeitpunkt.<br>
+- „Prüfung fehlgeschlagen“ mit dem Grund oder „Fehlgeschlagen“ mit einer Anzahl, wenn einige Prüfungen nicht durchgeführt werden konnten.</p>
+<br>
+<p>Wird nichts verfolgt, hören Sie „Nichts verfolgt“; läuft bereits eine Prüfung, hören Sie „Prüfung läuft bereits“.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h4>Heutiger Bericht</h4>
+<p>Wählen Sie im Menü „Heutiger Bericht...“, um jede heute angekündigte Version zu sehen, die neueste zuerst. Jede Zeile lautet etwa „chaichaimee/GithubTracker 1.2.0, 14:35“. Die Erweiterung merkt sich die letzten 50 angekündigten Versionen. Wurde heute nichts angekündigt, hören Sie „Heute keine Versionsbenachrichtigungen“.</p>
+<br>
+<p>Im Bericht zeigen <b>Eingabe</b> oder <b>Details</b> die Versionshinweise, und <b>Seite öffnen</b> öffnet die Version auf GitHub. Das Kontextmenü bietet dieselben Download- und Link-Einträge wie das Tracker-Fenster. Die Liste aktualisiert sich nach jeder Prüfung automatisch.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h4>Kontextmenüs</h4>
+<p>Drücken Sie in einer Zeile die Kontextmenütaste (oder klicken Sie mit der rechten Maustaste):</p>
+<br>
+<p><b>Bei einem Entwickler:</b> Bearbeiten..., Seite öffnen, URL kopieren.</p>
+<br>
+<p><b>Bei einem Repository und bei einer Version im heutigen Bericht:</b></p>
+<p>- <b>Herunterladen</b>: Speichert die Release-Datei. Hat die Version eine Datei, zeigt der Eintrag deren Größe, zum Beispiel „Herunterladen 1,56 MB“. Hat sie mehrere Dateien, öffnet „Herunterladen“ eine Liste der Dateien jeweils mit Größe.<br>
+- <b>Download-Adresse kopieren</b>: Kopiert die Adresse der Datei (bei mehreren Dateien ebenfalls eine Liste).<br>
+- <b>Quellcode (ZIP) herunterladen</b>: Speichert den Quellcode dieser Version als ZIP-Datei.<br>
+- <b>Repository öffnen</b>, <b>Releases-Seite öffnen</b> und <b>Repository-Link kopieren</b>.</p>
+<br>
+<p>Add-on-Pakete (.nvda-addon) werden zuerst aufgeführt, danach ZIP-Dateien, bis zu 12 Dateien pro Version.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h4>Eine Version herunterladen</h4>
+<div class="tap-explanation">
+<p><b>Schritt für Schritt:</b></p>
+<p>1. Wählen Sie ein Repository (oder eine Version im heutigen Bericht) aus und öffnen Sie das Kontextmenü.<br>
+2. Wählen Sie <b>Herunterladen</b> und bei mehreren Dateien die gewünschte Datei.<br>
+3. Sie hören „Wird heruntergeladen“ gefolgt vom Namen. Der Download läuft im Hintergrund, sodass Sie weiterarbeiten können.<br>
+4. Wenn er abgeschlossen ist, hören Sie einen kurzen Signalton und die Datei liegt in Ihrem Download-Ordner.</p>
+</div>
+<br>
+<p>Die Datei wird zunächst unter einem temporären Namen geschrieben und erst nach Abschluss umbenannt. Dateien über 256 MB werden abgelehnt. Wenn GitHub für die Datei eine Prüfsumme bereitstellt, prüft die Erweiterung diese und lehnt eine nicht übereinstimmende Datei ab. Es läuft jeweils nur ein Download („Ein Download läuft bereits“). Mögliche Ansagen: „Download fehlgeschlagen“, „Download fehlgeschlagen: Datei ist zu groß“, „Download fehlgeschlagen: Datei war leer“ und „Download fehlgeschlagen: Datei stimmt nicht mit Prüfsumme überein“.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h4>Download-Ordner</h4>
+<p>Das Feld <b>Download-Ordner</b> (Alt+F) legt fest, wo Dateien gespeichert werden. Es muss ein vollständiger Pfad sein, sonst hören Sie „Vollständigen Pfad verwenden“. Drücken Sie <b>Durchsuchen...</b> (Alt+B), um stattdessen einen Ordner auszuwählen. Lassen Sie das Feld leer, um den Windows-Ordner „Downloads“ zu verwenden. Kann Windows diesen nicht ermitteln, hören Sie „Download-Ordner festlegen“.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h4>GitHub-Token</h4>
+<p>Das optionale Feld <b>Token</b> (Alt+T) nimmt ein GitHub-Zugriffstoken auf. Der Text ist verborgen. Ist ein Token gesetzt, wird es mit den Anfragen an die GitHub-API gesendet – und nur an die GitHub-API. Ein leeres Feld entfernt das Token. Sieht der Text nicht nach einem Token aus, hören Sie „Ungültig“ und der gespeicherte Wert wird wieder angezeigt.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h4>Entfernen</h4>
+<p>Wählen Sie eine Zeile und drücken Sie <b>Alt+R</b> (Entfernen).</p>
+<br>
+<p>- Bei einem Entwickler: Der Entwickler und jedes unter diesem Namen aufgeführte Repository werden nicht mehr verfolgt.<br>
+- Bei einem namentlich hinzugefügten Repository: Dieses Repository wird nicht mehr verfolgt.<br>
+- Bei einem Repository eines verfolgten Entwicklers: Sie hören „Teil eines verfolgten Entwicklers. Entfernen Sie den Entwickler.“ Entfernen Sie den Entwickler, um es nicht mehr zu verfolgen.</p>
+<br>
+<p>Sie hören „Entfernt“ gefolgt vom Namen.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h4>Netzwerknutzung</h4>
+<div class="note">
+<p>GithubTracker verbindet sich für seine Arbeit mit dem Internet. Es kontaktiert ausschließlich GitHub:</p>
+<br>
+<p>- <b>api.github.com</b>, um die Liste der Repositories eines Entwicklers und die Releases jedes Repositories abzurufen.<br>
+- <b>github.com</b>, um eine Release-Datei oder ein Quellcode-ZIP herunterzuladen – nur wenn Sie „Herunterladen“ wählen.<br>
+- Ihr Browser öffnet GitHub-Seiten nur, wenn Sie „Seite öffnen“ oder „Repository öffnen“ wählen.</p>
+<br>
+<p>Wenn Sie ein Token eingeben, wird es nur an die GitHub-API gesendet. An niemanden sonst wird etwas übertragen.</p>
+</div>
+</div>
+<br>
+
+<div class="feature-item">
+<h4>Speicherort Ihrer Daten</h4>
+<p>Ihre Liste, Einstellungen und der Benachrichtigungsverlauf werden auf Ihrem Computer im NVDA-Konfigurationsordner unter ChaiChaimee\GithubTracker gespeichert. Jeder Entwickler hat dort im Ordner „Developers“ eine eigene Datei. Ihre Einstellungen werden beim Ändern und beim Beenden von NVDA gespeichert.</p>
+</div>
+
+</div>
+
+<br><br>
+<h2>Unterstützen</h2>
+    <p>Wenn dieses Werkzeug Ihnen den Alltag erleichtert hat, erwägen Sie bitte, das nächste Update mit einer kleinen Spende zu unterstützen.</p>
+<br>
+<p>
+  <a href="https://buy.stripe.com/dRm9AU1xQ3Ds22N6VK1VK01">
+    <img src="https://img.shields.io/badge/Donate-Support%20Me-blue?style=for-the-badge&logo=stripe" alt="Unterstützen">
+  </a>
+</p>
+<br>
+<p>Ihre Unterstützung bedeutet mir viel. Lassen Sie uns gemeinsam etwas Großartiges schaffen</p>
+<br>
+  <div class="footer-note">
+<p>&copy; 2026 Chai Chaimee NVDA-Erweiterung Veröffentlicht unter GNU GPL</p>
+</div>
+
+</div> <!-- End container -->
+</body>
+</html>
