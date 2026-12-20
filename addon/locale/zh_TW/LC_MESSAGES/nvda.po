@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GithubTracker 2027.1.0\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-12-15 17:34+0700\n"
+"POT-Creation-Date: 2026-12-20 08:05+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: Chinese (Traditional)\n"
@@ -12,24 +12,25 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: ChaiBot Addon\n"
 
-#: release_tracker.py:1544
+#: release_tracker.py:1839
 msgid "&Add"
 msgstr "&新增"
 
-#: release_tracker.py:1790
+#: release_tracker.py:2173
+#: release_tracker.py:2781
 msgid "&Add..."
 msgstr "新增(&A)..."
 
-#: release_tracker.py:1823
+#: release_tracker.py:2312
 msgid "&Browse..."
 msgstr "瀏覽...(&B)"
 
-#: release_tracker.py:1545
-#: release_tracker.py:1608
+#: release_tracker.py:1840
+#: release_tracker.py:1903
 msgid "&Cancel"
 msgstr "取消(&C)"
 
-#: release_tracker.py:1793
+#: release_tracker.py:2176
 msgid "&Check now"
 msgstr "立即檢查(&C)"
 
@@ -37,67 +38,88 @@ msgstr "立即檢查(&C)"
 msgid "&Copy"
 msgstr "複製(&C)"
 
-#: release_tracker.py:1794
-#: release_tracker.py:2283
+#: release_tracker.py:2738
+msgid "&Delete"
+msgstr "刪除(&D)"
+
+#: release_tracker.py:2738
+msgid "&Delete favorites"
+msgstr "刪除最愛(&D)"
+
+#: release_tracker.py:2177
+#: release_tracker.py:3007
 msgid "&Details"
 msgstr "詳細資料(&D)"
 
-#: release_tracker.py:1539
-#: release_tracker.py:1601
+#: release_tracker.py:2803
+msgid "&Developers and Repository"
+msgstr "開發者與儲存庫(&D)"
+
+#: release_tracker.py:1834
+#: release_tracker.py:1896
 msgid "&Display name:"
 msgstr "顯示名稱(&D)："
 
-#: release_tracker.py:1702
-#: release_tracker.py:1718
-#: release_tracker.py:2157
+#: release_tracker.py:1997
+#: release_tracker.py:2013
+#: release_tracker.py:2833
 msgid "&Download"
 msgstr "下載(&D)"
 
-#: release_tracker.py:1704
+#: release_tracker.py:1999
 msgid "&Download {size}"
 msgstr "下載 {size} (&D)"
 
-#: release_tracker.py:1791
-#: release_tracker.py:2110
+#: release_tracker.py:2174
+#: release_tracker.py:2736
 msgid "&Edit..."
 msgstr "編輯(&E)..."
 
-#: release_tracker.py:1804
-msgid "&Interval:"
-msgstr "間隔(&I)："
-
-#: release_tracker.py:1808
+#: release_tracker.py:2297
 msgid "&Notify:"
 msgstr "通知(&N)："
 
-#: release_tracker.py:1795
-#: release_tracker.py:2112
-#: release_tracker.py:2284
+#: release_tracker.py:2178
+#: release_tracker.py:2741
+#: release_tracker.py:3008
 msgid "&Open page"
 msgstr "開啟頁面(&O)"
 
-#: release_tracker.py:1792
+#: release_tracker.py:2175
+#: release_tracker.py:2241
 msgid "&Remove"
 msgstr "移除(&R)"
 
-#: release_tracker.py:1607
+#: release_tracker.py:2241
+msgid "&Remove favorite"
+msgstr "移除最愛(&R)"
+
+#: release_tracker.py:2803
+msgid "&Repository only"
+msgstr "僅限儲存庫(&R)"
+
+#: release_tracker.py:1902
 msgid "&Save"
 msgstr "儲存(&S)"
 
-#: release_tracker.py:1831
+#: release_tracker.py:2320
 msgid "&Token:"
 msgstr "金鑰(&T)："
 
-#: release_tracker.py:1116
-#: release_tracker.py:1439
-#: release_tracker.py:1735
-#: release_tracker.py:1746
-#: release_tracker.py:2055
-#: release_tracker.py:2262
+#: release_tracker.py:2208
+msgid "&View:"
+msgstr "檢視(&V)："
+
+#: release_tracker.py:1386
+#: release_tracker.py:1725
+#: release_tracker.py:2100
+#: release_tracker.py:2111
+#: release_tracker.py:2672
+#: release_tracker.py:2986
 msgid "(pre-release)"
 msgstr "(預發行版本)"
 
-#: release_download.py:157
+#: release_download.py:165
 msgid "... shortened"
 msgstr "... 已縮短"
 
@@ -105,61 +127,109 @@ msgstr "... 已縮短"
 msgid "...truncated"
 msgstr "...已截斷"
 
-#: release_tracker.py:134
+#: release_tracker.py:153
 msgid "1 hour"
 msgstr "1 小時"
 
-#: release_tracker.py:1683
+#: release_tracker.py:1978
 msgid "32-bit"
 msgstr "32 位元"
 
-#: release_tracker.py:1681
+#: release_tracker.py:1976
 msgid "64-bit"
 msgstr "64 位元"
 
-#: release_download.py:175
+#: release_download.py:183
 msgid "A download is already in progress"
 msgstr "下載作業正在進行中"
 
-#: release_tracker.py:1529
+#: release_tracker.py:1824
 msgid "Add"
 msgstr "新增"
 
-#: release_tracker.py:1993
-msgid "Added {name}"
-msgstr "已新增 {name}"
+#: release_tracker.py:2579
+msgid "Add in Release tracker"
+msgstr "新增至發布追蹤器"
 
-#: release_tracker.py:2180
+#: release_tracker.py:2786
+msgid "Add to &favorites"
+msgstr "新增至最愛(&F)"
+
+#: release_tracker.py:2271
+msgid "Added {name} to favorites"
+msgstr "已將 {name} 新增至最愛"
+
+#: release_tracker.py:2598
+msgid "Added {name} to {developer}"
+msgstr "已將 {name} 新增至 {developer}"
+
+#: release_tracker.py:2596
+msgid "Added {name}, all repositories"
+msgstr "已新增 {name}，所有儲存庫"
+
+#: release_tracker.py:2600
+msgid "Added {name}, repository only"
+msgstr "已新增 {name}，僅限儲存庫"
+
+#: release_tracker.py:2656
+msgid "All"
+msgstr "全部"
+
+#: release_tracker.py:2856
 msgid "All seen"
 msgstr "全部標為已讀"
 
-#: release_tracker.py:1270
+#: release_tracker.py:1329
+msgid "All, favorites: {count}"
+msgstr "全部，最愛：{count}"
+
+#: release_tracker.py:1329
+msgid "All, repositories: {count}"
+msgstr "全部，儲存庫：{count}"
+
+#: release_tracker.py:1545
 msgid "Already checking"
 msgstr "正在檢查中"
 
-#: release_tracker.py:1987
-msgid "Already tracked"
-msgstr "已追蹤"
-
-#: release_tracker.py:140
+#: release_tracker.py:159
 msgid "Beep"
 msgstr "嗶聲"
 
-#: release_tracker.py:1460
+#: release_tracker.py:2627
+msgid "Cannot remove this row"
+msgstr "無法移除此列"
+
+#: release_tracker.py:2293
+msgid "Chec&k every:"
+msgstr "檢查頻率(&K)："
+
+#: release_tracker.py:1752
 msgid "Check failed: {reason}"
 msgstr "檢查失敗：{reason}"
 
-#: addonCore.py:95
+#: addonCore.py:96
 msgid "Check new releases now"
 msgstr "立即檢查新版本"
 
-#: addonCore.py:95
+#: addonCore.py:96
 msgid "Checking releases..."
 msgstr "正在檢查版本..."
 
+#: release_tracker.py:2608
+msgid "Choose a developer"
+msgstr "選擇開發者"
+
+#: release_tracker.py:2263
+msgid "Choose a repository"
+msgstr "選擇儲存庫"
+
+#: release_tracker.py:2694
+msgid "Choose an item"
+msgstr "選擇項目"
+
 #: dialogs.py:32
-#: release_tracker.py:1839
-#: release_tracker.py:2285
+#: release_tracker.py:2189
+#: release_tracker.py:3009
 msgid "Close"
 msgstr "關閉"
 
@@ -167,87 +237,114 @@ msgstr "關閉"
 msgid "Copied"
 msgstr "已複製"
 
-#: release_tracker.py:2114
+#: release_tracker.py:2743
 msgid "Copy &URL"
 msgstr "複製網址(&U)"
 
-#: release_tracker.py:1707
-#: release_tracker.py:1719
-#: release_tracker.py:2159
+#: release_tracker.py:2002
+#: release_tracker.py:2014
+#: release_tracker.py:2835
 msgid "Copy download &URL"
 msgstr "複製下載 &URL"
 
-#: release_tracker.py:1728
+#: release_tracker.py:2023
 msgid "Copy repository &link"
 msgstr "複製儲存庫(&L)"
 
-#: release_tracker.py:1657
+#: release_tracker.py:1952
 msgid "Could not copy"
 msgstr "無法複製"
 
-#: release_tracker.py:1648
+#: release_tracker.py:1943
 msgid "Could not open the browser"
 msgstr "無法開啟瀏覽器"
 
-#: release_tracker.py:1535
-msgid "Developer or repository:"
-msgstr "開發者或儲存庫："
+#: release_tracker.py:2813
+msgid "Developers and Repository"
+msgstr "開發者與儲存庫"
 
-#: release_tracker.py:1763
+#: release_tracker.py:2138
 msgid "Developers:"
 msgstr "開發者："
 
-#: release_tracker.py:1991
-#: release_tracker.py:2009
+#: release_tracker.py:2807
+msgid "Display for&mat"
+msgstr "顯示格式(&F)"
+
+#: release_tracker.py:2814
+msgid "Display format: {format}"
+msgstr "顯示格式：{format}"
+
+#: release_tracker.py:2619
 msgid "Display name updated"
 msgstr "顯示名稱已更新"
 
-#: release_tracker.py:1819
+#: release_tracker.py:2308
 msgid "Download &folder:"
 msgstr "下載資料夾(&F)："
 
-#: release_tracker.py:1722
+#: release_tracker.py:2017
 msgid "Download &source (zip)"
 msgstr "下載原始碼 (zip)(&S)"
 
-#: release_download.py:243
+#: release_download.py:264
 msgid "Download failed"
 msgstr "下載失敗"
 
-#: release_download.py:219
+#: release_download.py:211
+msgid "Download failed: not enough disk space"
+msgstr "下載失敗：磁碟空間不足"
+
+#: release_download.py:240
 msgid "Download failed: the file does not match its checksum"
 msgstr "下載失敗：檔案與檢查碼不符"
 
-#: release_download.py:201
-#: release_download.py:211
+#: release_download.py:221
+#: release_download.py:232
 msgid "Download failed: the file is too large"
 msgstr "下載失敗：檔案太大"
 
-#: release_download.py:217
+#: release_download.py:238
 msgid "Download failed: the file was empty"
 msgstr "下載失敗：檔案為空"
 
-#: release_tracker.py:2222
+#: release_tracker.py:2898
 msgid "Download folder"
 msgstr "下載資料夾"
 
-#: release_download.py:182
+#: release_download.py:190
 msgid "Downloading {name}"
 msgstr "正在下載 {name}"
 
-#: release_tracker.py:1597
+#: release_tracker.py:1892
 msgid "Edit"
 msgstr "編輯"
 
-#: release_tracker.py:1467
+#: release_tracker.py:1759
 msgid "Failed: {failed}"
 msgstr "失敗：{failed}"
 
-#: release_tracker.py:1775
+#: release_tracker.py:1733
+msgid "Favorite release: {releases}"
+msgstr "最愛版本：{releases}"
+
+#: release_tracker.py:2094
+msgid "Favorite tracker"
+msgstr "最愛追蹤器"
+
+#: addonCore.py:94
+msgid "Favorite tracker..."
+msgstr "最愛追蹤器..."
+
+#: release_tracker.py:2157
 msgid "Files:"
 msgstr "檔案："
 
-#: release_tracker.py:1451
+#: release_tracker.py:2142
+msgid "Find:"
+msgstr "尋找："
+
+#: release_tracker.py:1743
 msgid "Fork skipped: {names}"
 msgstr "已略過分支：{names}"
 
@@ -255,81 +352,103 @@ msgstr "已略過分支：{names}"
 msgid "GithubTracker"
 msgstr "GithubTracker"
 
-#: release_tracker.py:155
+#: release_tracker.py:174
 msgid "HTTP {code}"
 msgstr "HTTP {code}"
 
-#: release_tracker.py:1796
+#: release_tracker.py:2179
 msgid "Mark all &seen"
 msgstr "全部標為已讀(&S)"
 
-#: release_tracker.py:1445
+#: release_tracker.py:2763
+#: release_tracker.py:3098
+msgid "Mute &notifications"
+msgstr "靜音(&n)通知"
+
+#: release_tracker.py:2778
+#: release_tracker.py:3079
+msgid "Muted {name}"
+msgstr "已將 {name} 設為靜音"
+
+#: release_tracker.py:1737
 msgid "New release: {releases}"
 msgstr "新版本：{releases}"
 
-#: release_tracker.py:1449
+#: release_tracker.py:2656
+msgid "New releases"
+msgstr "新版本"
+
+#: release_tracker.py:1336
+msgid "New releases, {count}"
+msgstr "新版本，{count} 個"
+
+#: release_tracker.py:1741
 msgid "New repository: {names}"
 msgstr "新儲存庫：{names}"
 
-#: release_download.py:172
+#: release_download.py:180
 msgid "No download address"
 msgstr "無下載位址"
 
-#: release_tracker.py:1465
+#: release_tracker.py:2450
+msgid "No matches"
+msgstr "找不到符合項目"
+
+#: release_tracker.py:1757
 msgid "No new releases"
 msgstr "沒有新版本"
 
-#: release_tracker.py:1749
+#: release_tracker.py:2114
 msgid "No release notes"
 msgstr "沒有版本資訊"
 
-#: release_tracker.py:2402
-msgid "No release notifications today"
-msgstr "今天沒有版本通知"
+#: release_tracker.py:3142
+msgid "No releases today"
+msgstr "今天沒有版本"
 
-#: release_tracker.py:2049
+#: release_tracker.py:2666
 msgid "No releases yet"
 msgstr "尚無版本"
 
-#: release_tracker.py:2039
+#: release_tracker.py:2655
 msgid "No repositories yet"
 msgstr "尚無存放庫"
 
-#: release_tracker.py:1574
-#: release_tracker.py:2207
+#: release_tracker.py:1869
+#: release_tracker.py:2883
 msgid "Not valid"
 msgstr "無效"
 
-#: release_tracker.py:1267
+#: release_tracker.py:1542
 msgid "Nothing tracked"
 msgstr "未追蹤任何項目"
 
-#: release_tracker.py:127
-#: release_tracker.py:142
+#: release_tracker.py:146
+#: release_tracker.py:161
 msgid "Off"
 msgstr "關閉"
 
-#: release_tracker.py:2146
+#: release_tracker.py:2822
 msgid "Open &release page"
 msgstr "開啟(&R)版本頁面"
 
-#: release_tracker.py:1724
+#: release_tracker.py:2019
 msgid "Open &repository"
 msgstr "開啟存放庫(&R)"
 
-#: release_tracker.py:1726
+#: release_tracker.py:2021
 msgid "Open releases &page"
 msgstr "開啟版本頁面(&P)"
 
-#: release_tracker.py:2021
-msgid "Part of a followed developer. Remove the developer."
-msgstr "屬於所追蹤的開發者。移除該開發者。"
+#: release_tracker.py:2446
+msgid "Pattern rejected"
+msgstr "樣式遭拒"
 
-#: release_tracker.py:1457
+#: release_tracker.py:1749
 msgid "Rate limit. Try after {time}"
 msgstr "達到速率限制。請於 {time} 後再試"
 
-#: release_tracker.py:1754
+#: release_tracker.py:2094
 msgid "Release tracker"
 msgstr "版本追蹤器"
 
@@ -341,114 +460,183 @@ msgstr "版本追蹤器..."
 msgid "Release tracker: press once to open it, twice for the menu"
 msgstr "版本追蹤器：按一下開啟，按兩下開啟選單"
 
-#: release_tracker.py:2274
-msgid "Releases today, newest first:"
-msgstr "今天的版本（由新到舊）："
+#: release_tracker.py:2998
+msgid "Releases today:"
+msgstr "今天的版本："
 
-#: release_tracker.py:1771
+#: release_tracker.py:2153
 msgid "Releases:"
 msgstr "版本："
 
-#: release_tracker.py:2027
+#: release_tracker.py:2786
+msgid "Remove from &favorites"
+msgstr "從最愛中移除(&f)"
+
+#: release_tracker.py:2637
+msgid "Remove the developer instead"
+msgstr "改為移除開發者"
+
+#: release_tracker.py:2281
+msgid "Removed {count} favorites of {name}"
+msgstr "已從 {name} 移除 {count} 個最愛"
+
+#: release_tracker.py:2643
 msgid "Removed {name}"
 msgstr "已移除 {name}"
 
 #: release_tracker.py:2268
+#: release_tracker.py:2284
+msgid "Removed {name} from favorites"
+msgstr "已將 {name} 從最愛中移除"
+
+#: release_tracker.py:2992
 msgid "Report today"
 msgstr "今日報告"
 
-#: addonCore.py:94
+#: addonCore.py:95
 msgid "Report today..."
 msgstr "今日報告..."
 
-#: release_tracker.py:1767
+#: release_tracker.py:2149
 msgid "Repositories:"
 msgstr "存放庫："
 
-#: release_download.py:179
+#: release_tracker.py:2813
+msgid "Repository only"
+msgstr "僅限儲存庫"
+
+#: release_download.py:187
 msgid "Set a download folder"
 msgstr "設定下載資料夾"
 
-#: release_tracker.py:143
+#: release_tracker.py:162
 msgid "Speech"
 msgstr "語音"
 
-#: release_tracker.py:1522
-#: release_tracker.py:2391
-#: release_tracker.py:2436
+#: release_tracker.py:2448
+msgid "Time limit, {count} matches so far"
+msgstr "時間限制，目前有 {count} 個符合項目"
+
+#: release_tracker.py:1817
+#: release_tracker.py:3131
+#: release_tracker.py:3185
 msgid "Tracker not running"
 msgstr "追蹤工具未執行"
 
-#: release_tracker.py:1655
+#: release_tracker.py:1950
 msgid "URL copied"
 msgstr "已複製網址"
 
-#: release_tracker.py:2197
+#: release_tracker.py:1830
+msgid "URL:"
+msgstr "URL:"
+
+#: release_tracker.py:2763
+#: release_tracker.py:3098
+msgid "Unmute &notifications"
+msgstr "取消靜音(&n)通知"
+
+#: release_tracker.py:2778
+#: release_tracker.py:3079
+msgid "Unmuted {name}"
+msgstr "已取消靜音 {name}"
+
+#: release_tracker.py:2873
 msgid "Use a full path"
 msgstr "使用完整路徑"
 
-#: release_tracker.py:154
+#: release_tracker.py:173
 msgid "bad data"
 msgstr "資料錯誤"
 
-#: release_tracker.py:1121
+#: release_tracker.py:1391
 msgid "check failed: {reason}"
 msgstr "檢查失敗：{reason}"
 
-#: release_tracker.py:1076
+#: release_tracker.py:1307
 msgid "error: {reason}"
 msgstr "錯誤：{reason}"
 
-#: release_tracker.py:150
+#: release_tracker.py:1397
+msgid "favorite"
+msgstr "最愛"
+
+#: release_tracker.py:1316
+#: release_tracker.py:1399
+msgid "muted"
+msgstr "已靜音"
+
+#: release_tracker.py:169
 msgid "network error"
 msgstr "網路錯誤"
 
-#: release_tracker.py:1081
-#: release_tracker.py:1125
-#: release_tracker.py:1739
+#: release_tracker.py:1314
+#: release_tracker.py:1333
+#: release_tracker.py:1395
+#: release_tracker.py:2104
 msgid "new"
 msgstr "新增"
 
-#: release_tracker.py:148
+#: release_tracker.py:167
 msgid "not found"
 msgstr "找不到"
 
-#: release_tracker.py:152
+#: release_tracker.py:171
 msgid "rate limit"
 msgstr "速率限制"
 
-#: release_tracker.py:1119
+#: release_tracker.py:1389
 msgid "stable {tag}"
 msgstr "穩定版 {tag}"
 
-#: release_tracker.py:131
+#: release_tracker.py:2452
+msgid "{count} matches"
+msgstr "{count} 個符合項目"
+
+#: release_tracker.py:150
 msgid "{days} days"
 msgstr "{days} 天"
 
-#: release_tracker.py:135
+#: release_tracker.py:154
 msgid "{hours} hours"
 msgstr "{hours} 小時"
 
-#: release_tracker.py:129
+#: release_tracker.py:148
 msgid "{minutes} minutes"
 msgstr "{minutes} 分鐘"
 
-#: release_tracker.py:1114
+#: release_tracker.py:2593
+msgid "{name} already added"
+msgstr "{name} 已新增"
+
+#: release_tracker.py:1384
 msgid "{name} {tag}"
 msgstr "{name} {tag}"
 
-#: release_tracker.py:1108
+#: release_tracker.py:1378
 msgid "{name}, error: {reason}"
 msgstr "{name}，錯誤：{reason}"
 
-#: release_tracker.py:1112
+#: release_tracker.py:1382
 msgid "{name}, no releases"
 msgstr "{name}，無版本釋出"
 
-#: release_tracker.py:1917
+#: release_tracker.py:2517
 msgid "{name}, source code"
 msgstr "{name}，原始碼"
 
-#: release_tracker.py:1109
+#: release_tracker.py:1379
 msgid "{name}, waiting"
 msgstr "{name}，等待中"
+
+#: release_tracker.py:2254
+msgid "{title}, no favorites"
+msgstr "{title}，無最愛"
+
+#: release_tracker.py:2256
+msgid "{title}, {count} favorites"
+msgstr "{title}，{count} 個最愛"
+
+#: release_tracker.py:2257
+msgid "{title}, {count} repositories"
+msgstr "{title}，{count} 個儲存庫"

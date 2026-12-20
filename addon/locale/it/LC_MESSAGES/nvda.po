@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GithubTracker 2027.1.0\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-12-15 17:34+0700\n"
+"POT-Creation-Date: 2026-12-20 08:05+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: Italian\n"
@@ -12,24 +12,25 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: ChaiBot Addon\n"
 
-#: release_tracker.py:1544
+#: release_tracker.py:1839
 msgid "&Add"
 msgstr "&Aggiungi"
 
-#: release_tracker.py:1790
+#: release_tracker.py:2173
+#: release_tracker.py:2781
 msgid "&Add..."
 msgstr "&Ekler..."
 
-#: release_tracker.py:1823
+#: release_tracker.py:2312
 msgid "&Browse..."
 msgstr "&Sfoglia..."
 
-#: release_tracker.py:1545
-#: release_tracker.py:1608
+#: release_tracker.py:1840
+#: release_tracker.py:1903
 msgid "&Cancel"
 msgstr "&Annulla"
 
-#: release_tracker.py:1793
+#: release_tracker.py:2176
 msgid "&Check now"
 msgstr "&Vyzkoušet hned"
 
@@ -37,68 +38,89 @@ msgstr "&Vyzkoušet hned"
 msgid "&Copy"
 msgstr "&Copiar"
 
-#: release_tracker.py:1794
-#: release_tracker.py:2283
+#: release_tracker.py:2738
+msgid "&Delete"
+msgstr "Eli&mina"
+
+#: release_tracker.py:2738
+msgid "&Delete favorites"
+msgstr "&Silber a favorits"
+
+#: release_tracker.py:2177
+#: release_tracker.py:3007
 msgid "&Details"
 msgstr "&Detalles"
 
-#: release_tracker.py:1539
-#: release_tracker.py:1601
+#: release_tracker.py:2803
+msgid "&Developers and Repository"
+msgstr "&Desenvolupadors i repositori"
+
+#: release_tracker.py:1834
+#: release_tracker.py:1896
 msgid "&Display name:"
 msgstr "&Affichage du nom :"
 
-#: release_tracker.py:1702
-#: release_tracker.py:1718
-#: release_tracker.py:2157
+#: release_tracker.py:1997
+#: release_tracker.py:2013
+#: release_tracker.py:2833
 msgid "&Download"
 msgstr "&Descargar"
 
-#: release_tracker.py:1704
+#: release_tracker.py:1999
 msgid "&Download {size}"
 msgstr "&Descarregar {size}"
 
-#: release_tracker.py:1791
-#: release_tracker.py:2110
+#: release_tracker.py:2174
+#: release_tracker.py:2736
 msgid "&Edit..."
 msgstr "&Düzenle..."
 
-#: release_tracker.py:1804
-msgid "&Interval:"
-msgstr "&Intervalo:"
-
-#: release_tracker.py:1808
+#: release_tracker.py:2297
 msgid "&Notify:"
 msgstr "&Notifikaatio:"
 
-#: release_tracker.py:1795
-#: release_tracker.py:2112
-#: release_tracker.py:2284
+#: release_tracker.py:2178
+#: release_tracker.py:2741
+#: release_tracker.py:3008
 msgid "&Open page"
 msgstr "&Abrir página"
 
-#: release_tracker.py:1792
+#: release_tracker.py:2175
+#: release_tracker.py:2241
 msgid "&Remove"
 msgstr "&Rimuovi"
 
-#: release_tracker.py:1607
+#: release_tracker.py:2241
+msgid "&Remove favorite"
+msgstr "&Elimina el favorit"
+
+#: release_tracker.py:2803
+msgid "&Repository only"
+msgstr "Només el &repositori"
+
+#: release_tracker.py:1902
 msgid "&Save"
 msgstr "&Salva"
 
-#: release_tracker.py:1831
+#: release_tracker.py:2320
 # keep-identical
 msgid "&Token:"
 msgstr "&Token:"
 
-#: release_tracker.py:1116
-#: release_tracker.py:1439
-#: release_tracker.py:1735
-#: release_tracker.py:1746
-#: release_tracker.py:2055
-#: release_tracker.py:2262
+#: release_tracker.py:2208
+msgid "&View:"
+msgstr "&Visualització:"
+
+#: release_tracker.py:1386
+#: release_tracker.py:1725
+#: release_tracker.py:2100
+#: release_tracker.py:2111
+#: release_tracker.py:2672
+#: release_tracker.py:2986
 msgid "(pre-release)"
 msgstr "(ön sürüm)"
 
-#: release_download.py:157
+#: release_download.py:165
 # keep-identical
 msgid "... shortened"
 msgstr "... shortened"
@@ -107,63 +129,111 @@ msgstr "... shortened"
 msgid "...truncated"
 msgstr "...трункейтед"
 
-#: release_tracker.py:134
+#: release_tracker.py:153
 msgid "1 hour"
 msgstr "1 Stunde"
 
-#: release_tracker.py:1683
+#: release_tracker.py:1978
 # keep-identical
 msgid "32-bit"
 msgstr "32-bit"
 
-#: release_tracker.py:1681
+#: release_tracker.py:1976
 # keep-identical
 msgid "64-bit"
 msgstr "64-bit"
 
-#: release_download.py:175
+#: release_download.py:183
 msgid "A download is already in progress"
 msgstr "Ein Download wird bereits ausgeführt"
 
-#: release_tracker.py:1529
+#: release_tracker.py:1824
 msgid "Add"
 msgstr "Aggiungi"
 
-#: release_tracker.py:1993
-msgid "Added {name}"
-msgstr "Añadido {name}"
+#: release_tracker.py:2579
+msgid "Add in Release tracker"
+msgstr "Afegeix al seguidor de versions"
 
-#: release_tracker.py:2180
+#: release_tracker.py:2786
+msgid "Add to &favorites"
+msgstr "Afegeix als &favorits"
+
+#: release_tracker.py:2271
+msgid "Added {name} to favorites"
+msgstr "S'ha afegit {name} als favorits"
+
+#: release_tracker.py:2598
+msgid "Added {name} to {developer}"
+msgstr "S'ha afegit {name} a {developer}"
+
+#: release_tracker.py:2596
+msgid "Added {name}, all repositories"
+msgstr "S'ha afegit {name}, tots els repositoris"
+
+#: release_tracker.py:2600
+msgid "Added {name}, repository only"
+msgstr "S'ha afegit {name}, només el repositori"
+
+#: release_tracker.py:2656
+msgid "All"
+msgstr "Tutti"
+
+#: release_tracker.py:2856
 msgid "All seen"
 msgstr "Tous vus"
 
-#: release_tracker.py:1270
+#: release_tracker.py:1329
+msgid "All, favorites: {count}"
+msgstr "Tots, favorits: {count}"
+
+#: release_tracker.py:1329
+msgid "All, repositories: {count}"
+msgstr "Tots, repositoris: {count}"
+
+#: release_tracker.py:1545
 msgid "Already checking"
 msgstr "Bereits am Überprüfen"
 
-#: release_tracker.py:1987
-msgid "Already tracked"
-msgstr "Déjà suivi"
-
-#: release_tracker.py:140
+#: release_tracker.py:159
 msgid "Beep"
 msgstr "Bip"
 
-#: release_tracker.py:1460
+#: release_tracker.py:2627
+msgid "Cannot remove this row"
+msgstr "No es pot suprimir aquesta fila"
+
+#: release_tracker.py:2293
+msgid "Chec&k every:"
+msgstr "Compr&ova cada:"
+
+#: release_tracker.py:1752
 msgid "Check failed: {reason}"
 msgstr "Проверка не удалась: {reason}"
 
-#: addonCore.py:95
+#: addonCore.py:96
 msgid "Check new releases now"
 msgstr "新しいリリースを確認する"
 
-#: addonCore.py:95
+#: addonCore.py:96
 msgid "Checking releases..."
 msgstr "Versuche Release-Informationen abzurufen..."
 
+#: release_tracker.py:2608
+msgid "Choose a developer"
+msgstr "Trieu un desenvolupador"
+
+#: release_tracker.py:2263
+msgid "Choose a repository"
+msgstr "Trieu un repositori"
+
+#: release_tracker.py:2694
+msgid "Choose an item"
+msgstr "Trieu un element"
+
 #: dialogs.py:32
-#: release_tracker.py:1839
-#: release_tracker.py:2285
+#: release_tracker.py:2189
+#: release_tracker.py:3009
 msgid "Close"
 msgstr "Chiudi"
 
@@ -171,87 +241,114 @@ msgstr "Chiudi"
 msgid "Copied"
 msgstr "Copiato"
 
-#: release_tracker.py:2114
+#: release_tracker.py:2743
 msgid "Copy &URL"
 msgstr "Salin &URL"
 
-#: release_tracker.py:1707
-#: release_tracker.py:1719
-#: release_tracker.py:2159
+#: release_tracker.py:2002
+#: release_tracker.py:2014
+#: release_tracker.py:2835
 msgid "Copy download &URL"
 msgstr "Download-URL kopieren"
 
-#: release_tracker.py:1728
+#: release_tracker.py:2023
 msgid "Copy repository &link"
 msgstr "Копіювати репозиторій (&l)"
 
-#: release_tracker.py:1657
+#: release_tracker.py:1952
 msgid "Could not copy"
 msgstr "Impossible de copier"
 
-#: release_tracker.py:1648
+#: release_tracker.py:1943
 msgid "Could not open the browser"
 msgstr "Не вдалося відкрити браузер"
 
-#: release_tracker.py:1535
-msgid "Developer or repository:"
-msgstr "Розробник або репозиторій:"
+#: release_tracker.py:2813
+msgid "Developers and Repository"
+msgstr "Desenvolupadors i repositori"
 
-#: release_tracker.py:1763
+#: release_tracker.py:2138
 msgid "Developers:"
 msgstr "Розробники:"
 
-#: release_tracker.py:1991
-#: release_tracker.py:2009
+#: release_tracker.py:2807
+msgid "Display for&mat"
+msgstr "&Format de visualització"
+
+#: release_tracker.py:2814
+msgid "Display format: {format}"
+msgstr "Näyttömuoto: {format}"
+
+#: release_tracker.py:2619
 msgid "Display name updated"
 msgstr "Відображуване ім'я оновлено"
 
-#: release_tracker.py:1819
+#: release_tracker.py:2308
 msgid "Download &folder:"
 msgstr "Тека завантаження (&f)"
 
-#: release_tracker.py:1722
+#: release_tracker.py:2017
 msgid "Download &source (zip)"
 msgstr "Завантажити вихідний код (&s) (zip)"
 
-#: release_download.py:243
+#: release_download.py:264
 msgid "Download failed"
 msgstr "Download non riuscito"
 
-#: release_download.py:219
+#: release_download.py:211
+msgid "Download failed: not enough disk space"
+msgstr "Lataus epäonnistui: ei tarpeeksi levytilaa"
+
+#: release_download.py:240
 msgid "Download failed: the file does not match its checksum"
 msgstr "Завантаження не вдалося: файл не збігається з контрольними сумами"
 
-#: release_download.py:201
-#: release_download.py:211
+#: release_download.py:221
+#: release_download.py:232
 msgid "Download failed: the file is too large"
 msgstr "Завантаження не вдалося: файл завеликий"
 
-#: release_download.py:217
+#: release_download.py:238
 msgid "Download failed: the file was empty"
 msgstr "Завантаження не вдалося: файл порожній"
 
-#: release_tracker.py:2222
+#: release_tracker.py:2898
 msgid "Download folder"
 msgstr "Тека завантаження"
 
-#: release_download.py:182
+#: release_download.py:190
 msgid "Downloading {name}"
 msgstr "Завантаження: {name}"
 
-#: release_tracker.py:1597
+#: release_tracker.py:1892
 msgid "Edit"
 msgstr "Modifica"
 
-#: release_tracker.py:1467
+#: release_tracker.py:1759
 msgid "Failed: {failed}"
 msgstr "Не вдалося: {failed}"
 
-#: release_tracker.py:1775
+#: release_tracker.py:1733
+msgid "Favorite release: {releases}"
+msgstr "Suosikkijulkaisu: {releases}"
+
+#: release_tracker.py:2094
+msgid "Favorite tracker"
+msgstr "Suosikkiseuranta"
+
+#: addonCore.py:94
+msgid "Favorite tracker..."
+msgstr "Suosikkiseuranta..."
+
+#: release_tracker.py:2157
 msgid "Files:"
 msgstr "Archivos:"
 
-#: release_tracker.py:1451
+#: release_tracker.py:2142
+msgid "Find:"
+msgstr "Etsi:"
+
+#: release_tracker.py:1743
 msgid "Fork skipped: {names}"
 msgstr "Форк пропущено: {names}"
 
@@ -259,81 +356,103 @@ msgstr "Форк пропущено: {names}"
 msgid "GithubTracker"
 msgstr "GithubTracker"
 
-#: release_tracker.py:155
+#: release_tracker.py:174
 msgid "HTTP {code}"
 msgstr "HTTP {code}"
 
-#: release_tracker.py:1796
+#: release_tracker.py:2179
 msgid "Mark all &seen"
 msgstr "Позначити всі як переглянуті (&s)"
 
-#: release_tracker.py:1445
+#: release_tracker.py:2763
+#: release_tracker.py:3098
+msgid "Mute &notifications"
+msgstr "Mykistä &ilmoitukset"
+
+#: release_tracker.py:2778
+#: release_tracker.py:3079
+msgid "Muted {name}"
+msgstr "Mykistetty {name}"
+
+#: release_tracker.py:1737
 msgid "New release: {releases}"
 msgstr "Новий випуск: {releases}"
 
-#: release_tracker.py:1449
+#: release_tracker.py:2656
+msgid "New releases"
+msgstr "Uudet julkaisut"
+
+#: release_tracker.py:1336
+msgid "New releases, {count}"
+msgstr "Uudet julkaisut, {count}"
+
+#: release_tracker.py:1741
 msgid "New repository: {names}"
 msgstr "Новий репозиторій: {names}"
 
-#: release_download.py:172
+#: release_download.py:180
 msgid "No download address"
 msgstr "Немає адреси для завантаження"
 
-#: release_tracker.py:1465
+#: release_tracker.py:2450
+msgid "No matches"
+msgstr "لا توجد مطابقات"
+
+#: release_tracker.py:1757
 msgid "No new releases"
 msgstr "Uusi vaatamisväärsus puudub"
 
-#: release_tracker.py:1749
+#: release_tracker.py:2114
 msgid "No release notes"
 msgstr "Väljalaskemärkmeid pole"
 
-#: release_tracker.py:2402
-msgid "No release notifications today"
-msgstr "Tänaseid väljalaskemärguandeid pole"
+#: release_tracker.py:3142
+msgid "No releases today"
+msgstr "Ei julkaisuja tänään"
 
-#: release_tracker.py:2049
+#: release_tracker.py:2666
 msgid "No releases yet"
 msgstr "Väljalaseid pole veel"
 
-#: release_tracker.py:2039
+#: release_tracker.py:2655
 msgid "No repositories yet"
 msgstr "Hoidlaid pole veel"
 
-#: release_tracker.py:1574
-#: release_tracker.py:2207
+#: release_tracker.py:1869
+#: release_tracker.py:2883
 msgid "Not valid"
 msgstr "Kehtetu"
 
-#: release_tracker.py:1267
+#: release_tracker.py:1542
 msgid "Nothing tracked"
 msgstr "Midagi ei jälgita"
 
-#: release_tracker.py:127
-#: release_tracker.py:142
+#: release_tracker.py:146
+#: release_tracker.py:161
 msgid "Off"
 msgstr "Väljas"
 
-#: release_tracker.py:2146
+#: release_tracker.py:2822
 msgid "Open &release page"
 msgstr "Abrir página de &versiones"
 
-#: release_tracker.py:1724
+#: release_tracker.py:2019
 msgid "Open &repository"
 msgstr "Ava &hoidla"
 
-#: release_tracker.py:1726
+#: release_tracker.py:2021
 msgid "Open releases &page"
 msgstr "Ava väljalasete &leht"
 
-#: release_tracker.py:2021
-msgid "Part of a followed developer. Remove the developer."
-msgstr "Osa jälgitavast arendajast. Eemalda arendaja."
+#: release_tracker.py:2446
+msgid "Pattern rejected"
+msgstr "Malli hylätty"
 
-#: release_tracker.py:1457
+#: release_tracker.py:1749
 msgid "Rate limit. Try after {time}"
 msgstr "Päringute piirang. Proovi uuesti pärast {time}"
 
-#: release_tracker.py:1754
+#: release_tracker.py:2094
 msgid "Release tracker"
 msgstr "Väljalasete jälgija"
 
@@ -345,114 +464,183 @@ msgstr "Väljalasete jälgija..."
 msgid "Release tracker: press once to open it, twice for the menu"
 msgstr "Väljalasete jälgija: vajuta üks kord avamiseks, kaks korda menüü jaoks"
 
-#: release_tracker.py:2274
-msgid "Releases today, newest first:"
-msgstr "Tänased väljalasked, uuemad eespool:"
+#: release_tracker.py:2998
+msgid "Releases today:"
+msgstr "Julkaisut tänään:"
 
-#: release_tracker.py:1771
+#: release_tracker.py:2153
 msgid "Releases:"
 msgstr "Versiones:"
 
-#: release_tracker.py:2027
+#: release_tracker.py:2786
+msgid "Remove from &favorites"
+msgstr "Poista &suosikeista"
+
+#: release_tracker.py:2637
+msgid "Remove the developer instead"
+msgstr "Poista sen sijaan kehittäjä"
+
+#: release_tracker.py:2281
+msgid "Removed {count} favorites of {name}"
+msgstr "Poistettu {count} kohteen {name} suosikkia"
+
+#: release_tracker.py:2643
 msgid "Removed {name}"
 msgstr "Eemaldatud {name}"
 
 #: release_tracker.py:2268
+#: release_tracker.py:2284
+msgid "Removed {name} from favorites"
+msgstr "Poistettu {name} suosikeista"
+
+#: release_tracker.py:2992
 msgid "Report today"
 msgstr "Tänane aruanne"
 
-#: addonCore.py:94
+#: addonCore.py:95
 msgid "Report today..."
 msgstr "Tänane aruanne..."
 
-#: release_tracker.py:1767
+#: release_tracker.py:2149
 msgid "Repositories:"
 msgstr "Hoidlad:"
 
-#: release_download.py:179
+#: release_tracker.py:2813
+msgid "Repository only"
+msgstr "Vain arkistosta"
+
+#: release_download.py:187
 msgid "Set a download folder"
 msgstr "Seta nedalastningsmappe"
 
-#: release_tracker.py:143
+#: release_tracker.py:162
 msgid "Speech"
 msgstr "Tale"
 
-#: release_tracker.py:1522
-#: release_tracker.py:2391
-#: release_tracker.py:2436
+#: release_tracker.py:2448
+msgid "Time limit, {count} matches so far"
+msgstr "Aikaraja, {count} osumaa tähän mennessä"
+
+#: release_tracker.py:1817
+#: release_tracker.py:3131
+#: release_tracker.py:3185
 msgid "Tracker not running"
 msgstr "Sporingsverktøyet kjører ikke"
 
-#: release_tracker.py:1655
+#: release_tracker.py:1950
 msgid "URL copied"
 msgstr "URL disalin"
 
-#: release_tracker.py:2197
+#: release_tracker.py:1830
+msgid "URL:"
+msgstr "URL:"
+
+#: release_tracker.py:2763
+#: release_tracker.py:3098
+msgid "Unmute &notifications"
+msgstr "Poista &ilmoitusten mykistys"
+
+#: release_tracker.py:2778
+#: release_tracker.py:3079
+msgid "Unmuted {name}"
+msgstr "Zrušené stlumení pro {name}"
+
+#: release_tracker.py:2873
 msgid "Use a full path"
 msgstr "Bruk en fullstendig bane"
 
-#: release_tracker.py:154
+#: release_tracker.py:173
 msgid "bad data"
 msgstr "ugyldige data"
 
-#: release_tracker.py:1121
+#: release_tracker.py:1391
 msgid "check failed: {reason}"
 msgstr "sjekk mislyktes: {reason}"
 
-#: release_tracker.py:1076
+#: release_tracker.py:1307
 msgid "error: {reason}"
 msgstr "feil: {reason}"
 
-#: release_tracker.py:150
+#: release_tracker.py:1397
+msgid "favorite"
+msgstr "oblíbené"
+
+#: release_tracker.py:1316
+#: release_tracker.py:1399
+msgid "muted"
+msgstr "stlumené"
+
+#: release_tracker.py:169
 msgid "network error"
 msgstr "nettverksfeil"
 
-#: release_tracker.py:1081
-#: release_tracker.py:1125
-#: release_tracker.py:1739
+#: release_tracker.py:1314
+#: release_tracker.py:1333
+#: release_tracker.py:1395
+#: release_tracker.py:2104
 msgid "new"
 msgstr "ny"
 
-#: release_tracker.py:148
+#: release_tracker.py:167
 msgid "not found"
 msgstr "ikke funnet"
 
-#: release_tracker.py:152
+#: release_tracker.py:171
 msgid "rate limit"
 msgstr "hastighetsgrense"
 
-#: release_tracker.py:1119
+#: release_tracker.py:1389
 msgid "stable {tag}"
 msgstr "estable {tag}"
 
-#: release_tracker.py:131
+#: release_tracker.py:2452
+msgid "{count} matches"
+msgstr "Збігів: {count}"
+
+#: release_tracker.py:150
 msgid "{days} days"
 msgstr "{days} dager"
 
-#: release_tracker.py:135
+#: release_tracker.py:154
 msgid "{hours} hours"
 msgstr "{hours} timer"
 
-#: release_tracker.py:129
+#: release_tracker.py:148
 msgid "{minutes} minutes"
 msgstr "{minutes} minutter"
 
-#: release_tracker.py:1114
+#: release_tracker.py:2593
+msgid "{name} already added"
+msgstr "{name} již přidáno"
+
+#: release_tracker.py:1384
 msgid "{name} {tag}"
 msgstr "{name} {tag}"
 
-#: release_tracker.py:1108
+#: release_tracker.py:1378
 msgid "{name}, error: {reason}"
 msgstr "{name}, feil: {reason}"
 
-#: release_tracker.py:1112
+#: release_tracker.py:1382
 msgid "{name}, no releases"
 msgstr "{name}, ingen utgivelser"
 
-#: release_tracker.py:1917
+#: release_tracker.py:2517
 msgid "{name}, source code"
 msgstr "{name}, código fuente"
 
-#: release_tracker.py:1109
+#: release_tracker.py:1379
 msgid "{name}, waiting"
 msgstr "{name}, venter"
+
+#: release_tracker.py:2254
+msgid "{title}, no favorites"
+msgstr "{title}, žádné oblíbené"
+
+#: release_tracker.py:2256
+msgid "{title}, {count} favorites"
+msgstr "{title}, {count} oblíbených"
+
+#: release_tracker.py:2257
+msgid "{title}, {count} repositories"
+msgstr "{title}, {count} repozitářů"

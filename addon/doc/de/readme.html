@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <title>GithubTracker NVDA-Erweiterung</title>
@@ -67,7 +67,7 @@ b {
     <img src="https://www.nvaccess.org/files/nvda/documentation/userGuide/images/nvda.ico" alt="NVDA-Logo" class="nvda-logo">
     <h1>GithubTracker</h1>
     <br>
-    <p style="text-align: center;">Verfolgen Sie die Releases anderer Entwickler auf GitHub, lassen Sie sich sofort bei Neuerscheinungen benachrichtigen und laden Sie diese herunter, ohne NVDA zu verlassen.</p>
+    <p style="text-align: center;">Verfolgen Sie die Releases anderer Entwickler auf GitHub und lassen Sie sich sofort benachrichtigen, sobald ein neues erscheint.</p>
 </div>
 <br>
 <div class="section">
@@ -75,239 +75,256 @@ b {
     <p style="text-align: center;"><b>URL:</b> https://github.com/chaichaimee/GithubTracker</p>
 </div>
 <br>
-<div class="section">
-<h2>Einführung</h2>
+
+<h3>Einführung</h3>
+<div class="feature-item">
+<p>GithubTracker ermöglicht es Ihnen, die Releases anderer Entwickler auf GitHub zu verfolgen, ohne einen Browser zu öffnen. Fügen Sie einen Entwickler oder nur ein einzelnes Repository hinzu, und die Erweiterung überwacht es im Hintergrund. Sobald ein neues Release oder ein neues Repository erscheint, gibt NVDA eine Rückmeldung.</p>
 <br>
-<p>GithubTracker überwacht die von Ihnen ausgewählten Entwickler und Repositorys auf GitHub und informiert Sie, sobald ein neues Release veröffentlicht wird. Anstatt GitHub immer wieder aufzurufen, pflegen Sie eine einzige Liste in NVDA und lassen die Erweiterung die Überprüfung im Hintergrund erledigen.</p>
+<p>In einem einzigen Fenster sehen Sie alle verfolgten Entwickler, deren Repositories, die letzten Releases jedes einzelnen sowie die angehängten Dateien eines Releases. Sie können Versionshinweise lesen, die GitHub-Seite öffnen, Links kopieren und ein Erweiterungspaket oder eine ZIP-Datei direkt in Ihren Downloads-Ordner herunterladen.</p>
 <br>
-<p>Sobald ein neues Release erscheint, können Sie dessen Versionshinweise lesen, die Seite öffnen und das Erweiterungspaket oder Archiv direkt in Ihren Downloads-Ordner herunterladen – alles per Tastatur und mit klarer Sprachausgabe.</p>
+<p>Außerdem können Sie Favoriten-Repositories markieren, unerwünschte Benachrichtigungen stummschalten und einen Bericht über alles anfordern, was heute veröffentlicht wurde.</p>
 <br>
 </div>
 <br>
-<div class="section">
 <h3>Tastenkombinationen</h3>
-<br>
 <div class="hotkey">
 <b>Alt+Windows+G</b><br>
-Einmaliges Drücken : Öffnet das Fenster „Release Tracker“<br>
-Zweimaliges Drücken : Öffnet das Schnellmenü
+Einmaliges Drücken : Öffnet das Fenster für die Release-Verfolgung<br>
+Doppeltes Drücken : Öffnet das Menü
 </div>
+<div class="hotkey">
+<b>Alt+Windows+G (bei geöffnetem Menü)</b><br>
+Einmaliges Drücken : Schließt das Menü und kehrt zum vorherigen Fenster zurück
+</div>
+<div class="hotkey">
+<b>Menütasten</b><br>
+Pfeil nach oben / Pfeil nach unten : Durch die Menüeinträge bewegen (läuft an beiden Enden um)<br>
+Eingabetaste : Führt den gewählten Menüeintrag aus<br>
+Escape : Schließt das Menü und kehrt zum vorherigen Fenster zurück
+</div>
+<div class="hotkey">
+<b>Tasten im Verfolgungsfenster</b><br>
+Strg+Tab : Zwischen Release-Verfolgung und Favoriten-Verfolgung wechseln<br>
+Strg+F : Suchfeld einblenden und dorthin wechseln<br>
+Strg+D : Ausgewähltes Repository zu Favoriten hinzufügen oder daraus entfernen (in den Listen Repositories, Releases oder Dateien)<br>
+Eingabetaste : In der Entwicklerliste: zur Repository-Liste wechseln. In der Repository- oder Release-Liste: Details öffnen. In der Dateiliste: ausgewählte Datei herunterladen. Im Suchfeld: zu den Ergebnissen wechseln<br>
+Entf : In der Entwicklerliste: ausgewählten Entwickler entfernen. In der Repository-Liste der Favoriten-Seite: ausgewählten Repository aus Favoriten entfernen<br>
+Pfeil nach unten (im Suchfeld) : Zu den Ergebnissen wechseln<br>
+Escape : Suchfeld schließen, wenn Sie sich darin befinden; sonst das Fenster schließen
+</div>
+<div class="hotkey">
+<b>Tastenkürzel der Fenstersteuerelemente</b><br>
+Alt+V : Ansicht<br>
+Alt+A : Hinzufügen<br>
+Alt+E : Bearbeiten<br>
+Alt+R : Entfernen<br>
+Alt+C : Jetzt prüfen<br>
+Alt+D : Details<br>
+Alt+O : Seite öffnen<br>
+Alt+S : Alle als gelesen markieren<br>
+Alt+K : Prüfen alle<br>
+Alt+N : Benachrichtigen<br>
+Alt+F : Download-Ordner<br>
+Alt+B : Durchsuchen<br>
+Alt+T : Token
 </div>
 <br>
-<div class="section">
-<h2>Funktionen</h2>
+<h3>Funktionen</h3>
 <br>
 <div class="feature-item">
-<h3>Entwickler und Repositorys verfolgen</h3>
+<h3>Das Menü</h3>
+<p>Drücken Sie <b>Alt+Windows+G</b> zweimal schnell hintereinander, um ein kleines schwebendes Menü zu öffnen. Es erhält sofort den Fokus und enthält vier Einträge:</p>
+<ul>
+<li><b>Release-Verfolgung...</b> öffnet das Verfolgungsfenster auf der Seite für die Release-Verfolgung.</li>
+<li><b>Favoriten-Verfolgung...</b> öffnet das Verfolgungsfenster auf der Seite für die Favoriten-Verfolgung.</li>
+<li><b>Heutiger Bericht...</b> zeigt die Releases an, über die Sie heute benachrichtigt wurden.</li>
+<li><b>Jetzt auf neue Releases prüfen</b> prüft sofort alle verfolgten Einträge und spricht „Prüfe Releases...“.</li>
+</ul>
+<p>Wählen Sie einen Eintrag mit den Pfeiltasten und drücken Sie die Eingabetaste, oder doppelklicken Sie darauf. Escape schließt das Menü und bringt Sie zum vorherigen Fenster zurück. Das Menü schließt sich auch selbst nach 20 Sekunden ohne Tastendruck oder beim Wechsel in ein anderes Fenster.</p>
+</div>
 <br>
-<p>Sie können einen ganzen Entwickler oder ein einzelnes Repository verfolgen. Wenn Sie einem Entwickler folgen, listet GithubTracker alle eigenen Repositorys dieses Entwicklers auf und überwacht jedes einzelne. Forks und archivierte Repositorys werden ausgelassen. Wenn der Entwickler ein brandneues Repository veröffentlicht, werden Sie darüber informiert.</p>
+<div class="feature-item">
+<h3>Das Verfolgungsfenster</h3>
+<p>Ein einmaliges Drücken von <b>Alt+Windows+G</b> öffnet das Verfolgungsfenster auf der zuletzt verwendeten Seite. Der Fenstertitel zeigt an, welche Seite aktiv ist: Release-Verfolgung oder Favoriten-Verfolgung. Ist das Fenster bereits geöffnet, wird es in den Vordergrund geholt, statt ein zweites zu öffnen.</p>
+<p>Das Fenster enthält von oben nach unten folgende Bereiche:</p>
+<ul>
+<li><b>Ansicht</b>: Auswahl zwischen Release-Verfolgung und Favoriten-Verfolgung.</li>
+<li><b>Entwickler</b>: Liste der verfolgten Entwickler (nur auf der Seite Release-Verfolgung).</li>
+<li><b>Suchen</b>: Suchfeld, das nach Drücken von Strg+F erscheint.</li>
+<li><b>Repositories</b>: Repositories des ausgewählten Entwicklers.</li>
+<li><b>Releases</b>: Aktuelle Releases des ausgewählten Repositories, neueste zuerst, jeweils mit Tag, Datum und gegebenenfalls „pre-release“ oder „new“.</li>
+<li><b>Dateien</b>: Dateien des ausgewählten Releases.</li>
+<li><b>Schaltflächen</b>: Hinzufügen, Bearbeiten, Entfernen, Jetzt prüfen, Details, Seite öffnen und Alle als gelesen markieren.</li>
+<li><b>Einstellungen</b>: Prüfen alle, Benachrichtigen, Download-Ordner mit Durchsuchen-Schaltfläche und Token.</li>
+<li><b>Schließen</b>.</li>
+</ul>
+<p>Wenn Sie sich durch eine Liste bewegen, folgen die darunterliegenden Listen Ihrer Auswahl. Wählen Sie einen Entwickler, ändert sich die Repository-Liste. Wählen Sie ein Repository, ändert sich die Release-Liste. Wählen Sie ein Release, ändert sich die Dateiliste.</p>
+</div>
 <br>
-<p>Das Eingabefeld „Hinzufügen“ akzeptiert eine vollständige GitHub-Adresse, die Form Besitzer/Name oder nur den Namen des Besitzers. Beispielsweise folgt github.com/chaichaimee einem Entwickler, während chaichaimee/GithubTracker einem einzelnen Repository folgt.</p>
+<div class="feature-item">
+<h3>Die Entwicklerliste</h3>
+<p>Die erste Zeile lautet immer <b>Alle Repositories</b>, gefolgt von der Anzahl der verfolgten Repositories. Die zweite Zeile lautet <b>Neue Releases</b>, gefolgt von der Anzahl der Repositories, die derzeit die Kennzeichnung „new“ tragen. Bei Auswahl einer dieser beiden Zeilen werden die passenden Repositories aller Entwickler in der Repository-Liste aufgeführt. Danach folgt je eine Zeile pro Entwickler mit dem vergebenen Anzeigenamen.</p>
+<p>Entwickler mit neuer Aktivität stehen zuerst, der zuletzt aktualisierte ganz oben. Danach folgen die übrigen Entwickler alphabetisch. Eine Zeile kann außerdem mit „new“, „muted“ oder einem Fehlergrund wie „not found“, „network error“ oder „rate limit“ enden.</p>
+</div>
 <br>
-<p>Ein Repository, das Sie anhand des Namens hinzufügen und das sich als Fork herausstellt, wird übersprungen, und Sie hören, dass der Fork übersprungen wurde.</p>
-<br>
-<p>So fügen Sie einen Entwickler oder ein Repository hinzu:</p>
-<br>
+<div class="feature-item">
+<h3>Entwickler oder Repository hinzufügen</h3>
+<p>Sie können einen ganzen Entwickler verfolgen (alle dessen Repositories) oder nur ein einzelnes Repository. Forks und archivierte Repositories eines Entwicklers werden ausgelassen. Ein namentlich hinzugefügtes Repository, das sich als Fork herausstellt, wird übersprungen und als „Fork skipped“ angesagt.</p>
+<p>Die Adresse kann in einer der folgenden Formen eingegeben werden: vollständiger GitHub-Link, <b>Besitzer</b> oder <b>Besitzer/Repository</b>.</p>
 <ol>
-<li>Drücken Sie einmal Alt+Windows+G, um das Fenster „Release Tracker“ zu öffnen.</li>
-<li>Drücken Sie Alt+A, um „Hinzufügen“ auszuwählen.</li>
-<li>Geben Sie im Feld „Entwickler oder Repository“ die Adresse oder den Namen ein.</li>
-<li>Das Feld „Anzeigename“ füllt sich automatisch mit dem Namen des Besitzers. Geben Sie dort einen anderen Namen ein, wenn Sie eine verständlichere Bezeichnung bevorzugen.</li>
-<li>Drücken Sie die Eingabetaste. Ist der Text keine gültige Adresse oder kein gültiger Name, hören Sie „Ungültig“ und bleiben im Feld.</li>
-<li>Sie hören „Hinzugefügt“ gefolgt vom Namen, und eine Prüfung des neuen Eintrags beginnt sofort.</li>
+<li>Öffnen Sie das Verfolgungsfenster auf der Seite Release-Verfolgung.</li>
+<li>Drücken Sie <b>Alt+A</b> (Hinzufügen...). Das Hinzufügen-Fenster öffnet sich mit dem Fokus im URL-Feld.</li>
+<li>Geben Sie die Adresse ein oder fügen Sie sie ein, z. B. https://github.com/chaichaimee oder chaichaimee/GithubTracker.</li>
+<li>Das Feld Anzeigename füllt sich automatisch mit dem bereits für diesen Entwickler verwendeten Namen oder bleibt leer. Geben Sie bei Bedarf einen eigenen Namen ein; nach Ihrer Eingabe wird er nicht mehr ersetzt.</li>
+<li>Drücken Sie die Eingabetaste oder wählen Sie Hinzufügen. Ist die Adresse ungültig, sagt NVDA „Not valid“ und der Fokus kehrt zum URL-Feld zurück.</li>
+<li>NVDA sagt „Added“ gefolgt vom Namen und teilt mit, ob alle Repositories oder nur dieses Repository verfolgt werden. War es bereits vorhanden, hören Sie „already added“ und nichts ändert sich.</li>
+<li>Eine Prüfung des neuen Eintrags startet automatisch.</li>
 </ol>
-<br>
-<p>Befindet sich der Eintrag bereits in Ihrer Liste, hören Sie „Bereits verfolgt“. War nur der Anzeigename anders, hören Sie „Anzeigename aktualisiert“.</p>
-<br>
+<p>Um einen Anzeigenamen später zu ändern, wählen Sie den Entwickler und drücken <b>Alt+E</b> (Bearbeiten...). Lassen Sie das Feld leer, um zum eigenen Namen des Entwicklers zurückzukehren.</p>
 </div>
 <br>
 <div class="feature-item">
-<h3>Das Fenster „Release Tracker“</h3>
+<h3>Entwickler oder Repository entfernen</h3>
+<p>Wählen Sie auf der Seite Release-Verfolgung einen Entwickler und drücken Sie <b>Entf</b> oder <b>Alt+R</b>, um diesen Entwickler und alle unter seinem Namen aufgeführten Repositories nicht mehr zu verfolgen. Ein namentlich hinzugefügtes Repository lässt sich auf dieselbe Weise aus der Repository-Liste entfernen. Ein Repository eines verfolgten Entwicklers kann nicht einzeln entfernt werden; NVDA sagt „Remove the developer instead“. Die ersten beiden Zeilen können nicht entfernt werden.</p>
+</div>
 <br>
-<p>Das Fenster enthält vier aufeinanderfolgende Listen. Wenn Sie sich in einer Liste bewegen, wird die nächste aktualisiert.</p>
-<br>
+<div class="feature-item">
+<h3>Repository-Zeilen</h3>
+<p>Jedes Repository wird mit seinem neuesten Release angesagt, gefolgt von kurzen Kennzeichnungen:</p>
 <ul>
-<li>Entwickler: Jeder Entwickler oder Besitzer, dem Sie folgen, angezeigt mit seinem Anzeigenamen.</li>
-<li>Repositorys: Die Repositorys des ausgewählten Entwicklers, jeweils mit ihrem neuesten Release-Tag. Eine Vorabversion ist mit (Vorabversion) markiert und dahinter wird der neueste stabile Tag ergänzt. Ein Repository ohne bisheriges Release zeigt „keine Releases“ an, und eines, das noch nicht geprüft wurde, zeigt „wartend“. Ein Problem wird als „Fehler“ mit dem Grund angezeigt.</li>
-<li>Releases: Die aktuellen Releases des ausgewählten Repositorys, neueste zuerst, mit dem Tag, der Markierung (Vorabversion) und dem Veröffentlichungsdatum.</li>
-<li>Dateien: Die herunterladbaren Dateien des ausgewählten Releases, jeweils mit Größe und – sofern der Dateiname dies angibt – dem System wie Windows 64-Bit, 32-Bit oder ARM64. Der letzte Eintrag ist stets das Quellcode-ZIP dieses Releases.</li>
+<li>Der Name und das neueste Tag, z. B. „GithubTracker 2027.1.0“.</li>
+<li>„(pre-release)“, wenn das neueste Release eine Vorabversion ist, gefolgt von „stable“ und dem neuesten stabilen Tag, falls vorhanden.</li>
+<li>„no releases“, wenn das Repository kein Release hat, und „waiting“, wenn es noch nicht geprüft wurde.</li>
+<li>„new“, „favorite“ und „muted“, sofern zutreffend.</li>
+<li>„error“ oder „check failed“ mit Grund, wenn GitHub nicht erreichbar war oder ein Problem gemeldet hat.</li>
 </ul>
-<br>
-<p>Unter den Listen finden Sie diese Schaltflächen: Hinzufügen, Bearbeiten, Entfernen, Jetzt prüfen, Details, Seite öffnen und Alle als gesehen markieren. Dahinter folgen die Einstellungen für Intervall, Benachrichtigen, Download-Ordner und Token sowie die Schaltfläche Schließen.</p>
-<br>
-<p>Tasten innerhalb des Fensters:</p>
-<br>
-<ul>
-<li>Die Eingabetaste auf der Liste „Entwickler“ wechselt zur Liste „Repositorys“.</li>
-<li>Die Eingabetaste auf der Liste „Repositorys“ oder der Liste „Releases“ öffnet das Fenster „Details“.</li>
-<li>Die Eingabetaste auf der Liste „Dateien“ lädt die ausgewählte Datei herunter.</li>
-<li>Escape schließt das Fenster.</li>
-</ul>
-<br>
+<p>Repositories mit neuer Aktivität stehen zuerst. In den Zeilen „Alle“ und „Neue Releases“ werden die Namen standardmäßig als Besitzer/Repository angezeigt; siehe Anzeigeformat unten.</p>
 </div>
 <br>
 <div class="feature-item">
-<h3>Markierungen für neue Releases</h3>
-<br>
-<p>Entwickler und Repositorys, bei denen es etwas gibt, das Sie noch nicht angesehen haben, tragen am Ende der Zeile das Wort „neu“. Diese Einträge stehen in den Listen „Entwickler“ und „Repositorys“ immer ganz oben. Sind mehrere Einträge neu, behalten sie ihre übliche Reihenfolge, gefolgt von den Einträgen, die nicht neu sind.</p>
-<br>
-<p>Die Markierung für ein Repository wird gelöscht, wenn Sie dessen Details oder dessen Seite öffnen. „Alle als gesehen markieren“ löscht jede Markierung auf einmal und gibt „Alle gesehen“ aus.</p>
-<br>
+<h3>Neue Releases und die Kennzeichnung „new“</h3>
+<p>Findet eine Prüfung ein bisher unbekanntes Release, erhalten das Repository und sein Entwickler die Kennzeichnung „new“ und rücken an den Anfang ihrer Listen. Sie bleibt 24 Stunden bestehen, nachdem ein Verfolgungsfenster sie erstmals aufgeführt hat. Sie wird früher gelöscht, wenn Sie Details öffnen, „Seite öffnen“ für dieses Repository wählen oder „Alle als gelesen markieren“ drücken.</p>
+<p>Bei der ersten Prüfung eines Entwicklers oder Repositories werden bestehende Releases nur erfasst, damit Sie nicht mit Meldungen zu alten Releases überflutet werden.</p>
+<p>Veröffentlicht ein verfolgter Entwickler ein neues Repository, erhalten Sie die Ansage „New repository“ mit dessen Namen.</p>
 </div>
 <br>
 <div class="feature-item">
-<h3>Automatische Überprüfung</h3>
-<br>
-<p>GithubTracker überprüft GitHub im Hintergrund. Die Auswahl „Intervall“ bietet Aus, 15 Minuten, 30 Minuten, 1 Stunde, 2 Stunden, 4 Stunden, 12 Stunden, 24 Stunden und 7 Tage. Die Voreinstellung ist 1 Stunde. Bei „Aus“ wird nichts überprüft, bis Sie „Jetzt prüfen“ verwenden.</p>
-<br>
-<p>Die erste Hintergrundprüfung läuft kurz nach dem Start von NVDA. Um Anfragen zu sparen, wird ein Repository, das lange kein Release hatte, seltener abgefragt als ein aktives. Ein Repository mit einem Release in den letzten 30 Tagen wird bei jeder Prüfung abgefragt, ein ruhigeres etwa alle 6 Stunden und eines, das seit etwa einem halben Jahr stillsteht, etwa einmal täglich. „Jetzt prüfen“ fragt immer jedes Repository ab.</p>
-<br>
-<p>Wenn GitHub meldet, dass Sie zu viele Anfragen gestellt haben, pausiert die Überprüfung und Sie hören „Ratenlimit“ gefolgt von der Zeit, nach der Sie es erneut versuchen können.</p>
-<br>
-</div>
-<br>
-<div class="feature-item">
-<h3>Benachrichtigungen</h3>
-<br>
-<p>Die Auswahl „Benachrichtigen“ legt fest, wie Sie über neue Releases informiert werden, die bei einer Hintergrundprüfung gefunden wurden:</p>
-<br>
-<ul>
-<li>Sprache: Ein kurzer Signalton, danach eine gesprochene Meldung wie „Neues Release: chaichaimee/GithubTracker 2027.1.0“. Neue Repositorys und übersprungene Forks werden auf dieselbe Weise angesagt.</li>
-<li>Signalton: Zwei kurze ansteigende Signaltöne, es wird nichts gesprochen.</li>
-<li>Aus: Kein Ton. Die Markierungen für „neu“ erscheinen weiterhin in den Listen.</li>
-</ul>
-<br>
-</div>
-<br>
-<div class="feature-item">
-<h3>Jetzt prüfen</h3>
-<br>
-<p>Verwenden Sie die Schaltfläche „Jetzt prüfen“ oder „Jetzt nach neuen Releases suchen“ im Schnellmenü, um sofort nach Neuigkeiten zu suchen.</p>
-<br>
+<h3>Details und Versionshinweise</h3>
 <ol>
-<li>Starten Sie die Prüfung. Während sie läuft, hören Sie alle paar Sekunden einen leisen Signalton.</li>
-<li>Wenn sie endet, wird das Ergebnis gesprochen. Es listet neue Releases, neue Repositorys und übersprungene Forks auf.</li>
-<li>Gibt es nichts Neues, hören Sie „Keine neuen Releases“. Ein Problem wird ebenfalls angesagt, zum Beispiel „Prüfung fehlgeschlagen“ mit dem Grund oder die Zeit des Ratenlimits.</li>
+<li>Wählen Sie ein Repository oder ein Release aus.</li>
+<li>Drücken Sie die <b>Eingabetaste</b> oder <b>Alt+D</b> (Details).</li>
+<li>Ein schreibgeschütztes Fenster mit den Versionshinweisen öffnet sich. Bei ausgewähltem Release sehen Sie dieses Release. Bei nur ausgewähltem Repository sehen Sie dessen aktuelle Releases nacheinander mit Tag, Datum und Hinweisen. Bei ausgewähltem Entwickler sehen Sie die Liste seiner Repositories. Bei „Alle“ oder „Neue Releases“ sehen Sie die Liste der darin enthaltenen Repositories.</li>
+<li>Drücken Sie <b>Alt+C</b>, um den gesamten Text zu kopieren, oder Escape, um das Fenster zu schließen.</li>
 </ol>
-<br>
-<p>Wird nichts verfolgt, hören Sie „Nichts verfolgt“. Läuft bereits eine Prüfung, hören Sie „Prüfung läuft bereits“.</p>
-<br>
 </div>
 <br>
 <div class="feature-item">
-<h3>Release-Details</h3>
-<br>
-<p>„Details“ öffnet ein schreibgeschütztes Fenster mit dem Text der Auswahl. Es enthält eine Schaltfläche „Kopieren“, die alles in die Zwischenablage kopiert, sowie eine Schaltfläche „Schließen“. Escape schließt es.</p>
-<br>
-<ul>
-<li>Bei einem Entwickler: Die Liste der Repositorys dieses Entwicklers mit ihrem Status.</li>
-<li>Bei einem Repository: Seine aktuellen Releases mit Tag, Datum und Versionshinweisen.</li>
-<li>Bei einem Release oder einer Datei: Die Versionshinweise dieses Releases. Hat der Autor keine verfasst, lesen Sie „Keine Versionshinweise“.</li>
-</ul>
-<br>
-<p>Sehr lange Versionshinweise werden gekürzt. Das Öffnen von „Details“ löscht die Markierung für „neu“ dieses Repositorys.</p>
-<br>
+<h3>GitHub-Seiten öffnen</h3>
+<p>Drücken Sie <b>Alt+O</b> (Seite öffnen), um die Seite im Browser zu öffnen. Bei einem Entwickler ist dies die GitHub-Seite des Entwicklers. Bei einem Repository ist es die Release-Seite des gewählten Releases, des neuesten Releases oder die Releases-Seite, falls keines bekannt ist. Lässt sich die Adresse nicht öffnen, sagt NVDA „Could not open the browser“.</p>
 </div>
 <br>
 <div class="feature-item">
-<h3>Releases herunterladen</h3>
-<br>
-<p>GithubTracker bietet die Erweiterungspakete (.nvda-addon) und ZIP-Archive an, die der Entwickler zu einem Release hochgeladen hat, sowie auch das Quellcode-ZIP des Release-Tags.</p>
-<br>
-<p>So laden Sie ein Release herunter:</p>
-<br>
+<h3>Ein Release herunterladen</h3>
+<p>Die Erweiterung kann Erweiterungspakete (.nvda-addon) und ZIP-Dateien herunterladen, die an ein Release angehängt sind, sowie das Quellcode-ZIP eines Release-Tags. Dateien werden im gewählten Download-Ordner gespeichert oder im Windows-Downloads-Ordner, wenn keiner angegeben wurde.</p>
 <ol>
-<li>Wählen Sie das Repository in der Liste „Repositorys“, um das neueste Release zu nehmen, oder wählen Sie ein Release in der Liste „Releases“.</li>
-<li>Öffnen Sie das Kontextmenü mit der Anwendungstaste oder einem Rechtsklick.</li>
-<li>Wählen Sie „Herunterladen“. Hat das Release eine Datei, zeigt das Menü deren Größe an. Hat es mehrere Dateien, öffnet „Herunterladen“ ein Untermenü, das jede Datei mit Größe und System auflistet, und Sie wählen die benötigte aus.</li>
-<li>Sie hören „Wird heruntergeladen“ gefolgt vom Namen. Der Download läuft im Hintergrund, sodass Sie weiterarbeiten können.</li>
-<li>Ein Signalton teilt mit, dass die Datei gespeichert wurde. Geht etwas schief, hören Sie eine Meldung wie „Download fehlgeschlagen“.</li>
+<li>Wählen Sie das gewünschte Repository und Release aus.</li>
+<li>Wechseln Sie in die Dateiliste. Jede Datei wird mit Größe und – falls im Dateinamen angegeben – System wie Windows 64-Bit angesagt. Der letzte Eintrag ist das Quellcode-ZIP.</li>
+<li>Drücken Sie die <b>Eingabetaste</b> auf der gewünschten Datei. Alternativ öffnen Sie das Kontextmenü mit der Anwendungstaste oder Umschalt+F10 und wählen Herunterladen.</li>
+<li>NVDA sagt „Downloading“ und den Dateinamen. Der Download läuft im Hintergrund, sodass Sie weiterarbeiten können.</li>
+<li>Ist die Datei gespeichert, ertönt ein Signalton. Tritt ein Fehler auf, sagt NVDA „Download failed“ mit dem Grund, z. B. zu wenig Speicherplatz, leere oder zu große Datei oder Prüfsummenfehler.</li>
 </ol>
-<br>
-<p>Auf der Liste „Dateien“ können Sie auch die Eingabetaste drücken, um die ausgewählte Datei herunterzuladen, oder deren Kontextmenü für „Herunterladen“ und „Download-URL kopieren“ öffnen.</p>
-<br>
-<p>Dateien werden in dem Download-Ordner gespeichert, den Sie im Fenster festgelegt haben. Ist das Feld leer, wird der Ordner „Downloads“ von Windows verwendet. Nutzen Sie „Durchsuchen“, um einen Ordner auszuwählen, oder geben Sie einen vollständigen Pfad ein. Ein unvollständiger Pfad wird mit „Vollständigen Pfad verwenden“ abgelehnt.</p>
-<br>
-<p>Es läuft jeweils nur ein Download gleichzeitig, und Sie hören „Es läuft bereits ein Download“, wenn Sie einen weiteren starten. Downloads stammen ausschließlich von github.com. Wenn GitHub eine Prüfsumme bereitstellt, wird die gespeicherte Datei damit abgeglichen, und Dateien, die leer oder zu groß sind oder nicht übereinstimmen, werden abgelehnt.</p>
-<br>
+<p>Es kann jeweils nur ein Download laufen. Starten Sie einen weiteren, sagt NVDA „A download is already in progress“. Teilweise geladene Dateien werden bei einem Fehler gelöscht.</p>
+<p>Um einen anderen Ordner zu wählen, geben Sie einen vollständigen Pfad im Feld Download-Ordner ein oder drücken <b>Alt+B</b> (Durchsuchen...). Ein unvollständiger Pfad wird mit „Use a full path“ abgelehnt. Lassen Sie das Feld leer, um den Windows-Downloads-Ordner zu verwenden.</p>
 </div>
 <br>
 <div class="feature-item">
 <h3>Kontextmenüs</h3>
-<br>
-<p>Jede Liste hat ein Kontextmenü, das mit der Anwendungstaste oder einem Rechtsklick geöffnet wird. Die Einträge hängen von der Auswahl ab.</p>
-<br>
+<p>Drücken Sie die Anwendungstaste oder Umschalt+F10 auf einer Zeile, oder klicken Sie mit der rechten Maustaste, um das Kontextmenü für diese Zeile zu öffnen.</p>
 <ul>
-<li>Entwickler: Bearbeiten, Seite öffnen und URL kopieren.</li>
-<li>Repository: Herunterladen, Download-URL kopieren, Quelle herunterladen (ZIP), Repository öffnen, Releases-Seite öffnen und Repository-Link kopieren.</li>
-<li>Release: Release-Seite öffnen, gefolgt von denselben Einträgen wie bei einem Repository für dieses Release.</li>
-<li>Datei: Herunterladen und Download-URL kopieren.</li>
+<li><b>Bei einem Entwickler:</b> Hinzufügen, Bearbeiten, Löschen, Benachrichtigungen stummschalten oder Stummschaltung aufheben, Seite öffnen, URL kopieren.</li>
+<li><b>Bei einem Repository:</b> Zu Favoriten hinzufügen oder Aus Favoriten entfernen, Stummschalten oder Stummschaltung aufheben, Herunterladen, Download-URL kopieren, Quellcode herunterladen (ZIP), Repository öffnen, Releases-Seite öffnen, Repository-Link kopieren.</li>
+<li><b>Bei einem Release:</b> Release-Seite öffnen sowie dieselben Download- und Link-Einträge für dieses Release.</li>
+<li><b>Bei einer Datei:</b> Herunterladen und Download-URL kopieren.</li>
+<li><b>Bei der Zeile „Alle“ oder „Neue Releases“:</b> Hinzufügen und Anzeigeformat.</li>
 </ul>
-<br>
-<p>„Seite öffnen“, „Repository öffnen“ und „Releases-Seite öffnen“ zeigen die Seite in Ihrem Webbrowser an. „Kopieren“-Einträge legen die Adresse in die Zwischenablage, und Sie hören „URL kopiert“.</p>
-<br>
+<p>Hat ein Release mehr als eine Datei, öffnen „Herunterladen“ und „Download-URL kopieren“ ein Untermenü mit den Dateien.</p>
 </div>
 <br>
 <div class="feature-item">
-<h3>Einträge bearbeiten und entfernen</h3>
+<h3>Favoriten</h3>
+<p>Favoriten ermöglichen es, wichtige Repositories auf einer eigenen Seite zu bündeln.</p>
+<ol>
+<li>Wählen Sie auf der Seite Release-Verfolgung ein Repository aus.</li>
+<li>Drücken Sie <b>Strg+D</b> oder wählen Sie im Kontextmenü „Zu Favoriten hinzufügen“. NVDA sagt „Added“ mit dem Namen. Wiederholen Sie den Schritt zum Entfernen.</li>
+<li>Drücken Sie <b>Strg+Tab</b>, um zur Seite Favoriten-Verfolgung zu wechseln. Sie listet nur Ihre Favoriten-Repositories auf; die Zeile „Alle Favoriten“ zeigt die Anzahl.</li>
+</ol>
+<p>Die Seite Favoriten-Verfolgung hat keine Entwicklerliste, kein Hinzufügen und kein Bearbeiten. Dort heißt die Schaltfläche „Favorit entfernen“ und entfernt nur den Stern; Entwickler und Repository bleiben verfolgt. „Entf“ in der Repository-Liste bewirkt dasselbe. Erhält ein Favoriten-Repository ein neues Release, beginnt die Benachrichtigung mit „Favorite release“ und verwendet einen höheren Signalton.</p>
+</div>
 <br>
-<p>„Bearbeiten“ ändert den Anzeigenamen des ausgewählten Entwicklers. Lassen Sie den Namen leer, um zum Namen des Besitzers zurückzukehren.</p>
+<div class="feature-item">
+<h3>Benachrichtigungen stummschalten</h3>
+<p>Schalten Sie einen Entwickler oder ein Repository stumm, wenn Sie weiter folgen möchten, aber keine Meldungen erhalten wollen. Öffnen Sie das Kontextmenü und wählen Sie <b>Benachrichtigungen stummschalten</b>; mit <b>Stummschaltung aufheben</b> machen Sie es rückgängig. Ein stummgeschalteter Entwickler schaltet alle seine Repositories stumm, sofern für ein Repository nichts anderes festgelegt ist. Stummgeschaltete Einträge werden weiter geprüft und aufgeführt, als „muted“ markiert und erscheinen nicht im heutigen Bericht.</p>
+</div>
 <br>
-<p>„Entfernen“ löscht den ausgewählten Eintrag und gibt „Entfernt“ mit dem Namen aus. Das Entfernen eines Entwicklers entfernt auch jedes unter diesem Namen aufgeführte Repository. Ein Repository, das von einem verfolgten Entwickler stammt, kann nicht einzeln entfernt werden. Sie hören „Teil eines verfolgten Entwicklers. Entfernen Sie den Entwickler.“</p>
+<div class="feature-item">
+<h3>Suchen</h3>
+<ol>
+<li>Drücken Sie <b>Strg+F</b> in einer beliebigen Liste. Das Suchfeld erscheint.</li>
+<li>Geben Sie einen Teil eines Entwicklernamens, Anzeigenamens oder Repository-Namens ein. Die Listen filtern nach kurzer Pause, und NVDA gibt die Anzahl der Treffer oder „No matches“ aus.</li>
+<li>Drücken Sie die <b>Pfeil nach unten</b> oder die <b>Eingabetaste</b>, um zu den Ergebnissen zu springen.</li>
+<li>Drücken Sie <b>Escape</b> im Suchfeld, um die Suche zu leeren und wieder alles anzuzeigen.</li>
+</ol>
+<p>Die Suche nach einem Entwickler zeigt auch dessen Repositories, und die Suche nach einem Repository zeigt das Repository. Suchen unterstützt auch reguläre Ausdrücke wie ^Git oder tracker|report. Ein zu langes oder potenziell sehr langsames Muster wird mit „Pattern rejected“ abgelehnt. Dauert eine Suche zu lang, bricht sie ab und nennt die bisherigen Treffer.</p>
+</div>
 <br>
+<div class="feature-item">
+<h3>Anzeigeformat</h3>
+<p>Wo Repositories mehrerer Entwickler gemischt erscheinen (Zeile „Alle“, Zeile „Neue Releases“ und Seite Favoriten-Verfolgung), können Sie die Benennung wählen. Öffnen Sie das Kontextmenü auf der Zeile „Alle“ oder „Neue Releases“, wählen Sie <b>Anzeigeformat</b> und entscheiden Sie sich für <b>Entwickler und Repository</b> (Besitzer/Repository) oder <b>Nur Repository</b>. Die Auswahl bleibt gespeichert.</p>
+</div>
+<br>
+<div class="feature-item">
+<h3>Automatische Prüfungen und Benachrichtigungen</h3>
+<p>Die Erweiterung prüft GitHub im Hintergrund. Mit <b>Prüfen alle</b> legen Sie das Intervall fest: Aus, 15 Minuten, 30 Minuten, 1 Stunde, 2 Stunden, 4 Stunden, 12 Stunden, 24 Stunden oder 7 Tage. Standard ist 1 Stunde. Nach dem Start von NVDA wartet die erste Hintergrundprüfung mindestens 45 Sekunden. Länger inaktive Repositories werden im Hintergrund seltener abgefragt.</p>
+<p>Mit <b>Benachrichtigen</b> legen Sie fest, wie ein neues Release angesagt wird:</p>
+<ul>
+<li><b>Sprache:</b> ein Signalton, dann liest NVDA z. B. „New release: owner/repository tag“. Ein neues Repository wird als „New repository“ vorgelesen.</li>
+<li><b>Signalton:</b> zwei Signaltöne, und drei Signaltöne, wenn das Release zu einem Favoriten-Repository gehört.</li>
+<li><b>Aus:</b> keine Ansage. Die Kennzeichnung „new“ erscheint weiterhin in den Listen.</li>
+</ul>
+<p>Meldet GitHub zu viele Anfragen, pausiert die Erweiterung und nennt den Zeitpunkt für einen erneuten Versuch, z. B. „Rate limit. Try after 14:30“.</p>
+<p>Das Feld <b>Token</b> ist optional. Es enthält ein GitHub-Zugriffstoken, das verborgen angezeigt und nur an die GitHub-API gesendet wird. Ein ungültiges Token wird mit „Not valid“ abgelehnt; leeren Sie das Feld, um das Token zu entfernen.</p>
+</div>
+<br>
+<div class="feature-item">
+<h3>Jetzt auf neue Releases prüfen</h3>
+<p>Wählen Sie <b>Jetzt auf neue Releases prüfen</b> im Menü oder drücken Sie <b>Alt+C</b> im Verfolgungsfenster, um sofort alles zu prüfen. Im Gegensatz zu Hintergrundprüfungen wird jedes Repository abgefragt. Währenddessen hören Sie etwa jede Sekunde oder alle zwei Sekunden einen kurzen Signalton. Danach nennt NVDA das Ergebnis: gefundene neue Releases, „No new releases“ oder das Problem wie „Rate limit“ oder „Check failed“. Folgen Sie noch nichts, hören Sie „Nothing tracked“; läuft bereits eine Prüfung, „Already checking“.</p>
 </div>
 <br>
 <div class="feature-item">
 <h3>Heutiger Bericht</h3>
-<br>
-<p>„Heutiger Bericht“ listet die Release-Benachrichtigungen auf, die Sie heute erhalten haben, neueste zuerst. Jede Zeile zeigt das Repository, den Tag und die Uhrzeit. GithubTracker merkt sich die letzten 50 Benachrichtigungen.</p>
-<br>
+<p>Der heutige Bericht listet die heute erhaltenen Release-Benachrichtigungen auf, neueste zuerst, jeweils mit Repository, Tag, „(pre-release)“ falls zutreffend und Uhrzeit. Gibt es keine, sagt NVDA „No releases today“.</p>
 <ol>
-<li>Drücken Sie zweimal Alt+Windows+G, um das Schnellmenü zu öffnen.</li>
-<li>Wählen Sie „Heutiger Bericht“.</li>
-<li>Bewegen Sie sich durch die Liste. Drücken Sie die Eingabetaste oder wählen Sie „Details“, um die Versionshinweise zu lesen, oder wählen Sie „Seite öffnen“, um das Release auf GitHub anzusehen.</li>
-<li>Öffnen Sie das Kontextmenü in einer Zeile, um die Dateien dieses Releases herunterzuladen.</li>
+<li>Öffnen Sie das Menü durch Doppeltippen und wählen Sie <b>Heutiger Bericht...</b>.</li>
+<li>Bewegen Sie sich durch die Liste. Drücken Sie die <b>Eingabetaste</b> oder <b>Alt+D</b>, um die Versionshinweise zu lesen.</li>
+<li>Drücken Sie <b>Alt+O</b>, um die Release-Seite im Browser zu öffnen.</li>
+<li>Öffnen Sie das Kontextmenü, um Release-Dateien herunterzuladen, Links zu kopieren oder das Repository stummzuschalten.</li>
+<li>Drücken Sie Escape oder wählen Sie Schließen, um den Bericht zu verlassen.</li>
 </ol>
-<br>
-<p>Gab es heute keine Benachrichtigungen, hören Sie „Keine Release-Benachrichtigungen heute“. Der Bericht aktualisiert sich selbstständig, wenn eine neue Prüfung abgeschlossen ist.</p>
-<br>
 </div>
 <br>
 <div class="feature-item">
-<h3>Das Schnellmenü</h3>
-<br>
-<p>Ein zweimaliges Drücken von Alt+Windows+G öffnet ein kleines Menü in der Bildschirmmitte. Es enthält drei Einträge: „Release Tracker“, „Heutiger Bericht“ und „Jetzt nach neuen Releases suchen“.</p>
-<br>
-<ul>
-<li>Pfeil nach oben und Pfeil nach unten bewegen durch die Einträge und springen an beiden Enden herum.</li>
-<li>Die Eingabetaste führt den ausgewählten Eintrag aus. Bei der Auswahl von „Jetzt nach neuen Releases suchen“ wird „Suche nach Releases“ angesagt.</li>
-<li>Escape schließt das Menü.</li>
-<li>Das Menü schließt sich von selbst, wenn Sie es etwa 20 Sekunden lang nicht bedienen oder zu einem anderen Fenster wechseln.</li>
-<li>Ein einmaliges Drücken von Alt+Windows+G bei geöffnetem Menü schließt es ebenfalls.</li>
-</ul>
-<br>
-<p>Wenn sich das Menü schließt, kehrt der Fokus zu dem Fenster zurück, das Sie verwendet haben.</p>
-<br>
+<h3>Alle als gelesen markieren</h3>
+<p>Drücken Sie <b>Alt+S</b> (Alle als gelesen markieren), um die Kennzeichnung „new“ überall gleichzeitig zu löschen. NVDA sagt „All seen“.</p>
 </div>
 <br>
 <div class="feature-item">
-<h3>GitHub-Token</h3>
-<br>
-<p>Das Feld „Token“ akzeptiert ein optionales GitHub-Zugriffstoken. Es wird während der Eingabe verborgen und immer verwendet, wenn GithubTracker Kontakt mit GitHub aufnimmt. Ein Text, der nicht wie ein Token aussieht, wird mit „Ungültig“ abgelehnt und das gespeicherte Token wieder angezeigt. Lassen Sie das Feld leer, um ohne Token zu arbeiten.</p>
-<br>
+<h3>Gespeicherte Einstellungen</h3>
+<p>Alle Einstellungen werden gespeichert und beim nächsten Start von NVDA wiederhergestellt: verfolgte Entwickler, Repositories und Anzeigenamen, Favoriten, stummgeschaltete Einträge, Prüfintervall, Benachrichtigungsmodus, Download-Ordner, Token, zuletzt verwendete Seite und Anzeigeformat. Das Fenster merkt sich außerdem den Entwickler, bei dem Sie es geschlossen haben.</p>
 </div>
 <br>
-<div class="feature-item">
-<h3>Einstellungen werden für Sie gespeichert</h3>
-<br>
-<p>Ihre verfolgten Entwickler und Repositorys, Anzeigenamen, das Intervall, der Benachrichtigungsmodus, der Download-Ordner und das Token werden automatisch gespeichert. Sie bleiben beim Neustart von NVDA erhalten, sodass Sie nichts zweimal einrichten müssen.</p>
-<br>
-</div>
-<br>
-</div>
 <br><br>
 <h2>Unterstützen Sie mich</h2>
-    <p>Wenn dieses Tool Ihnen das Leben erleichtert hat, ziehen Sie in Betracht, das nächste Update mit einer kleinen Spende zu unterstützen.</p>
+    <p>Wenn dieses Tool Ihren Alltag erleichtert hat, erwägen Sie eine kleine Spende für das nächste Update.</p>
 <br>
 <p>
   <a href="https://buy.stripe.com/dRm9AU1xQ3Ds22N6VK1VK01">
@@ -315,7 +332,7 @@ Zweimaliges Drücken : Öffnet das Schnellmenü
   </a>
 </p>
 <br>
-<p>Ihre Unterstützung bedeutet mir sehr viel. Lassen Sie uns gemeinsam etwas Großartiges aufbauen</p>
+<p>Ihre Unterstützung bedeutet mir viel. Lassen Sie uns gemeinsam etwas Großartiges schaffen</p>
 <br>
   <div class="footer-note">
 <p>&copy; 2026 Chai Chaimee NVDA-Erweiterung Veröffentlicht unter GNU GPL</p>

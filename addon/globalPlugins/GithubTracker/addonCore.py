@@ -90,7 +90,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
     def _menuEntries(self):
         return [
-            (_("Release tracker..."), self._openTracker, None),
+            (_("Release tracker..."), release_tracker.showReleases, None),
+            (_("Favorite tracker..."), release_tracker.showFavorites, None),
             (_("Report today..."), release_tracker.showReport, None),
             (_("Check new releases now"), release_tracker.checkNow, _("Checking releases...")),
         ]

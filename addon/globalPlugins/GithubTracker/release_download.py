@@ -5,6 +5,7 @@ import hashlib
 import http.client
 import os
 import re
+import shutil
 import threading
 import urllib.error
 import urllib.parse
@@ -15,6 +16,7 @@ from ctypes import wintypes
 
 import addonHandler
 import core
+import globalVars
 import tones
 import ui
 import wx
@@ -26,7 +28,8 @@ USER_AGENT = "NVDA-GithubTracker"
 ASSET_HOST = "github.com"
 ADDON_EXTENSION = ".nvda-addon"
 ARCHIVE_EXTENSION = ".zip"
-MAX_DOWNLOAD_BYTES = 256 * 1024 * 1024
+# GitHub accepts at most 2 GiB per release file, so this only stops a runaway stream.
+MAX_DOWNLOAD_BYTES = 2 * 1024 * 1024 * 1024
 READ_CHUNK_BYTES = 64 * 1024
 REQUEST_TIMEOUT_SECONDS = 30
 MAX_SPOKEN_LENGTH = 80
@@ -144,11 +147,16 @@ def _expandVariables(text):
     return buffer.value
 
 
+def _ownDownloadsFolder():
+    """The last resort, as in addonStoreLite: a folder of the add-on, for when Windows names no Downloads folder."""
+    return os.path.join(globalVars.appArgs.configPath, "ChaiChaimee", "GithubTracker", "downloads")
+
+
 def getDownloadFolder(chosen=""):
-    """The folder the user chose, else the Downloads folder of Windows; empty when Windows does not say."""
+    """The folder the user chose, else the Downloads folder of Windows (where browsers save), else a folder of the add-on."""
     if chosen and os.path.isabs(chosen):
         return chosen
-    return getSystemDownloadsFolder() or _registryDownloadsFolder()
+    return getSystemDownloadsFolder() or _registryDownloadsFolder() or _ownDownloadsFolder()
 
 
 def _shorten(text):
@@ -191,6 +199,18 @@ def beginDownload(label, asset, folder=""):
     worker.start()
 
 
+def _checkFreeSpace(folder, needed):
+    """Refuse a download that cannot fit in the folder's drive; needed is the size the server declares."""
+    if needed <= 0:
+        return
+    try:
+        free = shutil.disk_usage(folder).free
+    except OSError:
+        return
+    if needed > free:
+        raise _DownloadError(_("Download failed: not enough disk space"))
+
+
 def _fetchToFile(url, partPath, expectedSha256=""):
     received = 0
     digest = hashlib.sha256()
@@ -199,6 +219,7 @@ def _fetchToFile(url, partPath, expectedSha256=""):
         declaredLength = int(response.headers.get("Content-Length") or 0)
         if declaredLength > MAX_DOWNLOAD_BYTES:
             raise _DownloadError(_("Download failed: the file is too large"))
+        _checkFreeSpace(os.path.dirname(partPath), declaredLength)
         with open(partPath, "wb") as partFile:
             while True:
                 if _stopRequested.is_set():
@@ -245,7 +266,16 @@ def _downloadFile(url, targetPath, expectedSha256=""):
         _removeIfPresent(partPath)
     if _stopRequested.is_set():
         return
-    if resultMessage:
-        wx.CallAfter(ui.message, resultMessage)
+    wx.CallAfter(_announceResult, resultMessage)
+
+
+def _announceResult(message):
+    """Runs on the main thread. The pending "Downloading" message is dropped first, so it is never spoken after the result."""
+    global _startMessageTimer
+    if _startMessageTimer is not None:
+        _startMessageTimer.Stop()
+        _startMessageTimer = None
+    if message:
+        ui.message(message)
     else:
-        wx.CallAfter(tones.beep, DONE_BEEP_HZ, DONE_BEEP_MS)
+        tones.beep(DONE_BEEP_HZ, DONE_BEEP_MS)

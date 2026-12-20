@@ -22,6 +22,7 @@ from logHandler import log
 
 from . import dialogs
 from . import floatingMenu
+from . import regexGuard
 from . import release_download
 
 addonHandler.initTranslation()
@@ -63,6 +64,24 @@ RECENT_KEPT = 10
 NOTES_KEPT = 700
 UNSEEN_KEPT = 200
 HISTORY_KEPT = 50
+# The new label of a notification shows this long after a dialog first listed it.
+NEW_LIFESPAN = 24 * 60 * 60
+# Name of the first row of the Developers list, which lists every repository (a GitHub owner cannot be named so).
+ALL_OWNER = "*all*"
+# Name of the second row, which lists only the repositories that carry the new label.
+NEW_OWNER = "*new*"
+FIND_DEBOUNCE_MS = 300
+# One pass over the developers stops after this long (the watchdog frees NVDA after a few seconds).
+FIND_BUDGET_SECONDS = 0.25
+FIND_TEXT_MAX = 120
+# A regular expression runs on a worker thread; its answer is waited for this long.
+FIND_WORKER_TIMEOUT_MS = 1500
+# The two pages of the tracker dialog; the last one shown is remembered.
+VIEWS = ("release", "favorite")
+# How the repository list names entries where owners are mixed: owner/name or the name alone.
+REPO_FORMATS = ("full", "short")
+# A query counts as a regular expression when it has anchors, groups, sets, alternatives, escapes or .* style repeats.
+_REGEX_HINT = re.compile(r"[\^$|\[\](){}\\]|\.[*+?]")
 PROGRESS_INTERVAL = 1.5
 INTERVAL_MINUTES = (0, 15, 30, 60, 120, 240, 720, 1440, 10080)
 DEFAULT_INTERVAL = 60
@@ -506,7 +525,7 @@ def _cleanDevelopers(developers):
     return cleaned
 
 
-def _cleanUnseen(unseen):
+def _cleanUnseen(unseen, now):
     cleaned = []
     for item in unseen:
         if not isinstance(item, dict) or not isinstance(item.get("repo"), str):
@@ -515,6 +534,7 @@ def _cleanUnseen(unseen):
             "repo": item["repo"], "id": _toInt(item.get("id")) or 0, "tag": str(item.get("tag", "")),
             "prerelease": bool(item.get("prerelease", False)), "url": str(item.get("url", "")),
             "kind": "repo" if item.get("kind") == "repo" else "release",
+            "time": _toFloat(item.get("time")) or now, "shown": _toFloat(item.get("shown")),
         })
     return cleaned
 
@@ -549,6 +569,32 @@ def _cleanHistory(items):
     return cleaned[-HISTORY_KEPT:]
 
 
+def _cleanFavorites(items):
+    """The starred repositories, without repeats; anything that is not an owner/name pair is left out."""
+    cleaned = []
+    seen = set()
+    if not isinstance(items, list):
+        return cleaned
+    for item in items:
+        if not isinstance(item, str) or parseTarget(item) != item or isDeveloper(item):
+            continue
+        if repoKey(item) not in seen:
+            seen.add(repoKey(item))
+            cleaned.append(item)
+    return cleaned
+
+
+def _cleanMuted(items):
+    """The mute choices as {lower-case name: True or False}; a name is a developer or an owner/name pair."""
+    cleaned = {}
+    if not isinstance(items, dict):
+        return cleaned
+    for name, value in items.items():
+        if isinstance(name, str) and isinstance(value, bool) and parseTarget(name) == name:
+            cleaned[repoKey(name)] = value
+    return cleaned
+
+
 class Row:
     """kind: developer (the title of an owner group) or repo. target is the tracked entry that removing the row would remove, or None."""
 
@@ -581,6 +627,12 @@ class Store:
         self._token = ""
         self._interval = DEFAULT_INTERVAL
         self._alert = "speech"
+        self._lastOwner = ""
+        self._favorites = []
+        self._view = "release"
+        self._repoFormat = "full"
+        self._lastRun = 0.0
+        self._muted = {}
         self.loadError = None
 
     def load(self):
@@ -600,6 +652,12 @@ class Store:
             resetEtags = int(raw.get("version", 1)) < ETAG_RESET_BELOW
             interval = int(raw.get("interval", DEFAULT_INTERVAL))
             alert = str(raw.get("alert", "speech"))
+            lastOwner = raw.get("lastOwner", "")
+            favorites = raw.get("favorites", [])
+            view = raw.get("view", "release")
+            repoFormat = raw.get("repoFormat", "full")
+            lastRun = _toFloat(raw.get("lastRun"))
+            muted = raw.get("muted", {})
             if (
                 not isinstance(data, dict) or not isinstance(developers, dict)
                 or not isinstance(unseen, list) or not isinstance(titles, dict)
@@ -621,9 +679,15 @@ class Store:
             self._titles = _cleanTitles(titles)
             self._downloadFolder = folder if isinstance(folder, str) and os.path.isabs(folder) else ""
             self._token = token if isinstance(token, str) and isValidToken(token) else ""
-            self._unseen = _cleanUnseen(unseen)
+            self._unseen = _cleanUnseen(unseen, time.time())
             self._interval = interval if interval in INTERVAL_MINUTES else DEFAULT_INTERVAL
             self._alert = alert if alert in ALERT_MODES else "speech"
+            self._lastOwner = lastOwner if isinstance(lastOwner, str) else ""
+            self._favorites = _cleanFavorites(favorites)
+            self._view = view if view in VIEWS else "release"
+            self._repoFormat = repoFormat if repoFormat in REPO_FORMATS else "full"
+            self._lastRun = min(max(lastRun, 0.0), time.time())
+            self._muted = _cleanMuted(muted)
             self._prune()
 
     def _loadHistory(self):
@@ -716,6 +780,12 @@ class Store:
                 "titles": self._titles,
                 "downloadFolder": self._downloadFolder,
                 "token": self._token,
+                "lastOwner": self._lastOwner,
+                "favorites": list(self._favorites),
+                "view": self._view,
+                "repoFormat": self._repoFormat,
+                "lastRun": self._lastRun,
+                "muted": dict(self._muted),
             }
             text = json.dumps(payload, ensure_ascii=False)
             developerTexts = self._developerTexts()
@@ -821,10 +891,115 @@ class Store:
             self._targets.append(target)
             return True
 
+    def isTracked(self, target):
+        """True when the developer or repository is already followed, also as a repository of a followed developer."""
+        with self._lock:
+            key = repoKey(target)
+            if any(repoKey(item) == key for item in self._targets):
+                return True
+            if isDeveloper(target):
+                return False
+            return any(isDeveloper(item) and repoKey(item) == repoKey(ownerOf(target)) for item in self._targets)
+
     def removeTarget(self, target):
         with self._lock:
             self._targets = [item for item in self._targets if repoKey(item) != repoKey(target)]
             self._prune()
+            self._dropUntrackedFavorites()
+            self._dropUntrackedMuted()
+
+    def _isFav(self, name):
+        return any(repoKey(item) == repoKey(name) for item in self._favorites)
+
+    def isFavorite(self, name):
+        with self._lock:
+            return self._isFav(name)
+
+    def addFavorite(self, name):
+        """Star a repository. Returns False when it was starred already."""
+        with self._lock:
+            if self._isFav(name):
+                return False
+            self._favorites.append(name)
+            return True
+
+    def removeFavorite(self, name):
+        with self._lock:
+            before = len(self._favorites)
+            self._favorites = [item for item in self._favorites if repoKey(item) != repoKey(name)]
+            return len(self._favorites) != before
+
+    def removeFavoritesOf(self, owner):
+        """Un-star every repository of a developer. Returns how many there were."""
+        with self._lock:
+            before = len(self._favorites)
+            self._favorites = [item for item in self._favorites if repoKey(ownerOf(item)) != repoKey(owner)]
+            return before - len(self._favorites)
+
+    def _isMuted(self, name):
+        """A repository follows its own choice, else its developer's; a developer has only its own."""
+        key = repoKey(name)
+        if key in self._muted:
+            return self._muted[key]
+        return self._muted.get(repoKey(ownerOf(name)), False)
+
+    def isMuted(self, name):
+        with self._lock:
+            return self._isMuted(name)
+
+    def setMuted(self, target, muted):
+        """Mute or unmute the notifications of a developer or a repository. Nothing is stored when it equals the default."""
+        with self._lock:
+            parent = False if isDeveloper(target) else self._muted.get(repoKey(ownerOf(target)), False)
+            if muted == parent:
+                self._muted.pop(repoKey(target), None)
+            else:
+                self._muted[repoKey(target)] = muted
+
+    def _dropUntrackedMuted(self):
+        owners = {repoKey(ownerOf(item)) for item in self._targets}
+        self._muted = {key: value for key, value in self._muted.items() if repoKey(ownerOf(key)) in owners}
+
+    def _dropUntrackedFavorites(self):
+        keys = {repoKey(name) for name in self.trackedRepos()}
+        self._favorites = [name for name in self._favorites if repoKey(name) in keys]
+
+    @property
+    def view(self):
+        with self._lock:
+            return self._view
+
+    def setView(self, view):
+        with self._lock:
+            self._view = view if view in VIEWS else "release"
+
+    @property
+    def lastRun(self):
+        """When the last check ran (any session); the background timer counts from it."""
+        with self._lock:
+            return self._lastRun
+
+    def setLastRun(self, stamp):
+        with self._lock:
+            self._lastRun = stamp
+
+    @property
+    def repoFormat(self):
+        with self._lock:
+            return self._repoFormat
+
+    def setRepoFormat(self, repoFormat):
+        with self._lock:
+            self._repoFormat = repoFormat if repoFormat in REPO_FORMATS else "full"
+
+    @property
+    def lastOwner(self):
+        with self._lock:
+            return self._lastOwner
+
+    def setLastOwner(self, name):
+        with self._lock:
+            self._lastOwner = name if isinstance(name, str) else ""
 
     def titleOf(self, owner):
         """The title shown for an owner: the display name, else the owner name."""
@@ -939,7 +1114,7 @@ class Store:
             self._prune()
             if before is None:
                 return []
-            added = [name for name in result.items if repoKey(name) not in before]
+            added = [name for name in result.items if repoKey(name) not in before and not self._isMuted(name)]
             for name in added:
                 self._addUnseen(name, 0, "", False, "https://github.com/" + name, "repo")
             return added
@@ -976,6 +1151,8 @@ class Store:
                 return []
             added = [release for release in result.items if release["id"] not in previous]
             entry["next"] = now + recheckDelay(latestOf(entry["recent"]), bool(added), now)
+            if self._isMuted(name):
+                return []
             for release in added:
                 self._addUnseen(name, release["id"], release["tag"], release["prerelease"], release["url"], "release")
             # GitHub lists the newest release first, so the oldest of a batch is remembered first
@@ -986,6 +1163,7 @@ class Store:
     def _addUnseen(self, repo, releaseId, tag, prerelease, url, kind):
         self._unseen.append({
             "repo": repo, "id": releaseId, "tag": tag, "prerelease": prerelease, "url": url, "kind": kind,
+            "time": time.time(), "shown": 0.0,
         })
         del self._unseen[:-UNSEEN_KEPT]
 
@@ -1007,7 +1185,7 @@ class Store:
         with self._lock:
             items = [
                 dict(item) for item in reversed(self._history)
-                if time.strftime("%Y-%m-%d", time.localtime(item["time"])) == today
+                if time.strftime("%Y-%m-%d", time.localtime(item["time"])) == today and not self._isMuted(item["repo"])
             ]
         items.sort(key=lambda item: item["time"], reverse=True)
         return items
@@ -1019,16 +1197,50 @@ class Store:
                 return
             self._unseen = [item for item in self._unseen if repoKey(item["repo"]) != repoKey(repo)]
 
+    @staticmethod
+    def _isActive(item, now):
+        """The new label of a notification shows until NEW_LIFESPAN after a dialog first listed it."""
+        return not item["shown"] or now - item["shown"] < NEW_LIFESPAN
+
     def unseenCount(self, repo):
+        """How many notifications of the repository still carry the new label."""
+        now = time.time()
         with self._lock:
-            return sum(1 for item in self._unseen if repoKey(item["repo"]) == repoKey(repo))
+            return sum(
+                1 for item in self._unseen if repoKey(item["repo"]) == repoKey(repo) and self._isActive(item, now)
+            )
 
     def unseenReleaseIds(self, repo):
+        now = time.time()
         with self._lock:
             return {
                 item["id"] for item in self._unseen
-                if item["kind"] == "release" and repoKey(item["repo"]) == repoKey(repo)
+                if item["kind"] == "release" and repoKey(item["repo"]) == repoKey(repo) and self._isActive(item, now)
             }
+
+    def markShown(self, pairs=None):
+        """Start the 24 hours of the new label for notifications a dialog has just listed (all without pairs)."""
+        now = time.time()
+        with self._lock:
+            for item in self._unseen:
+                if item["shown"]:
+                    continue
+                if pairs is None or (repoKey(item["repo"]), item["id"]) in pairs:
+                    item["shown"] = now
+
+    def _newState(self, repo, now):
+        """(rank, newest time): rank 0 while the new label shows, 1 when only expired notifications are left, 2 otherwise."""
+        active = False
+        newest = 0.0
+        for item in self._unseen:
+            if repoKey(item["repo"]) != repoKey(repo):
+                continue
+            newest = max(newest, item["time"])
+            if self._isActive(item, now):
+                active = True
+        if active:
+            return 0, newest
+        return (1, newest) if newest else (2, 0.0)
 
     def totalUnseen(self):
         with self._lock:
@@ -1063,44 +1275,102 @@ class Store:
                     group["names"].append(name)
         return groups
 
-    def owners(self):
-        """One row per developer, showing the display name. Developers with something new come first."""
-        with self._lock:
-            rows = []
-            newRows = []
-            groups = sorted(self._groups(), key=lambda item: (self.titleOf(item["owner"]).casefold(), item["owner"].casefold()))
-            for group in groups:
-                text = self.titleOf(group["owner"])
-                entry = self._developers.get(repoKey(group["developer"])) if group["developer"] else None
-                if entry is not None and entry["error"]:
-                    text += ", " + _("error: {reason}").format(
-                        reason=errorText(entry["error"]["kind"], entry["error"]["detail"]),
-                    )
-                isNew = any(self.unseenCount(name) for name in group["names"])
-                if isNew:
-                    text += ", " + _("new")
-                (newRows if isNew else rows).append(Row("developer", group["owner"], group["developer"], text))
-            return newRows + rows
+    def _allNames(self, favoritesOnly=False):
+        names = []
+        seen = set()
+        for group in self._groups():
+            for name in group["names"]:
+                if favoritesOnly and not self._isFav(name):
+                    continue
+                if repoKey(name) not in seen:
+                    seen.add(repoKey(name))
+                    names.append(name)
+        return names
 
-    def repoRows(self, owner):
-        """One row per repository of a developer. Repositories with a new release come first, the rest keep their order."""
+    def ownerKeys(self, owner):
+        """The texts a search looks at for one developer: its title, its name and its repository names."""
         with self._lock:
-            explicit = {repoKey(item): item for item in self._targets if not isDeveloper(item)}
+            keys = [self.titleOf(owner), owner]
             for group in self._groups():
                 if repoKey(group["owner"]) == repoKey(owner):
-                    rows = [self._repoRow(name, explicit.get(repoKey(name))) for name in group["names"]]
-                    rows.sort(key=lambda row: self.unseenCount(row.name) == 0)
-                    return rows
-            return []
+                    keys.extend(shortName(name) for name in group["names"])
+            return keys
+
+    def _developerEntry(self, group, favoritesOnly, now):
+        """(rank, -newest time, row) of one developer, or None when the Favorite page has nothing of it. Lock held."""
+        names = [name for name in group["names"] if not favoritesOnly or self._isFav(name)]
+        if favoritesOnly and not names:
+            return None
+        text = self.titleOf(group["owner"])
+        entry = self._developers.get(repoKey(group["developer"])) if group["developer"] else None
+        if entry is not None and entry["error"]:
+            text += ", " + _("error: {reason}").format(
+                reason=errorText(entry["error"]["kind"], entry["error"]["detail"]),
+            )
+        states = [self._newState(name, now) for name in names]
+        rank = min((state[0] for state in states), default=2)
+        newest = max((state[1] for state in states), default=0.0)
+        if rank == 0:
+            text += ", " + _("new")
+        if self._isMuted(group["owner"]):
+            text += ", " + _("muted")
+        return rank, -newest, Row("developer", group["owner"], group["developer"], text)
+
+    def owners(self, favoritesOnly=False):
+        """The All row, the New releases row (Release page), then one row per developer, the newest update on top.
+
+        With favoritesOnly only the starred repositories count and developers without one are left out."""
+        now = time.time()
+        with self._lock:
+            groups = sorted(self._groups(), key=lambda item: (self.titleOf(item["owner"]).casefold(), item["owner"].casefold()))
+            entries = [entry for entry in (self._developerEntry(group, favoritesOnly, now) for group in groups) if entry]
+            entries.sort(key=lambda item: (item[0], item[1]))
+            names = self._allNames(favoritesOnly)
+            template = _("All, favorites: {count}") if favoritesOnly else _("All, repositories: {count}")
+            allText = template.format(count=len(names))
+            newCount = sum(1 for name in names if self._newState(name, now)[0] == 0)
+            if newCount:
+                allText += ", " + _("new")
+            fixed = [Row("all", ALL_OWNER, None, allText)]
+            if not favoritesOnly:
+                fixed.append(Row("new", NEW_OWNER, None, _("New releases, {count}").format(count=newCount)))
+            return fixed + [item[2] for item in entries]
+
+    def repoRows(self, owner, favoritesOnly=False):
+        """One row per repository of a developer, or of every developer for ALL_OWNER. Lately updated ones come first."""
+        now = time.time()
+        with self._lock:
+            explicit = {repoKey(item): item for item in self._targets if not isDeveloper(item)}
+            if repoKey(owner) in (repoKey(ALL_OWNER), repoKey(NEW_OWNER)):
+                names = self._allNames(favoritesOnly)
+                if repoKey(owner) == repoKey(NEW_OWNER):
+                    names = [name for name in names if self._newState(name, now)[0] == 0]
+                full = self._repoFormat == "full"
+            else:
+                names = []
+                full = False
+                for group in self._groups():
+                    if repoKey(group["owner"]) == repoKey(owner):
+                        names = [name for name in group["names"] if not favoritesOnly or self._isFav(name)]
+                        break
+            rows = [self._repoRow(name, explicit.get(repoKey(name)), full, not favoritesOnly) for name in names]
+            keys = {}
+            for row in rows:
+                rank, newest = self._newState(row.name, now)
+                keys[row.name] = (rank, -newest)
+            rows.sort(key=lambda row: keys[row.name])
+            return rows
 
     def removeOwner(self, owner):
         """Stop tracking a developer and every repository listed under that name."""
         with self._lock:
             self._targets = [item for item in self._targets if repoKey(ownerOf(item)) != repoKey(owner)]
             self._prune()
+            self._dropUntrackedFavorites()
+            self._dropUntrackedMuted()
 
-    def _repoRow(self, name, target):
-        label = shortName(name)
+    def _repoRow(self, name, target, full=False, marked=True):
+        label = name if full else shortName(name)
         entry = self._data.get(repoKey(name))
         if entry is None or entry["ids"] is None:
             if entry and entry["error"]:
@@ -1123,6 +1393,10 @@ class Store:
             )
         if self.unseenCount(name):
             text += ", " + _("new")
+        if marked and self._isFav(name):
+            text += ", " + _("favorite")
+        if self._isMuted(name):
+            text += ", " + _("muted")
         return Row("repo", name, target, text)
 
 
@@ -1218,6 +1492,7 @@ class Tracker:
     def start(self):
         release_download.prepare()
         self._startedAt = time.time()
+        self._lastRun = min(self.store.lastRun, self._startedAt)
         self._thread = threading.Thread(target=self._loop, name="GithubTrackerLoop", daemon=True)
         self._thread.start()
 
@@ -1279,6 +1554,9 @@ class Tracker:
     def _cycle(self, manual):
         """Runs with the cycle lock held and releases it."""
         result = CycleResult(manual)
+        log.info("GithubTracker: check started, %s, interval %d minutes" % (
+            "manual" if manual else "timer", self.store.interval,
+        ))
         try:
             try:
                 self._runCycle(result)
@@ -1287,7 +1565,15 @@ class Tracker:
                 result.failed += 1
         finally:
             self._lastRun = time.time()
+            self.store.setLastRun(self._lastRun)
             self._cycleLock.release()
+        try:
+            self.store.save()
+        except OSError:
+            log.warning("GithubTracker: could not save the time of the check", exc_info=True)
+        log.info("GithubTracker: check done, checked %d, new releases %d, failed %d" % (
+            result.checked, len(result.newReleases), result.failed,
+        ))
         self._wake.set()
         if not result.aborted and not self._terminated:
             wx.CallAfter(self._handleCycleDone, result)
@@ -1441,9 +1727,15 @@ class Tracker:
 
     def _newText(self, result):
         parts = []
-        if result.newReleases:
+        starred = [item for item in result.newReleases if self.store.isFavorite(item[0])]
+        others = [item for item in result.newReleases if not self.store.isFavorite(item[0])]
+        if starred:
+            parts.append(_("Favorite release: {releases}").format(
+                releases=", ".join(self._releaseText(item) for item in starred),
+            ))
+        if others:
             parts.append(_("New release: {releases}").format(
-                releases=", ".join(self._releaseText(item) for item in result.newReleases),
+                releases=", ".join(self._releaseText(item) for item in others),
             ))
         if result.newRepos:
             parts.append(_("New repository: {names}").format(names=", ".join(result.newRepos)))
@@ -1472,31 +1764,34 @@ class Tracker:
         if not newText:
             return
         mode = self.store.alert
+        starred = any(self.store.isFavorite(item[0]) for item in result.newReleases)
         if mode == "speech":
-            tones.beep(1000, 60)
+            tones.beep(1500 if starred else 1000, 60)
             ui.message(newText)
         elif mode == "beep":
             tones.beep(880, 60)
             tones.beep(1100, 60)
+            if starred:
+                tones.beep(1320, 60)
 
     def applyTarget(self, text, title=""):
         """Add a developer or a repository and set the display name of its owner.
 
-        Returns invalid, added, updated (only the display name changed) or same.
+        Returns invalid, added or same. An address that is already followed is skipped and changes nothing,
+        not even the display name (the Edit item does that).
         """
         target = parseTarget(text)
         if target is None:
             return "invalid"
-        changed = self.store.setTitle(ownerOf(target), title)
-        added = self.store.addTarget(target)
-        if added or changed:
-            try:
-                self.store.save()
-            except OSError:
-                log.warning("GithubTracker: could not save the stored data", exc_info=True)
-        if added:
-            return "added"
-        return "updated" if changed else "same"
+        if self.store.isTracked(target):
+            return "same"
+        self.store.setTitle(ownerOf(target), title)
+        self.store.addTarget(target)
+        try:
+            self.store.save()
+        except OSError:
+            log.warning("GithubTracker: could not save the stored data", exc_info=True)
+        return "added"
 
 
 def start():
@@ -1532,7 +1827,7 @@ class _AddDialog(wx.Dialog):
         self._titleEdited = False
         self._finished = False
         mainSizer = wx.BoxSizer(wx.VERTICAL)
-        label = wx.StaticText(self, label=_("Developer or repository:"))
+        label = wx.StaticText(self, label=_("URL:"))
         mainSizer.Add(label, 0, wx.ALL, 10)
         self.textCtrl = wx.TextCtrl(self, size=(420, -1), style=wx.TE_PROCESS_ENTER)
         mainSizer.Add(self.textCtrl, 0, wx.LEFT | wx.RIGHT | wx.EXPAND, 10)
@@ -1729,6 +2024,76 @@ def fillReleaseMenu(menu, repo, tag, assets, download, copyText, openUrl):
     menu.Bind(wx.EVT_MENU, lambda evt: copyText(repoPage), item)
 
 
+class Finder:
+    """A find text: a regular expression when it looks like one and is safe, otherwise plain text."""
+
+    def __init__(self, query):
+        query = query.strip()
+        self.rejected = False
+        self._pattern = None
+        self._text = query.casefold()
+        if _REGEX_HINT.search(query):
+            if regexGuard.isRiskyPattern(query):
+                self.rejected = True
+                return
+            try:
+                self._pattern = re.compile(query, re.IGNORECASE)
+            except re.error:
+                self._pattern = None
+
+    @property
+    def isRegex(self):
+        return self._pattern is not None
+
+    def matches(self, texts):
+        if self._pattern is None:
+            return any(self._text in text.casefold() for text in texts)
+        return any(self._pattern.search(text[:FIND_TEXT_MAX]) is not None for text in texts)
+
+
+class FindResult:
+    """What a find text matched (developer and repository keys) and how the search ended."""
+
+    def __init__(self, state=""):
+        self.owners = set()
+        self.repos = set()
+        self.state = state
+
+
+def _searchStopped(budget, isCancelled, result):
+    if isCancelled is not None and isCancelled():
+        result.state = "cancelled"
+        return True
+    if budget.exhausted:
+        result.state = "stopped"
+        return True
+    return False
+
+
+def computeFind(store, finder, favoritesOnly, isCancelled=None):
+    """The developers and repositories a find text matches. A regular expression runs only here, off the main thread."""
+    if finder.rejected:
+        return FindResult("rejected")
+    budget = regexGuard.TimeBudget(FIND_BUDGET_SECONDS)
+    result = FindResult()
+    for row in (row for row in store.owners(favoritesOnly) if row.kind == "developer"):
+        if _searchStopped(budget, isCancelled, result):
+            return result
+        if finder.matches(store.ownerKeys(row.name)):
+            result.owners.add(repoKey(row.name))
+    for row in store.repoRows(ALL_OWNER, favoritesOnly):
+        if _searchStopped(budget, isCancelled, result):
+            return result
+        developer = ownerOf(row.name)
+        if finder.matches([row.name, shortName(row.name)]) or finder.matches([store.titleOf(developer), developer]):
+            result.repos.add(repoKey(row.name))
+    return result
+
+
+def viewTitle(view):
+    return _("Favorite tracker") if view == "favorite" else _("Release tracker")
+
+
 def releaseRowText(release, isNew):
     text = release["tag"]
     if release["prerelease"]:
@@ -1751,19 +2116,36 @@ def releaseDetailsText(release):
 
 class TrackerDialog(wx.Dialog):
     def __init__(self, parent, tracker):
-        super().__init__(parent, title=_("Release tracker"), style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+        super().__init__(parent, title=viewTitle(tracker.store.view), style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
         self._tracker = tracker
+        self._view = tracker.store.view
         self._finished = False
         self._ownerRows = []
         self._repoRows = []
         self._releaseRows = []
         self._fileRows = []
+        self._finder = None
+        self._findTimer = None
+        self._findResult = None
+        self._findGeneration = 0
+        self._findKeep = None
+        self._findWatchdog = None
+        self._closing = False
+        self._lastFindMessage = None
         panel = wx.Panel(self)
         mainSizer = wx.BoxSizer(wx.VERTICAL)
-        ownerLabel = wx.StaticText(panel, label=_("Developers:"))
-        mainSizer.Add(ownerLabel, 0, wx.LEFT | wx.TOP | wx.RIGHT, 10)
+        self._buildViewRow(panel, mainSizer)
+        self.ownerLabel = wx.StaticText(panel, label=_("Developers:"))
+        mainSizer.Add(self.ownerLabel, 0, wx.LEFT | wx.TOP | wx.RIGHT, 10)
         self.ownerList = wx.ListBox(panel, style=wx.LB_SINGLE, size=(560, 110))
         mainSizer.Add(self.ownerList, 0, wx.ALL | wx.EXPAND, 10)
+        self.findLabel = wx.StaticText(panel, label=_("Find:"))
+        mainSizer.Add(self.findLabel, 0, wx.LEFT | wx.RIGHT, 10)
+        self.findCtrl = wx.TextCtrl(panel, size=(560, -1))
+        mainSizer.Add(self.findCtrl, 0, wx.ALL | wx.EXPAND, 10)
+        self.findLabel.Hide()
+        self.findCtrl.Hide()
+        self.findCtrl.Bind(wx.EVT_TEXT, self._onFindText)
         repoLabel = wx.StaticText(panel, label=_("Repositories:"))
         mainSizer.Add(repoLabel, 0, wx.LEFT | wx.RIGHT, 10)
         self.repoList = wx.ListBox(panel, style=wx.LB_SINGLE, size=(560, 170))
@@ -1786,22 +2168,129 @@ class TrackerDialog(wx.Dialog):
             listBox.Bind(wx.EVT_CONTEXT_MENU, self._onContextMenu)
 
         buttonRow = wx.BoxSizer(wx.HORIZONTAL)
-        for label, handler in (
-            (_("&Add..."), self._onAdd),
-            (_("&Edit..."), self._onEdit),
-            (_("&Remove"), self._onRemove),
-            (_("&Check now"), self._onCheck),
-            (_("&Details"), self._onDetails),
-            (_("&Open page"), self._onOpen),
-            (_("Mark all &seen"), self._onMarkSeen),
+        self._buttons = {}
+        for key, label, handler in (
+            ("add", _("&Add..."), self._onAdd),
+            ("edit", _("&Edit..."), self._onEdit),
+            ("remove", _("&Remove"), self._onRemove),
+            ("check", _("&Check now"), self._onCheck),
+            ("details", _("&Details"), self._onDetails),
+            ("open", _("&Open page"), self._onOpen),
+            ("seen", _("Mark all &seen"), self._onMarkSeen),
         ):
             button = wx.Button(panel, label=label)
             button.Bind(wx.EVT_BUTTON, handler)
             buttonRow.Add(button, 0, wx.RIGHT, 6)
+            self._buttons[key] = button
         mainSizer.Add(buttonRow, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 10)
 
+        self._buildSettingsRows(panel, mainSizer, tracker)
+
+        closeBtn = wx.Button(panel, label=_("Close"))
+        closeBtn.Bind(wx.EVT_BUTTON, lambda evt: self._finish())
+        mainSizer.Add(closeBtn, 0, wx.ALIGN_CENTER | wx.BOTTOM, 10)
+        panel.SetSizer(mainSizer)
+        frameSizer = wx.BoxSizer(wx.VERTICAL)
+        frameSizer.Add(panel, 1, wx.EXPAND)
+        self.SetSizerAndFit(frameSizer)
+        self.Bind(wx.EVT_CLOSE, lambda evt: self._finish())
+        self.Bind(wx.EVT_CHAR_HOOK, self._onCharHook)
+        self.CentreOnScreen()
+        self._applyViewLayout()
+        self.refresh(keepOwner=tracker.store.lastOwner or None)
+        self.focusFirstList()
+        first = self._ownerRows[0].text if self._ownerRows else "none"
+        log.info("GithubTracker: dialog opened, %d developers, first: %s" % (len(self._ownerRows), first))
+
+    def _buildViewRow(self, panel, mainSizer):
+        """The choice between the two pages; Ctrl+Tab switches too."""
+        viewRow = wx.BoxSizer(wx.HORIZONTAL)
+        viewLabelCtrl = wx.StaticText(panel, label=_("&View:"))
+        self.viewChoice = wx.Choice(panel, choices=[viewTitle(view) for view in VIEWS])
+        self.viewChoice.SetSelection(VIEWS.index(self._view))
+        self.viewChoice.Bind(wx.EVT_CHOICE, self._onViewChoice)
+        viewRow.Add(viewLabelCtrl, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 6)
+        viewRow.Add(self.viewChoice, 0)
+        mainSizer.Add(viewRow, 0, wx.LEFT | wx.TOP | wx.RIGHT, 10)
+
+    def _onViewChoice(self, event):
+        self._setView(VIEWS[self.viewChoice.GetSelection()], False)
+
+    def _setView(self, view, announce):
+        """Show the Release tracker or the Favorite tracker page and remember the choice."""
+        if view == self._view or view not in VIEWS:
+            return
+        hadOwnerFocus = self.FindFocus() is self.ownerList
+        self._view = view
+        self._tracker.store.setView(view)
+        self.SetTitle(viewTitle(view))
+        self.viewChoice.SetSelection(VIEWS.index(view))
+        self._applyViewLayout()
+        self.refresh()
+        if view == "favorite" and hadOwnerFocus:
+            self.repoList.SetFocus()
+        self._save()
+        if announce:
+            ui.message(self._viewSummary())
+
+    def _applyViewLayout(self):
+        """The Favorite page has no Developers list, no Add and no Edit: stars are set on the Release tracker page."""
+        favorite = self._view == "favorite"
+        for control in (self.ownerLabel, self.ownerList, self._buttons["add"], self._buttons["edit"]):
+            control.Show(not favorite)
+        self._buttons["remove"].SetLabel(_("&Remove favorite") if favorite else _("&Remove"))
+        self._activeList = self.repoList if favorite else self.ownerList
+        self.ownerList.GetParent().Layout()
+
+    def focusFirstList(self):
+        """The Developers list, or the Repositories list on the Favorite page, which has no Developers list."""
+        (self.repoList if self._view == "favorite" else self.ownerList).SetFocus()
+
+    def _viewSummary(self):
+        favorite = self._view == "favorite"
+        count = len(self._tracker.store.repoRows(ALL_OWNER, favorite))
+        title = viewTitle(self._view)
+        if favorite and not count:
+            return _("{title}, no favorites").format(title=title)
+        if favorite:
+            return _("{title}, {count} favorites").format(title=title, count=count)
+        return _("{title}, {count} repositories").format(title=title, count=count)
+
+    def _toggleFavorite(self):
+        """Star or un-star the selected repository."""
+        repo = self._selectedRepo()
+        if repo is None:
+            ui.message(_("Choose a repository"))
+            return
+        store = self._tracker.store
+        if store.isFavorite(repo.name):
+            store.removeFavorite(repo.name)
+            message = _("Removed {name} from favorites")
+        else:
+            store.addFavorite(repo.name)
+            message = _("Added {name} to favorites")
+        self._save()
+        self.refresh()
+        ui.message(message.format(name=shortName(repo.name)))
+
+    def _removeFavorites(self, row):
+        """Remove on the Favorite tracker page only un-stars; the developer and repository stay tracked."""
+        store = self._tracker.store
+        if row.kind == "developer":
+            count = store.removeFavoritesOf(row.name)
+            message = _("Removed {count} favorites of {name}").format(count=count, name=store.titleOf(row.name))
+        else:
+            store.removeFavorite(row.name)
+            message = _("Removed {name} from favorites").format(name=shortName(row.name))
+        self._save()
+        self.refresh()
+        ui.message(message)
+        self._activeList.SetFocus()
+
+    def _buildSettingsRows(self, panel, mainSizer, tracker):
+        """The check interval, alert, download folder and token rows."""
         optionRow = wx.BoxSizer(wx.HORIZONTAL)
-        intervalLabelCtrl = wx.StaticText(panel, label=_("&Interval:"))
+        intervalLabelCtrl = wx.StaticText(panel, label=_("Chec&k every:"))
         self.intervalChoice = wx.Choice(panel, choices=[intervalLabel(minutes) for minutes in INTERVAL_MINUTES])
         self.intervalChoice.SetSelection(INTERVAL_MINUTES.index(tracker.store.interval))
         self.intervalChoice.Bind(wx.EVT_CHOICE, self._onInterval)
@@ -1836,41 +2325,152 @@ class TrackerDialog(wx.Dialog):
         tokenRow.Add(self.tokenCtrl, 1)
         mainSizer.Add(tokenRow, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM | wx.EXPAND, 10)
 
-        closeBtn = wx.Button(panel, label=_("Close"))
-        closeBtn.Bind(wx.EVT_BUTTON, lambda evt: self._finish())
-        mainSizer.Add(closeBtn, 0, wx.ALIGN_CENTER | wx.BOTTOM, 10)
-        panel.SetSizer(mainSizer)
-        frameSizer = wx.BoxSizer(wx.VERTICAL)
-        frameSizer.Add(panel, 1, wx.EXPAND)
-        self.SetSizerAndFit(frameSizer)
-        self.Bind(wx.EVT_CLOSE, lambda evt: self._finish())
-        self.Bind(wx.EVT_CHAR_HOOK, self._onCharHook)
-        self.CentreOnScreen()
-        self.refresh()
-        self.ownerList.SetFocus()
-        first = self._ownerRows[0].text if self._ownerRows else "none"
-        log.info("GithubTracker: dialog opened, %d developers, first: %s" % (len(self._ownerRows), first))
-
     def refresh(self, keepOwner=None):
-        """Rebuild both lists from the stored data and keep the selected developer and repository."""
+        """Rebuild the lists from the stored data. A regular expression is searched first on a worker thread."""
+        finder = self._finder
+        if finder is not None and finder.isRegex and not finder.rejected:
+            self._startFind(keepOwner)
+            return
+        self._findResult = computeFind(self._tracker.store, finder, self._view == "favorite") if finder else None
+        self._render(keepOwner)
+
+    def _render(self, keepOwner=None):
+        """Show the lists, keeping the selected developer and repository."""
         owner = self._selectedOwner()
         keepName = keepOwner or (owner.name if owner else None)
-        self._ownerRows = self._tracker.store.owners()
+        self._ownerRows = self._filteredOwners()
         self.ownerList.Set([row.text for row in self._ownerRows])
         if self._ownerRows:
             index = 0
+            if self._finder is not None:
+                index = next((place for place, row in enumerate(self._ownerRows) if row.kind == "developer"), 0)
             for position, row in enumerate(self._ownerRows):
                 if keepName and repoKey(row.name) == repoKey(keepName):
                     index = position
                     break
             self.ownerList.SetSelection(index)
         self._fillRepos()
+        self._tracker.store.markShown()
+        self._announceFind()
+
+    def _startFind(self, keepOwner):
+        """A slow pattern cannot freeze NVDA: the search runs on a thread and the dialog waits a limited time."""
+        self._findGeneration += 1
+        generation = self._findGeneration
+        self._findKeep = keepOwner
+        self._stopWatchdog()
+        self._findWatchdog = wx.CallLater(FIND_WORKER_TIMEOUT_MS, self._onFindTimeout, generation)
+        threading.Thread(
+            target=self._findWorker, args=(generation, self._finder, self._view == "favorite"),
+            name="GithubTrackerFind", daemon=True,
+        ).start()
+
+    def _findWorker(self, generation, finder, favoritesOnly):
+        result = computeFind(self._tracker.store, finder, favoritesOnly, lambda: generation != self._findGeneration)
+        wx.CallAfter(self._onFindDone, generation, result)
+
+    def _onFindDone(self, generation, result):
+        if self._closing or generation != self._findGeneration:
+            return
+        self._stopWatchdog()
+        self._findResult = result
+        self._render(self._findKeep)
+
+    def _onFindTimeout(self, generation):
+        self._findWatchdog = None
+        if self._closing or generation != self._findGeneration:
+            return
+        self._findGeneration += 1
+        self._findResult = FindResult("stopped")
+        self._render(self._findKeep)
+
+    def _stopWatchdog(self):
+        if self._findWatchdog is not None:
+            self._findWatchdog.Stop()
+            self._findWatchdog = None
+
+    def _filteredOwners(self):
+        """The All row (always first) and the developers the find text matches."""
+        rows = self._tracker.store.owners(self._view == "favorite")
+        if self._view == "favorite":
+            return rows[:1]
+        if self._finder is None or self._findResult is None:
+            return rows
+        return [row for row in rows if row.kind != "developer" or repoKey(row.name) in self._findResult.owners]
+
+    def _filterRepoRows(self, rows):
+        """With a find text, only the repositories found: their own name matches, or their developer's name does."""
+        if self._finder is None or self._findResult is None:
+            return rows
+        return [row for row in rows if repoKey(row.name) in self._findResult.repos]
+
+    def _showFind(self):
+        self.findLabel.Show()
+        self.findCtrl.Show()
+        self.findCtrl.GetParent().Layout()
+        self.findCtrl.SetFocus()
+        self.findCtrl.SelectAll()
+
+    def _hideFind(self):
+        self._stopFindTimer()
+        self.findCtrl.ChangeValue("")
+        self._finder = None
+        self._findResult = None
+        self._findGeneration += 1
+        self._stopWatchdog()
+        self.findLabel.Hide()
+        self.findCtrl.Hide()
+        self.findCtrl.GetParent().Layout()
+        self.refresh()
+        self.focusFirstList()
+
+    def _onFindText(self, event):
+        """Typing restarts a short wait; the search itself runs once typing pauses."""
+        text = self.findCtrl.GetValue()
+        self._finder = Finder(text) if text.strip() else None
+        self._stopFindTimer()
+        self._findTimer = wx.CallLater(FIND_DEBOUNCE_MS, self._applyFind)
+
+    def _applyFind(self):
+        self._findTimer = None
+        self.refresh(keepOwner=ALL_OWNER)
+
+    def _announceFind(self):
+        """Speak the outcome of the search when it differs from the last one spoken (the wording of FindManager)."""
+        result = self._findResult
+        if self._finder is None or result is None:
+            self._lastFindMessage = None
+            return
+        count = len(result.repos)
+        if result.state == "rejected":
+            message = _("Pattern rejected")
+        elif result.state == "stopped":
+            message = _("Time limit, {count} matches so far").format(count=count)
+        elif count == 0:
+            message = _("No matches")
+        else:
+            message = _("{count} matches").format(count=count)
+        if message != self._lastFindMessage:
+            self._lastFindMessage = message
+            ui.message(message)
+
+    def _focusResults(self):
+        """Move from the find field to the repositories found, or to the developers when none were found."""
+        if self._repoRows:
+            self.repoList.SetFocus()
+        else:
+            self.focusFirstList()
+
+    def _stopFindTimer(self):
+        if self._findTimer is not None:
+            self._findTimer.Stop()
+            self._findTimer = None
 
     def _fillRepos(self):
         previous = self._selectedRepo()
         keepName = previous.name if previous else None
         owner = self._selectedOwner()
-        self._repoRows = self._tracker.store.repoRows(owner.name) if owner else []
+        self._repoRows = self._filterRepoRows(self._tracker.store.repoRows(owner.name, self._view == "favorite")) if owner else []
         self.repoList.Set([row.text for row in self._repoRows])
         if self._repoRows:
             index = 0
@@ -1975,6 +2575,9 @@ class TrackerDialog(wx.Dialog):
             log.warning("GithubTracker: could not save the stored data", exc_info=True)
 
     def _onAdd(self, event):
+        if self._view == "favorite":
+            ui.message(_("Add in Release tracker"))
+            return
         dialog = _AddDialog(self, self._addTarget, self._tracker.store.titleOf)
         gui.mainFrame.prePopup()
         dialog.Show()
@@ -1982,20 +2585,27 @@ class TrackerDialog(wx.Dialog):
         floatingMenu.raiseDialogToFront(dialog)
 
     def _addTarget(self, target, title):
+        store = self._tracker.store
+        known = any(repoKey(ownerOf(item)) == repoKey(ownerOf(target)) for item in store.targets)
         state = self._tracker.applyTarget(target, title)
-        if state == "same":
-            ui.message(_("Already tracked"))
-            return
         self.refresh(keepOwner=ownerOf(target))
-        if state == "updated":
-            ui.message(_("Display name updated"))
+        if state == "same":
+            ui.message(_("{name} already added").format(name=target))
             return
-        ui.message(_("Added {name}").format(name=target))
+        if isDeveloper(target):
+            ui.message(_("Added {name}, all repositories").format(name=target))
+        elif known:
+            ui.message(_("Added {name} to {developer}").format(name=target, developer=store.titleOf(ownerOf(target))))
+        else:
+            ui.message(_("Added {name}, repository only").format(name=target))
         self._tracker.checkNow()
 
     def _onEdit(self, event):
         owner = self._selectedOwner()
         if owner is None:
+            return
+        if owner.kind in ("all", "new"):
+            ui.message(_("Choose a developer"))
             return
         dialog = _EditDialog(self, self._tracker.store.titleOf(owner.name), lambda title: self._saveTitle(owner.name, title))
         gui.mainFrame.prePopup()
@@ -2013,12 +2623,18 @@ class TrackerDialog(wx.Dialog):
         row = self._current()
         if row is None:
             return
+        if row.kind in ("all", "new"):
+            ui.message(_("Cannot remove this row"))
+            return
+        if self._view == "favorite":
+            self._removeFavorites(row)
+            return
         if row.kind == "developer":
             self._tracker.store.removeOwner(row.name)
             label = self._tracker.store.titleOf(row.name)
         else:
             if row.target is None:
-                ui.message(_("Part of a followed developer. Remove the developer."))
+                ui.message(_("Remove the developer instead"))
                 return
             self._tracker.store.removeTarget(row.target)
             label = shortName(row.name)
@@ -2034,10 +2650,11 @@ class TrackerDialog(wx.Dialog):
         row = self._current()
         if row is None:
             return
-        if row.kind == "developer":
+        if row.kind in ("developer", "all", "new"):
             lines = [item.text for item in self._repoRows]
             body = "\n".join(lines) if lines else _("No repositories yet")
-            dialogs.showReport(self._tracker.store.titleOf(row.name), body)
+            title = {"all": _("All"), "new": _("New releases")}.get(row.kind) or self._tracker.store.titleOf(row.name)
+            dialogs.showReport(title, body)
             return
         if self._activeList in (self.releaseList, self.fileList) and self._selectedRelease() is not None:
             dialogs.showReport(shortName(row.name), releaseDetailsText(self._selectedRelease()))
@@ -2073,6 +2690,9 @@ class TrackerDialog(wx.Dialog):
         row = self._current()
         if row is None:
             return
+        if row.kind in ("all", "new"):
+            ui.message(_("Choose an item"))
+            return
         if row.kind == "developer":
             self._openUrl("https://github.com/" + row.name)
             return
@@ -2105,10 +2725,19 @@ class TrackerDialog(wx.Dialog):
         if row is None:
             return
         menu = wx.Menu()
-        if row.kind == "developer":
+        favorite = self._view == "favorite"
+        if row.kind in ("all", "new"):
+            if not favorite:
+                self._addMenuItem(menu)
+        elif row.kind == "developer":
             page = "https://github.com/" + row.name
+            if not favorite:
+                self._addMenuItem(menu)
             item = menu.Append(wx.ID_ANY, _("&Edit..."))
             menu.Bind(wx.EVT_MENU, lambda evt: self._onEdit(None), item)
+            item = menu.Append(wx.ID_ANY, _("&Delete favorites") if favorite else _("&Delete"))
+            menu.Bind(wx.EVT_MENU, lambda evt: self._onRemove(None), item)
+            self._addMuteItem(menu, row.name)
             item = menu.Append(wx.ID_ANY, _("&Open page"))
             menu.Bind(wx.EVT_MENU, lambda evt: self._openUrl(page), item)
             item = menu.Append(wx.ID_ANY, _("Copy &URL"))
@@ -2130,12 +2759,59 @@ class TrackerDialog(wx.Dialog):
         listBox.PopupMenu(menu, position)
         menu.Destroy()
 
+    def _addMuteItem(self, menu, name):
+        label = _("Unmute &notifications") if self._tracker.store.isMuted(name) else _("Mute &notifications")
+        item = menu.Append(wx.ID_ANY, label)
+        menu.Bind(wx.EVT_MENU, lambda evt: self._toggleMute(), item)
+
+    def _toggleMute(self):
+        """Mute or unmute the alerts of the selected developer or repository; its releases are still tracked."""
+        row = self._current()
+        if row is None or row.kind in ("all", "new"):
+            return
+        store = self._tracker.store
+        muted = not store.isMuted(row.name)
+        store.setMuted(row.name, muted)
+        self._save()
+        self.refresh()
+        name = store.titleOf(row.name) if row.kind == "developer" else shortName(row.name)
+        ui.message((_("Muted {name}") if muted else _("Unmuted {name}")).format(name=name))
+
+    def _addMenuItem(self, menu):
+        item = menu.Append(wx.ID_ANY, _("&Add..."))
+        menu.Bind(wx.EVT_MENU, lambda evt: self._onAdd(None), item)
+
     def _fillRepoMenu(self, menu, row):
+        starred = self._tracker.store.isFavorite(row.name)
+        item = menu.Append(wx.ID_ANY, _("Remove from &favorites") if starred else _("Add to &favorites"))
+        menu.Bind(wx.EVT_MENU, lambda evt: self._toggleFavorite(), item)
+        self._addMuteItem(menu, row.name)
         latest = latestOf(self._tracker.store.recentOf(row.name))
         fillReleaseMenu(
             menu, row.name, latest["tag"] if latest else "", self._tracker.store.latestAssets(row.name),
             lambda asset, named: self._download(row, asset, named), self._copyText, self._openUrl,
         )
+        self._addFormatMenu(menu)
+
+    def _addFormatMenu(self, menu):
+        """Choose how the list names its entries; it matters where owners are mixed (All and the Favorite page)."""
+        owner = self._selectedOwner()
+        if owner is None or owner.kind not in ("all", "new"):
+            return
+        current = self._tracker.store.repoFormat
+        submenu = wx.Menu()
+        for repoFormat, label in (("full", _("&Developers and Repository")), ("short", _("&Repository only"))):
+            item = submenu.AppendRadioItem(wx.ID_ANY, label)
+            item.Check(repoFormat == current)
+            submenu.Bind(wx.EVT_MENU, lambda evt, repoFormat=repoFormat: self._setRepoFormat(repoFormat), item)
+        menu.AppendSubMenu(submenu, _("Display for&mat"))
+
+    def _setRepoFormat(self, repoFormat):
+        self._tracker.store.setRepoFormat(repoFormat)
+        self._save()
+        self.refresh()
+        name = _("Developers and Repository") if repoFormat == "full" else _("Repository only")
+        ui.message(_("Display format: {format}").format(format=name))
 
     def _fillReleaseItemMenu(self, menu, row):
         """The menu of one release in the Releases list: its own files, source zip and links."""
@@ -2226,23 +2902,63 @@ class TrackerDialog(wx.Dialog):
 
     def _onCharHook(self, event):
         code = event.GetKeyCode()
+        focus = self.FindFocus()
         if code == wx.WXK_ESCAPE:
+            if focus is self.findCtrl:
+                self._hideFind()
+                return
             self._finish()
             return
-        if code in (wx.WXK_RETURN, wx.WXK_NUMPAD_ENTER):
-            focus = self.FindFocus()
-            if focus is self.ownerList and self._repoRows:
-                self.repoList.SetFocus()
-                return
-            if focus is self.fileList:
-                asset = self._selectedFile()
-                if asset is not None:
-                    self._downloadFile(asset)
-                return
-            if focus is self.ownerList or focus is self.repoList or focus is self.releaseList:
-                self._onDetails(None)
-                return
-        event.Skip()
+        if event.ControlDown():
+            handled = self._onControlKey(code, focus)
+        elif code in (wx.WXK_RETURN, wx.WXK_NUMPAD_ENTER):
+            handled = self._onEnterKey(focus)
+        else:
+            handled = self._onPlainKey(code, focus)
+        if not handled:
+            event.Skip()
+
+    def _onControlKey(self, code, focus):
+        """Ctrl+Tab switches the page, Ctrl+D stars, Ctrl+F finds. Returns True when the key was used."""
+        if code == wx.WXK_TAB:
+            self._setView("release" if self._view == "favorite" else "favorite", True)
+            return True
+        if code == ord("D") and focus in (self.repoList, self.releaseList, self.fileList):
+            self._toggleFavorite()
+            return True
+        if code == ord("F") and focus in (self.ownerList, self.repoList, self.releaseList, self.fileList, self.findCtrl):
+            self._showFind()
+            return True
+        return False
+
+    def _onPlainKey(self, code, focus):
+        if code == wx.WXK_DOWN and focus is self.findCtrl:
+            self._focusResults()
+            return True
+        if code == wx.WXK_DELETE and focus is self.ownerList:
+            self._onRemove(None)
+            return True
+        if code == wx.WXK_DELETE and focus is self.repoList and self._view == "favorite":
+            self._toggleFavorite()
+            return True
+        return False
+
+    def _onEnterKey(self, focus):
+        if focus is self.findCtrl:
+            self._focusResults()
+            return True
+        if focus is self.ownerList and self._repoRows:
+            self.repoList.SetFocus()
+            return True
+        if focus is self.fileList:
+            asset = self._selectedFile()
+            if asset is not None:
+                self._downloadFile(asset)
+            return True
+        if focus in (self.ownerList, self.repoList, self.releaseList):
+            self._onDetails(None)
+            return True
+        return False
 
     def _finish(self):
         global _dialog
@@ -2250,8 +2966,16 @@ class TrackerDialog(wx.Dialog):
             return
         self._finished = True
         _dialog = None
+        self._closing = True
+        self._findGeneration += 1
+        self._stopWatchdog()
+        self._stopFindTimer()
+        owner = self._selectedOwner()
+        if owner is not None and self._view == "release":
+            self._tracker.store.setLastOwner(owner.name)
         self._commitFolder()
         self._commitToken()
+        self._save()
         gui.mainFrame.postPopup()
         self.Destroy()
 
@@ -2271,7 +2995,7 @@ class ReportDialog(wx.Dialog):
         self._items = []
         panel = wx.Panel(self)
         mainSizer = wx.BoxSizer(wx.VERTICAL)
-        label = wx.StaticText(panel, label=_("Releases today, newest first:"))
+        label = wx.StaticText(panel, label=_("Releases today:"))
         mainSizer.Add(label, 0, wx.ALL, 10)
         self.listBox = wx.ListBox(panel, style=wx.LB_SINGLE, size=(560, 260))
         mainSizer.Add(self.listBox, 1, wx.LEFT | wx.RIGHT | wx.EXPAND, 10)
@@ -2304,6 +3028,7 @@ class ReportDialog(wx.Dialog):
         current = self._selectedItem()
         keep = (repoKey(current["repo"]), current["id"]) if current else None
         self._items = self._tracker.store.reportToday(time.time())
+        self._tracker.store.markShown({(repoKey(item["repo"]), item["id"]) for item in self._items})
         self.listBox.Set([_reportRowText(item) for item in self._items])
         if not self._items:
             return
@@ -2341,6 +3066,18 @@ class ReportDialog(wx.Dialog):
         label = asset["name"] if named else "%s %s" % (shortName(item["repo"]), item["tag"])
         release_download.beginDownload(label, asset, self._tracker.store.downloadFolder)
 
+    def _toggleMute(self, repo):
+        store = self._tracker.store
+        muted = not store.isMuted(repo)
+        store.setMuted(repo, muted)
+        try:
+            store.save()
+        except OSError:
+            log.warning("GithubTracker: could not save the mute choice", exc_info=True)
+        self.refresh()
+        refreshDialog()
+        ui.message((_("Muted {name}") if muted else _("Unmuted {name}")).format(name=shortName(repo)))
+
     def _onRightDown(self, event):
         """A right click selects the row under the pointer so the menu is about that row."""
         index = self.listBox.HitTest(event.GetPosition())
@@ -2357,6 +3094,9 @@ class ReportDialog(wx.Dialog):
             menu, item["repo"], item["tag"], item["assets"],
             lambda asset, named: self._download(item, asset, named), copyUrlText, openGithubUrl,
         )
+        store = self._tracker.store
+        entry = menu.Append(wx.ID_ANY, _("Unmute &notifications") if store.isMuted(item["repo"]) else _("Mute &notifications"))
+        menu.Bind(wx.EVT_MENU, lambda evt: self._toggleMute(item["repo"]), entry)
         position = event.GetPosition()
         if position == wx.DefaultPosition:
             position = wx.Point(20, 20)
@@ -2399,7 +3139,7 @@ def showReport():
         except RuntimeError:
             _reportDialog = None
     if not _tracker.store.reportToday(time.time()):
-        ui.message(_("No release notifications today"))
+        ui.message(_("No releases today"))
         return
     gui.mainFrame.prePopup()
     _reportDialog = ReportDialog(gui.mainFrame, _tracker)
@@ -2430,18 +3170,31 @@ def closeReport():
         log.debugWarning("GithubTracker: the report dialog was already destroyed", exc_info=True)
 
 
-def showDialog(parent):
+def showFavorites():
+    showDialog(gui.mainFrame, "favorite")
+
+
+def showReleases():
+    showDialog(gui.mainFrame, "release")
+
+
+def showDialog(parent, view=None):
+    """Open the tracker on the given page, or on the page that was shown last."""
     global _dialog
     if _tracker is None:
         ui.message(_("Tracker not running"))
         return
     if _dialog is not None:
         try:
+            if view is not None:
+                _dialog._setView(view, True)
             _dialog.Raise()
-            _dialog.ownerList.SetFocus()
+            _dialog.focusFirstList()
             return
         except RuntimeError:
             _dialog = None
+    if view in VIEWS:
+        _tracker.store.setView(view)
     gui.mainFrame.prePopup()
     _dialog = TrackerDialog(parent, _tracker)
     _dialog.Show()

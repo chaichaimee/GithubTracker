@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <title>Complemento NVDA GithubTracker</title>
@@ -67,247 +67,264 @@ b {
     <img src="https://www.nvaccess.org/files/nvda/documentation/userGuide/images/nvda.ico" alt="Logotipo de NVDA" class="nvda-logo">
     <h1>GithubTracker</h1>
     <br>
-    <p style="text-align: center;">Sigue las publicaciones de otros desarrolladores en GitHub, recibe notificaciones en el momento en que aparezca algo nuevo y descárgalo sin salir de NVDA.</p>
+    <p style="text-align: center;">Sigue las versiones de otros desarrolladores en GitHub y entérate en el momento en que aparezca una nueva.</p>
 </div>
 <br>
 <div class="section">
-    <p style="text-align: center;"><b>Autor:</b> chai chaimee</p>
-    <p style="text-align: center;"><b>URL:</b> https://github.com/chaichaimee/GithubTracker</p>
+    <p style="text-align: center;"><b>autor:</b> chai chaimee</p>
+    <p style="text-align: center;"><b>url:</b> https://github.com/chaichaimee/GithubTracker</p>
 </div>
 <br>
-<div class="section">
-<h2>Introducción</h2>
+
+<h3>Introducción</h3>
+<div class="feature-item">
+<p>GithubTracker te permite seguir las versiones de otros desarrolladores en GitHub sin abrir un navegador. Añade un desarrollador, o solo un repositorio, y el complemento lo vigilará en segundo plano. Cuando aparezca una nueva versión o un nuevo repositorio, NVDA te avisará.</p>
 <br>
-<p>GithubTracker vigila los desarrolladores y repositorios que elijas en GitHub y te avisa cuando se publica una nueva versión. En lugar de visitar GitHub una y otra vez, mantienes una sola lista dentro de NVDA y dejas que el complemento realice la comprobación en segundo plano.</p>
+<p>Desde una misma ventana puedes ver cada desarrollador que sigues, sus repositorios, las versiones recientes de cada uno y los archivos adjuntos a una versión. Puedes leer las notas de la versión, abrir la página de GitHub, copiar enlaces y descargar un paquete de complemento o un archivo ZIP directamente en tu carpeta Descargas.</p>
 <br>
-<p>Cuando aparece una nueva versión, puedes leer sus notas de lanzamiento, abrir su página y descargar el paquete del complemento o el archivo comprimido directamente en tu carpeta de Descargas, todo con el teclado y con una respuesta de voz clara.</p>
+<p>También puedes marcar repositorios favoritos, silenciar aquellos de los que no quieras avisos y pedir un informe de todo lo publicado hoy.</p>
 <br>
 </div>
 <br>
-<div class="section">
 <h3>Teclas rápidas</h3>
-<br>
 <div class="hotkey">
 <b>Alt+Windows+G</b><br>
-Una pulsación : Abre la ventana «Release Tracker»<br>
-Dos pulsaciones : Abre el menú rápido
+Un toque : Abre la ventana del rastreador de versiones<br>
+Doble toque : Abre el menú
 </div>
+<div class="hotkey">
+<b>Alt+Windows+G (con el menú abierto)</b><br>
+Un toque : Cierra el menú y vuelve a la ventana anterior
+</div>
+<div class="hotkey">
+<b>Teclas del menú</b><br>
+Flecha arriba / Flecha abajo : Recorre los elementos del menú (es circular en ambos extremos)<br>
+Intro : Ejecuta el elemento seleccionado del menú<br>
+Escape : Cierra el menú y vuelve a la ventana anterior
+</div>
+<div class="hotkey">
+<b>Teclas de la ventana del rastreador</b><br>
+Ctrl+Tab : Alterna entre la página del rastreador de versiones y la de favoritos<br>
+Ctrl+F : Muestra el campo Buscar y pasa a él<br>
+Ctrl+D : Añade o quita el repositorio seleccionado de tus favoritos (en las listas Repositorios, Versiones o Archivos)<br>
+Intro : En la lista Desarrolladores: pasa a la lista Repositorios. En Repositorios o Versiones: abre Detalles. En Archivos: descarga el archivo seleccionado. En Buscar: pasa a los resultados<br>
+Suprimir : En Desarrolladores: elimina el desarrollador seleccionado. En Repositorios de la página Favoritos: quita el repositorio seleccionado de favoritos<br>
+Flecha abajo (en el campo Buscar) : Pasa a los resultados<br>
+Escape : Cierra el campo Buscar si estás en él; de lo contrario, cierra la ventana
+</div>
+<div class="hotkey">
+<b>Atajos de los controles de la ventana</b><br>
+Alt+V : Vista<br>
+Alt+A : Añadir<br>
+Alt+E : Editar<br>
+Alt+R : Eliminar<br>
+Alt+C : Comprobar ahora<br>
+Alt+D : Detalles<br>
+Alt+O : Abrir página<br>
+Alt+S : Marcar todo como visto<br>
+Alt+K : Comprobar cada<br>
+Alt+N : Notificar<br>
+Alt+F : Carpeta de descargas<br>
+Alt+B : Examinar<br>
+Alt+T : Token
 </div>
 <br>
-<div class="section">
-<h2>Características</h2>
+<h3>Funciones</h3>
 <br>
 <div class="feature-item">
-<h3>Seguir a desarrolladores y repositorios</h3>
+<h3>El menú</h3>
+<p>Pulsa <b>Alt+Windows+G</b> dos veces seguidas para abrir un pequeño menú flotante. Toma el foco al instante y tiene cuatro elementos:</p>
+<ul>
+<li><b>Rastreador de versiones...</b> abre la ventana del rastreador en la página del rastreador de versiones.</li>
+<li><b>Rastreador de favoritos...</b> abre la ventana del rastreador en la página de favoritos.</li>
+<li><b>Informe de hoy...</b> muestra las versiones sobre las que recibiste aviso hoy.</li>
+<li><b>Comprobar nuevas versiones ahora</b> comprueba todo lo que sigues de inmediato y verbaliza «Checking releases...».</li>
+</ul>
+<p>Elige un elemento con las teclas de flecha y pulsa Intro, o haz doble clic. Escape cierra el menú y te devuelve a la ventana anterior. El menú también se cierra solo tras 20 segundos sin pulsar teclas o al cambiar a otra ventana.</p>
+</div>
 <br>
-<p>Puedes seguir a un desarrollador completo o a un solo repositorio. Cuando sigues a un desarrollador, GithubTracker enumera todos los repositorios propios de ese desarrollador y vigila cada uno de ellos. Las bifurcaciones (forks) y los repositorios archivados se omiten. Cuando el desarrollador publica un repositorio totalmente nuevo, se te informa de ello.</p>
+<div class="feature-item">
+<h3>La ventana del rastreador</h3>
+<p>Un toque en <b>Alt+Windows+G</b> abre la ventana del rastreador en la página usada por última vez. El título indica en qué página estás: Rastreador de versiones o Rastreador de favoritos. Si ya está abierta, se trae al frente en lugar de abrir una segunda.</p>
+<p>La ventana contiene estas partes, de arriba abajo:</p>
+<ul>
+<li><b>Vista</b>: elección entre la página del rastreador de versiones y la de favoritos.</li>
+<li><b>Desarrolladores</b>: lista de desarrolladores que sigues (solo en Rastreador de versiones).</li>
+<li><b>Buscar</b>: campo de búsqueda que aparece al pulsar Ctrl+F.</li>
+<li><b>Repositorios</b>: repositorios del desarrollador seleccionado.</li>
+<li><b>Versiones</b>: versiones recientes del repositorio seleccionado, de más nueva a más antigua, con su etiqueta, fecha y «pre-release» o «new» cuando corresponda.</li>
+<li><b>Archivos</b>: archivos de la versión seleccionada.</li>
+<li><b>Botones</b>: Añadir, Editar, Eliminar, Comprobar ahora, Detalles, Abrir página y Marcar todo como visto.</li>
+<li><b>Configuración</b>: Comprobar cada, Notificar, Carpeta de descargas con botón Examinar y Token.</li>
+<li><b>Cerrar</b>.</li>
+</ul>
+<p>Al moverte por una lista, las listas inferiores siguen tu selección. Selecciona un desarrollador y cambia Repositorios; un repositorio y cambia Versiones; una versión y cambia Archivos.</p>
+</div>
 <br>
-<p>El cuadro Añadir acepta una dirección completa de GitHub, el formato propietario/nombre o solo el nombre del propietario. Por ejemplo, github.com/chaichaimee sigue a un desarrollador, mientras que chaichaimee/GithubTracker sigue a un repositorio.</p>
+<div class="feature-item">
+<h3>La lista Desarrolladores</h3>
+<p>La primera fila es siempre <b>Todos los repositorios</b> seguida del número de repositorios que sigues. La segunda fila es <b>Nuevas versiones</b> seguida del recuento de repositorios que llevan la etiqueta «new». Al elegir una de estas filas se listan los repositorios coincidentes de todos los desarrolladores. Después va una fila por desarrollador con el nombre visible asignado.</p>
+<p>Los desarrolladores con actividad reciente van primero, el actualizado más recientemente arriba. Después siguen los demás en orden alfabético. Una fila puede terminar con «new», «muted» o un motivo de error como «not found», «network error» o «rate limit».</p>
+</div>
 <br>
-<p>Si añades un repositorio por su nombre y resulta ser una bifurcación (fork), se omite y escuchas que la bifurcación fue omitida.</p>
-<br>
-<p>Para añadir un desarrollador o un repositorio:</p>
-<br>
+<div class="feature-item">
+<h3>Añadir un desarrollador o un repositorio</h3>
+<p>Puedes seguir a un desarrollador completo (todos sus repositorios) o solo un repositorio. Se omiten las bifurcaciones (forks) y los repositorios archivados. Si un repositorio añadido por nombre resulta ser una bifurcación, se omite y se anuncia «Fork skipped».</p>
+<p>La dirección puede escribirse en cualquiera de estas formas: enlace completo de GitHub, <b>propietario</b> o <b>propietario/repositorio</b>.</p>
 <ol>
-<li>Pulsa Alt+Windows+G una vez para abrir la ventana «Release Tracker».</li>
-<li>Pulsa Alt+A para elegir «Añadir».</li>
-<li>En el cuadro «Desarrollador o repositorio», escribe la dirección o el nombre.</li>
-<li>El cuadro «Nombre para mostrar» se rellena automáticamente con el nombre del propietario. Escribe otro nombre allí si prefieres un título más amigable.</li>
-<li>Pulsa Intro. Si el texto no es una dirección o un nombre válido, escuchas «No válido» y permaneces en el cuadro.</li>
-<li>Escuchas «Añadido» seguido del nombre, y comienza de inmediato una comprobación de la nueva entrada.</li>
+<li>Abre la ventana del rastreador en la página del rastreador de versiones.</li>
+<li>Pulsa <b>Alt+A</b> (Añadir...). Se abre la ventana Añadir con el foco en el campo URL.</li>
+<li>Escribe o pega la dirección, por ejemplo https://github.com/chaichaimee o chaichaimee/GithubTracker.</li>
+<li>El campo Nombre visible se rellena con el nombre ya usado para ese desarrollador o queda vacío. Escribe el tuyo si prefieres; una vez que escribas, no se reemplazará.</li>
+<li>Pulsa Intro o elige Añadir. Si la dirección no es válida, NVDA dice «Not valid» y vuelve al campo URL.</li>
+<li>NVDA dice «Added» seguido del nombre e indica si se siguen todos los repositorios o solo ese. Si ya se seguía, oirás «already added» sin cambios.</li>
+<li>Comienza automáticamente una comprobación de la nueva entrada.</li>
 </ol>
-<br>
-<p>Si la entrada ya está en tu lista, escuchas «Ya seguido». Si solo cambió el nombre para mostrar, escuchas «Nombre para mostrar actualizado».</p>
-<br>
+<p>Para cambiar un nombre visible más tarde, selecciona el desarrollador y pulsa <b>Alt+E</b> (Editar...). Déjalo vacío para volver al nombre propio del desarrollador.</p>
 </div>
 <br>
 <div class="feature-item">
-<h3>La ventana «Release Tracker»</h3>
+<h3>Eliminar un desarrollador o un repositorio</h3>
+<p>En la página del rastreador de versiones, selecciona un desarrollador y pulsa <b>Suprimir</b> o <b>Alt+R</b> para dejar de seguirlo junto con sus repositorios. Un repositorio añadido por nombre puede eliminarse igual desde Repositorios. Un repositorio de un desarrollador seguido no puede eliminarse solo; NVDA dice «Remove the developer instead». Las dos primeras filas no se pueden eliminar.</p>
+</div>
 <br>
-<p>La ventana contiene cuatro listas que se suceden entre sí. Al desplazarte por una lista se actualiza la siguiente.</p>
-<br>
+<div class="feature-item">
+<h3>Filas de repositorios</h3>
+<p>Cada repositorio se verbaliza con su última versión, seguida de etiquetas breves:</p>
 <ul>
-<li>Desarrolladores: Cada desarrollador o propietario que sigues, mostrado por su nombre para mostrar.</li>
-<li>Repositorios: Los repositorios del desarrollador seleccionado, cada uno con su etiqueta de versión más reciente. Una versión preliminar se marca como (versión preliminar) y se añade detrás la última etiqueta estable. Un repositorio que aún no tiene versiones indica «sin versiones», y uno que aún no se ha comprobado indica «en espera». Un problema se muestra como «error» con el motivo.</li>
-<li>Versiones: Las versiones recientes del repositorio seleccionado, de la más nueva a la más antigua, con la etiqueta, la marca (versión preliminar) y la fecha de publicación.</li>
-<li>Archivos: Los archivos descargables de la versión seleccionada, cada uno con su tamaño y, cuando el nombre del archivo lo indica, el sistema, como Windows de 64 bits, 32 bits o ARM64. El último elemento es siempre el archivo ZIP del código fuente de esa versión.</li>
+<li>El nombre y la etiqueta más reciente, por ejemplo «GithubTracker 2027.1.0».</li>
+<li>«(pre-release)» si la última versión es previa, seguido de «stable» y la última etiqueta estable si existe.</li>
+<li>«no releases» si no tiene versiones y «waiting» si aún no se ha comprobado.</li>
+<li>«new», «favorite» y «muted» cuando correspondan.</li>
+<li>«error» o «check failed» con un motivo si no se pudo alcanzar GitHub o respondió con un problema.</li>
 </ul>
-<br>
-<p>Debajo de las listas encuentras estos botones: Añadir, Editar, Quitar, Comprobar ahora, Detalles, Abrir página y Marcar todo como visto. Después vienen los ajustes de Intervalo, Notificar, Carpeta de descarga y Token, y el botón Cerrar.</p>
-<br>
-<p>Teclas dentro de la ventana:</p>
-<br>
-<ul>
-<li>Intro en la lista «Desarrolladores» pasa a la lista «Repositorios».</li>
-<li>Intro en la lista «Repositorios» o en la lista «Versiones» abre la ventana «Detalles».</li>
-<li>Intro en la lista «Archivos» descarga el archivo seleccionado.</li>
-<li>Escape cierra la ventana.</li>
-</ul>
-<br>
+<p>Los repositorios con actividad nueva van primero. En las filas Todos y Nuevas versiones se muestran como propietario/repositorio por defecto; consulta Formato de visualización más abajo.</p>
 </div>
 <br>
 <div class="feature-item">
-<h3>Marcadores de nuevas versiones</h3>
-<br>
-<p>Los desarrolladores y repositorios que tienen algo que aún no has revisado llevan la palabra «nuevo» al final de su línea. Esos elementos siempre aparecen primero en las listas «Desarrolladores» y «Repositorios». Si varios elementos son nuevos, conservan su orden habitual, seguidos de los elementos que no son nuevos.</p>
-<br>
-<p>El marcador de un repositorio se borra cuando abres sus Detalles o su página. «Marcar todo como visto» borra todos los marcadores a la vez y anuncia «Todo visto».</p>
-<br>
+<h3>Nuevas versiones y la etiqueta «new»</h3>
+<p>Cuando una comprobación encuentra una versión nueva, el repositorio y su desarrollador reciben la etiqueta «new» y suben al principio de sus listas. Permanece 24 horas tras listarse por primera vez en una ventana del rastreador, o se borra antes al abrir Detalles, elegir Abrir página o pulsar Marcar todo como visto.</p>
+<p>La primera vez que se comprueba un desarrollador o repositorio, sus versiones existentes solo se registran para no saturarte con avisos antiguos.</p>
+<p>Cuando un desarrollador seguido publica un repositorio nuevo, se anuncia «New repository» con su nombre.</p>
 </div>
 <br>
 <div class="feature-item">
-<h3>Comprobación automática</h3>
-<br>
-<p>GithubTracker comprueba GitHub en segundo plano. La selección «Intervalo» ofrece Desactivado, 15 minutos, 30 minutos, 1 hora, 2 horas, 4 horas, 12 horas, 24 horas y 7 días. El valor predeterminado es 1 hora. Con «Desactivado», no se comprueba nada hasta que uses «Comprobar ahora».</p>
-<br>
-<p>La primera comprobación en segundo plano se ejecuta poco después de iniciar NVDA. Para ahorrar solicitudes, un repositorio que lleva mucho tiempo sin publicar versiones se consulta con menos frecuencia que uno activo. Un repositorio con una versión en los últimos 30 días se consulta en cada comprobación; uno más tranquilo, aproximadamente cada 6 horas; y uno que lleva inactivo cerca de medio año, aproximadamente una vez al día. «Comprobar ahora» consulta siempre todos los repositorios.</p>
-<br>
-<p>Si GitHub indica que has realizado demasiadas solicitudes, la comprobación se pausa y escuchas «Límite de solicitudes» seguido de la hora a partir de la cual puedes intentarlo de nuevo.</p>
-<br>
-</div>
-<br>
-<div class="feature-item">
-<h3>Notificaciones</h3>
-<br>
-<p>La selección «Notificar» decide cómo se te informa sobre las nuevas versiones encontradas en una comprobación en segundo plano:</p>
-<br>
-<ul>
-<li>Voz: Un pitido breve, seguido de un mensaje hablado como «Nueva versión: chaichaimee/GithubTracker 2027.1.0». Los nuevos repositorios y las bifurcaciones omitidas se anuncian de la misma manera.</li>
-<li>Pitido: Dos pitidos breves ascendentes y no se habla nada.</li>
-<li>Desactivado: Sin sonido. Los marcadores de «nuevo» siguen apareciendo en las listas.</li>
-</ul>
-<br>
-</div>
-<br>
-<div class="feature-item">
-<h3>Comprobar ahora</h3>
-<br>
-<p>Usa el botón «Comprobar ahora», o «Comprobar nuevas versiones ahora» en el menú rápido, para buscar novedades de inmediato.</p>
-<br>
+<h3>Detalles y notas de la versión</h3>
 <ol>
-<li>Inicia la comprobación. Mientras trabaja, escuchas un pitido suave cada par de segundos.</li>
-<li>Cuando termina, se anuncia el resultado por voz. Enumera las nuevas versiones, los nuevos repositorios y las bifurcaciones omitidas.</li>
-<li>Si no hay nada nuevo, escuchas «Sin nuevas versiones». Un problema también se anuncia, por ejemplo «Error al comprobar» con el motivo, o la hora del límite de solicitudes.</li>
+<li>Selecciona un repositorio o una versión.</li>
+<li>Pulsa <b>Intro</b> o <b>Alt+D</b> (Detalles).</li>
+<li>Se abre una ventana de solo lectura con las notas. Con una versión seleccionada ves esa versión; con un repositorio, sus recientes una tras otra; con un desarrollador, sus repositorios; con Todos o Nuevas versiones, la lista de repositorios incluidos.</li>
+<li>Pulsa <b>Alt+C</b> para copiar todo el texto o Escape para cerrar la ventana.</li>
 </ol>
-<br>
-<p>Si no se sigue nada, escuchas «Nada seguido». Si ya hay una comprobación en curso, escuchas «Ya se está comprobando».</p>
-<br>
 </div>
 <br>
 <div class="feature-item">
-<h3>Detalles de la versión</h3>
-<br>
-<p>«Detalles» abre una ventana de solo lectura con el texto de la selección. Tiene un botón «Copiar» que copia todo al portapapeles y un botón «Cerrar». Escape la cierra.</p>
-<br>
-<ul>
-<li>En un desarrollador: La lista de repositorios de ese desarrollador con su estado.</li>
-<li>En un repositorio: Sus versiones recientes con etiqueta, fecha y notas de lanzamiento.</li>
-<li>En una versión o un archivo: Las notas de esa versión. Si el autor no escribió ninguna, lees «Sin notas de lanzamiento».</li>
-</ul>
-<br>
-<p>Las notas de lanzamiento muy largas se acortan. Abrir «Detalles» borra el marcador de «nuevo» de ese repositorio.</p>
-<br>
+<h3>Abrir páginas de GitHub</h3>
+<p>Pulsa <b>Alt+O</b> (Abrir página) para abrir la página en tu navegador. Para un desarrollador es su página de GitHub; para un repositorio, la página de la versión elegida, la última o la de versiones. Si no se puede abrir, NVDA dice «Could not open the browser».</p>
 </div>
 <br>
 <div class="feature-item">
-<h3>Descargar versiones</h3>
-<br>
-<p>GithubTracker ofrece los paquetes de complemento (.nvda-addon) y los archivos ZIP que el desarrollador subió a una versión, y también el ZIP del código fuente de la etiqueta de la versión.</p>
-<br>
-<p>Para descargar una versión:</p>
-<br>
+<h3>Descargar una versión</h3>
+<p>El complemento puede descargar paquetes (.nvda-addon) y archivos ZIP adjuntos a una versión, además del ZIP del código fuente de la etiqueta. Se guardan en la carpeta de descargas elegida o en Descargas de Windows si no elegiste ninguna.</p>
 <ol>
-<li>Selecciona el repositorio en la lista «Repositorios» para tomar su última versión, o selecciona una versión en la lista «Versiones».</li>
-<li>Abre el menú contextual con la tecla Aplicaciones o haciendo clic derecho.</li>
-<li>Elige «Descargar». Cuando la versión tiene un archivo, el menú muestra su tamaño. Cuando tiene varios archivos, «Descargar» abre un submenú que enumera cada archivo con su tamaño y sistema, y tú eliges el que necesites.</li>
-<li>Escuchas «Descargando» seguido del nombre. La descarga se ejecuta en segundo plano, así que puedes seguir trabajando.</li>
-<li>Un pitido te indica que el archivo se guardó. Si algo sale mal, escuchas un mensaje como «Error en la descarga».</li>
+<li>Selecciona el repositorio y la versión deseados.</li>
+<li>Ve a la lista Archivos. Cada archivo se verbaliza con su tamaño y, si el nombre lo indica, su sistema (p. ej. Windows 64 bits). El último es el ZIP del código fuente.</li>
+<li>Pulsa <b>Intro</b> en el archivo deseado, o abre el menú contextual con la tecla Aplicaciones o Mayús+F10 y elige Descargar.</li>
+<li>NVDA dice «Downloading» y el nombre del archivo. La descarga se ejecuta en segundo plano.</li>
+<li>Al guardarse suena un pitido. Si falla, NVDA dice «Download failed» con el motivo (p. ej., falta de espacio, archivo vacío o demasiado grande, o error de suma de comprobación).</li>
 </ol>
-<br>
-<p>En la lista «Archivos» también puedes pulsar Intro para descargar el archivo seleccionado, o abrir su menú contextual para «Descargar» y «Copiar URL de descarga».</p>
-<br>
-<p>Los archivos se guardan en la carpeta de descarga que configuraste en la ventana. Cuando el cuadro está vacío, se utiliza la carpeta Descargas de Windows. Usa «Examinar» para elegir una carpeta, o escribe una ruta completa. Una ruta incompleta se rechaza con «Usa una ruta completa».</p>
-<br>
-<p>Solo se ejecuta una descarga a la vez, y escuchas «Ya hay una descarga en curso» si inicias otra. Las descargas provienen únicamente de github.com. Cuando GitHub proporciona una suma de comprobación (checksum), el archivo guardado se verifica frente a ella, y los archivos vacíos, demasiado grandes o que no coinciden se rechazan.</p>
-<br>
+<p>Solo puede ejecutarse una descarga a la vez; si inicias otra, NVDA dice «A download is already in progress». Si falla, se elimina la descarga parcial.</p>
+<p>Para elegir otra carpeta, escribe una ruta completa en Carpeta de descargas o pulsa <b>Alt+B</b> (Examinar...). Una ruta incompleta se rechaza con «Use a full path». Déjala vacía para usar Descargas de Windows.</p>
 </div>
 <br>
 <div class="feature-item">
 <h3>Menús contextuales</h3>
-<br>
-<p>Cada lista tiene un menú contextual, que se abre con la tecla Aplicaciones o con clic derecho. Los elementos dependen de lo que esté seleccionado.</p>
-<br>
+<p>Pulsa la tecla Aplicaciones o Mayús+F10 en una fila, o haz clic derecho, para abrir su menú.</p>
 <ul>
-<li>Desarrollador: Editar, Abrir página y Copiar URL.</li>
-<li>Repositorio: Descargar, Copiar URL de descarga, Descargar código fuente (ZIP), Abrir repositorio, Abrir página de versiones y Copiar enlace del repositorio.</li>
-<li>Versión: Abrir página de la versión, seguido de los mismos elementos que un repositorio para esa versión.</li>
-<li>Archivo: Descargar y Copiar URL de descarga.</li>
+<li><b>En un desarrollador:</b> Añadir, Editar, Eliminar, Silenciar notificaciones o Reactivar notificaciones, Abrir página, Copiar URL.</li>
+<li><b>En un repositorio:</b> Añadir a favoritos o Quitar de favoritos, Silenciar o Reactivar notificaciones, Descargar, Copiar URL de descarga, Descargar código fuente (ZIP), Abrir repositorio, Abrir página de versiones, Copiar enlace del repositorio.</li>
+<li><b>En una versión:</b> Abrir página de la versión y las mismas opciones de descarga y enlace.</li>
+<li><b>En un archivo:</b> Descargar y Copiar URL de descarga.</li>
+<li><b>En la fila Todos o Nuevas versiones:</b> Añadir y Formato de visualización.</li>
 </ul>
-<br>
-<p>«Abrir página», «Abrir repositorio» y «Abrir página de versiones» muestran la página en tu navegador web. Los elementos «Copiar» ponen la dirección en el portapapeles y escuchas «URL copiada».</p>
-<br>
+<p>Si una versión tiene más de un archivo, Descargar y Copiar URL de descarga abren un submenú con los archivos.</p>
 </div>
 <br>
 <div class="feature-item">
-<h3>Editar y quitar entradas</h3>
+<h3>Favoritos</h3>
+<p>Los favoritos permiten reunir en una página propia los repositorios que te importan.</p>
+<ol>
+<li>En Rastreador de versiones, selecciona un repositorio.</li>
+<li>Pulsa <b>Ctrl+D</b> o elige Añadir a favoritos en el menú contextual. NVDA dice «Added» con el nombre. Repite para quitarlo.</li>
+<li>Pulsa <b>Ctrl+Tab</b> para pasar a Rastreador de favoritos. Solo lista favoritos, y «Todos los favoritos» indica cuántos hay.</li>
+</ol>
+<p>Rastreador de favoritos no tiene lista de desarrolladores, Añadir ni Editar. Allí Eliminar se llama Quitar favorito y solo quita la estrella; desarrollador y repositorio siguen vigilados. Suprimir en Repositorios hace lo mismo. Si un favorito recibe una versión nueva, el aviso empieza con «Favorite release» y usa un pitido más agudo.</p>
+</div>
 <br>
-<p>«Editar» cambia el nombre para mostrar del desarrollador seleccionado. Deja el nombre vacío para volver al nombre del propietario.</p>
+<div class="feature-item">
+<h3>Silenciar notificaciones</h3>
+<p>Silencia un desarrollador o repositorio para seguirlo sin avisos. Abre el menú contextual y elige <b>Silenciar notificaciones</b>; usa <b>Reactivar notificaciones</b> para revertirlo. Silenciar un desarrollador silencia sus repositorios salvo decisión propia. Siguen comprobándose y listándose como «muted», y no aparecen en Informe de hoy.</p>
+</div>
 <br>
-<p>«Quitar» elimina la entrada seleccionada y anuncia «Quitado» con el nombre. Quitar un desarrollador también quita todos los repositorios enumerados bajo ese nombre. Un repositorio que proviene de un desarrollador seguido no puede quitarse por sí solo. Escuchas «Forma parte de un desarrollador seguido. Quita el desarrollador.»</p>
+<div class="feature-item">
+<h3>Buscar</h3>
+<ol>
+<li>Pulsa <b>Ctrl+F</b> en cualquier lista. Aparece el campo Buscar.</li>
+<li>Escribe parte del nombre del desarrollador, nombre visible o repositorio. Tras una breve pausa se filtran las listas y NVDA anuncia las coincidencias o «No matches».</li>
+<li>Pulsa <b>Flecha abajo</b> o <b>Intro</b> para ir a los resultados.</li>
+<li>Pulsa <b>Escape</b> en Buscar para limpiar y mostrar todo de nuevo.</li>
+</ol>
+<p>Buscar un desarrollador muestra también sus repositorios; buscar un repositorio lo muestra a él. Admite expresiones regulares como ^Git o tracker|report. Un patrón demasiado largo o lento se rechaza con «Pattern rejected». Si tarda demasiado, se detiene y anuncia las coincidencias halladas.</p>
+</div>
 <br>
+<div class="feature-item">
+<h3>Formato de visualización</h3>
+<p>Donde se mezclan repositorios de varios desarrolladores (filas Todos y Nuevas versiones, y Rastreador de favoritos), puedes elegir cómo se nombran. Abre el menú contextual en Todos o Nuevas versiones, elige <b>Formato de visualización</b> y selecciona <b>Desarrolladores y repositorio</b> (propietario/repositorio) o <b>Solo repositorio</b>. Se guarda tu elección.</p>
+</div>
+<br>
+<div class="feature-item">
+<h3>Comprobaciones automáticas y notificaciones</h3>
+<p>El complemento comprueba GitHub en segundo plano. Con <b>Comprobar cada</b> define la frecuencia: Desactivado, 15 minutos, 30 minutos, 1 hora, 2 horas, 4 horas, 12 horas, 24 horas o 7 días. Por defecto es 1 hora. Tras iniciar NVDA, la primera comprobación espera al menos 45 segundos. Los repositorios inactivos se consultan con menor frecuencia.</p>
+<p>Con <b>Notificar</b> eliges cómo anunciar una versión nueva:</p>
+<ul>
+<li><b>Voz:</b> un pitido y luego NVDA lee por ejemplo «New release: owner/repository tag». Un repositorio nuevo se lee como «New repository».</li>
+<li><b>Pitido:</b> dos pitidos, y tres si pertenece a un favorito.</li>
+<li><b>Desactivado:</b> sin aviso; la etiqueta «new» sigue apareciendo.</li>
+</ul>
+<p>Si GitHub indica demasiadas peticiones, el complemento se pausa y avisa cuándo reintentar, p. ej. «Rate limit. Try after 14:30».</p>
+<p>El campo <b>Token</b> es opcional. Guarda un token de acceso de GitHub, mostrado oculto y enviado solo a la API de GitHub. Si no es válido se rechaza con «Not valid»; vacíalo para quitarlo.</p>
+</div>
+<br>
+<div class="feature-item">
+<h3>Comprobar nuevas versiones ahora</h3>
+<p>Elige <b>Comprobar nuevas versiones ahora</b> en el menú o pulsa <b>Alt+C</b> en la ventana para revisar todo de inmediato. A diferencia del segundo plano, consulta cada repositorio. Mientras trabaja oirás un pitido corto cada uno o dos segundos. Al terminar, NVDA indica el resultado, «No new releases» o el problema («Rate limit», «Check failed»). Si no sigues nada, dice «Nothing tracked»; si ya está comprobando, «Already checking».</p>
 </div>
 <br>
 <div class="feature-item">
 <h3>Informe de hoy</h3>
-<br>
-<p>«Informe de hoy» enumera las notificaciones de versión que recibiste hoy, de la más reciente a la más antigua. Cada línea muestra el repositorio, la etiqueta y la hora. GithubTracker recuerda las últimas 50 notificaciones.</p>
-<br>
+<p>Lista los avisos de versiones recibidos hoy, del más reciente al más antiguo, con repositorio, etiqueta, «(pre-release)» si aplica y hora. Si no hay ninguno, NVDA dice «No releases today».</p>
 <ol>
-<li>Pulsa Alt+Windows+G dos veces para abrir el menú rápido.</li>
-<li>Elige «Informe de hoy».</li>
-<li>Desplázate por la lista. Pulsa Intro o elige «Detalles» para leer las notas de lanzamiento, o elige «Abrir página» para ver la versión en GitHub.</li>
-<li>Abre el menú contextual en una línea para descargar los archivos de esa versión.</li>
+<li>Abre el menú con doble toque y elige <b>Informe de hoy...</b>.</li>
+<li>Recorre la lista. Pulsa <b>Intro</b> o <b>Alt+D</b> para leer las notas.</li>
+<li>Pulsa <b>Alt+O</b> para abrir la página de la versión en el navegador.</li>
+<li>Abre el menú contextual para descargar archivos, copiar enlaces o silenciar el repositorio.</li>
+<li>Pulsa Escape o elige Cerrar para salir del informe.</li>
 </ol>
-<br>
-<p>Si no hubo notificaciones hoy, escuchas «Sin notificaciones de versiones hoy». El informe se actualiza solo cuando termina una nueva comprobación.</p>
-<br>
 </div>
 <br>
 <div class="feature-item">
-<h3>El menú rápido</h3>
-<br>
-<p>Pulsar dos veces Alt+Windows+G abre un pequeño menú en el centro de la pantalla. Tiene tres elementos: «Release tracker», «Informe de hoy» y «Comprobar nuevas versiones ahora».</p>
-<br>
-<ul>
-<li>Flecha arriba y Flecha abajo se desplazan por los elementos y pasan de un extremo al otro.</li>
-<li>Intro ejecuta el elemento seleccionado. Al elegir «Comprobar nuevas versiones ahora» se anuncia «Comprobando versiones».</li>
-<li>Escape cierra el menú.</li>
-<li>El menú se cierra solo si lo dejas inactivo durante unos 20 segundos o cambias a otra ventana.</li>
-<li>Una sola pulsación de Alt+Windows+G mientras el menú está abierto también lo cierra.</li>
-</ul>
-<br>
-<p>Cuando el menú se cierra, el enfoque vuelve a la ventana que estabas usando.</p>
-<br>
+<h3>Marcar todo como visto</h3>
+<p>Pulsa <b>Alt+S</b> (Marcar todo como visto) para borrar la etiqueta «new» de todo a la vez. NVDA dice «All seen».</p>
 </div>
 <br>
 <div class="feature-item">
-<h3>Token de GitHub</h3>
-<br>
-<p>El cuadro «Token» acepta un token de acceso de GitHub opcional. Se oculta mientras escribes y se utiliza siempre que GithubTracker contacta con GitHub. Un texto que no parezca un token se rechaza con «No válido» y se vuelve a mostrar el token guardado. Deja el cuadro vacío para trabajar sin token.</p>
-<br>
+<h3>Configuración guardada</h3>
+<p>Todo lo configurado se guarda y restaura al reiniciar NVDA: desarrolladores, repositorios y nombres visibles seguidos, favoritos, elementos silenciados, intervalo, modo de notificación, carpeta de descargas, token, última página y formato de visualización. También recuerda el desarrollador en el que estabas al cerrar.</p>
 </div>
 <br>
-<div class="feature-item">
-<h3>La configuración se guarda por ti</h3>
-<br>
-<p>Tus desarrolladores y repositorios seguidos, nombres para mostrar, intervalo, modo de notificación, carpeta de descarga y token se guardan automáticamente. Se conservan al reiniciar NVDA, así que nunca tendrás que configurarlo todo dos veces.</p>
-<br>
-</div>
-<br>
-</div>
 <br><br>
 <h2>Apóyame</h2>
-    <p>Si esta herramienta te ha facilitado la vida, considera impulsar la próxima actualización con una pequeña donación.</p>
+    <p>Si esta herramienta te ha facilitado el día a día, considera impulsar la próxima actualización con una pequeña donación.</p>
 <br>
 <p>
   <a href="https://buy.stripe.com/dRm9AU1xQ3Ds22N6VK1VK01">
@@ -315,7 +332,7 @@ Dos pulsaciones : Abre el menú rápido
   </a>
 </p>
 <br>
-<p>Tu apoyo significa muchísimo. Construyamos algo grandioso juntos</p>
+<p>Tu apoyo significa muchísimo. Construyamos algo grande juntos</p>
 <br>
   <div class="footer-note">
 <p>&copy; 2026 Chai Chaimee Complemento NVDA Publicado bajo GNU GPL</p>
