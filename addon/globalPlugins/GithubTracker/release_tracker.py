@@ -1,5 +1,6 @@
 # release_tracker.py
 
+import ctypes
 import json
 import os
 import re
@@ -70,7 +71,20 @@ NEW_LIFESPAN = 24 * 60 * 60
 ALL_OWNER = "*all*"
 # Name of the second row, which lists only the repositories that carry the new label.
 NEW_OWNER = "*new*"
+# Developer groups offered on first use; the user can add, rename and delete them.
+DEFAULT_GROUPS = ("NVDA add-ons", "Apps", "Libraries")
+GROUP_NAME_MAX = 40
+# The values of the Group box that are not a group name; a group name cannot hold an asterisk.
+ALL_GROUPS = ""
+NO_GROUP = "*none*"
+# Messages of a Windows list box: selection, Shift anchor and focused item of a multiple selection
+LB_SETSEL = 0x0185
+LB_SETANCHORINDEX = 0x019C
+LB_SETCARETINDEX = 0x019E
+LB_GETCARETINDEX = 0x019F
 FIND_DEBOUNCE_MS = 300
+# The count of selected developers is spoken after NVDA has read the focused row.
+SELECTION_SPEECH_MS = 250
 # One pass over the developers stops after this long (the watchdog frees NVDA after a few seconds).
 FIND_BUDGET_SECONDS = 0.25
 FIND_TEXT_MAX = 120
@@ -92,6 +106,10 @@ _NAME_RE = re.compile(r"^[A-Za-z0-9_.-]{1,100}$")
 _URL_RE = re.compile(
     r"^(?:https?://)?(?:www\.)?github\.com/([^/\s?#]+)(?:/([^/\s?#]+))?",
     re.IGNORECASE,
+)
+# Device names that Windows does not accept as a file name
+_RESERVED_NAMES = frozenset(
+    ["con", "prn", "aux", "nul"] + ["com%d" % number for number in range(10)] + ["lpt%d" % number for number in range(10)]
 )
 _TOKEN_RE = re.compile(r"^[A-Za-z0-9_-]{20,255}$")
 _NEXT_RE = re.compile(r'<([^>]+)>\s*;\s*rel="next"')
@@ -198,8 +216,38 @@ def _toFloat(value):
 
 
 def developerFileName(owner):
-    """File name of a developer in the Developers folder; the add-on name in front also avoids names Windows reserves."""
-    return "%s_%s.json" % (ADDON_NAME, owner.lower())
+    """File name of a developer in the Developers folder; a name Windows reserves gets an underscore in front."""
+    name = owner.lower()
+    if name in _RESERVED_NAMES:
+        name = "_" + name
+    return name + ".json"
+
+
+def _renameDeveloperFiles(folder):
+    """Give files named GithubTracker_<developer>.json their short name. A second run does nothing."""
+    prefix = ADDON_NAME + "_"
+    try:
+        names = sorted(os.listdir(folder))
+    except OSError:
+        return
+    for name in names:
+        owner, extension = os.path.splitext(name[len(prefix):])
+        if not name.startswith(prefix) or extension.lower() != ".json" or not _OWNER_RE.match(owner):
+            continue
+        source = os.path.join(folder, name)
+        target = os.path.join(folder, developerFileName(owner))
+        try:
+            if not os.path.exists(target):
+                os.replace(source, target)
+            else:
+                # Both names exist: the newer file wins and the other one is kept as a copy
+                if os.path.getmtime(source) > os.path.getmtime(target):
+                    os.replace(target, source + ".bak")
+                    os.replace(source, target)
+                else:
+                    os.replace(source, source + ".bak")
+        except OSError as error:
+            log.warning("GithubTracker: could not rename %s: %r" % (name, error))
 
 
 def _publishedAgeDays(published, now):
@@ -595,6 +643,31 @@ def _cleanMuted(items):
     return cleaned
 
 
+def cleanGroupName(name):
+    """A group name as it is stored: single spaces, no asterisk, at most GROUP_NAME_MAX characters."""
+    if not isinstance(name, str):
+        return ""
+    return " ".join(name.replace("*", " ").split())[:GROUP_NAME_MAX].rstrip()
+
+
+def _cleanGroupNames(names):
+    if not isinstance(names, list):
+        return list(DEFAULT_GROUPS)
+    cleaned = []
+    seen = set()
+    for name in map(cleanGroupName, names):
+        if name and name.casefold() not in seen:
+            seen.add(name.casefold())
+            cleaned.append(name)
+    return cleaned
+
+
+def _cleanGroupOf(items, names):
+    if not isinstance(items, dict):
+        return {}
+    return {repoKey(owner): name for owner, name in items.items() if isinstance(owner, str) and name in names}
+
+
 class Row:
     """kind: developer (the title of an owner group) or repo. target is the tracked entry that removing the row would remove, or None."""
 
@@ -633,6 +706,9 @@ class Store:
         self._repoFormat = "full"
         self._lastRun = 0.0
         self._muted = {}
+        self._groupNames = list(DEFAULT_GROUPS)
+        self._groupOf = {}
+        self._shownGroup = ALL_GROUPS
         self.loadError = None
 
     def load(self):
@@ -658,6 +734,9 @@ class Store:
             repoFormat = raw.get("repoFormat", "full")
             lastRun = _toFloat(raw.get("lastRun"))
             muted = raw.get("muted", {})
+            groupNames = _cleanGroupNames(raw.get("groups"))
+            groupOf = _cleanGroupOf(raw.get("groupOf"), groupNames)
+            shownGroup = raw.get("shownGroup", ALL_GROUPS)
             if (
                 not isinstance(data, dict) or not isinstance(developers, dict)
                 or not isinstance(unseen, list) or not isinstance(titles, dict)
@@ -688,6 +767,9 @@ class Store:
             self._repoFormat = repoFormat if repoFormat in REPO_FORMATS else "full"
             self._lastRun = min(max(lastRun, 0.0), time.time())
             self._muted = _cleanMuted(muted)
+            self._groupNames = groupNames
+            self._groupOf = groupOf
+            self._shownGroup = shownGroup if shownGroup == NO_GROUP or shownGroup in groupNames else ALL_GROUPS
             self._prune()
 
     def _loadHistory(self):
@@ -709,10 +791,12 @@ class Store:
 
     def _loadDeveloperFiles(self):
         """Merge the file of every developer from the Developers folder into memory."""
+        _renameDeveloperFiles(self._folder)
         try:
+            # A file that could not be renamed is still read; the short name comes later in the order and wins
             names = sorted(
-                name for name in os.listdir(self._folder)
-                if name.startswith(ADDON_NAME + "_") and name.lower().endswith(".json")
+                (name for name in os.listdir(self._folder) if name.lower().endswith(".json")),
+                key=lambda name: (not name.startswith(ADDON_NAME + "_"), name.lower()),
             )
         except OSError:
             return
@@ -786,6 +870,9 @@ class Store:
                 "repoFormat": self._repoFormat,
                 "lastRun": self._lastRun,
                 "muted": dict(self._muted),
+                "groups": list(self._groupNames),
+                "groupOf": dict(self._groupOf),
+                "shownGroup": self._shownGroup,
             }
             text = json.dumps(payload, ensure_ascii=False)
             developerTexts = self._developerTexts()
@@ -948,8 +1035,13 @@ class Store:
             return self._isMuted(name)
 
     def setMuted(self, target, muted):
-        """Mute or unmute the notifications of a developer or a repository. Nothing is stored when it equals the default."""
+        """Mute or unmute the notifications of a developer or a repository. Nothing is stored when it equals the default.
+
+        A choice for a developer replaces the choices stored for each of its repositories."""
         with self._lock:
+            if isDeveloper(target):
+                prefix = repoKey(target) + "/"
+                self._muted = {key: value for key, value in self._muted.items() if not key.startswith(prefix)}
             parent = False if isDeveloper(target) else self._muted.get(repoKey(ownerOf(target)), False)
             if muted == parent:
                 self._muted.pop(repoKey(target), None)
@@ -963,6 +1055,76 @@ class Store:
     def _dropUntrackedFavorites(self):
         keys = {repoKey(name) for name in self.trackedRepos()}
         self._favorites = [name for name in self._favorites if repoKey(name) in keys]
+
+    @property
+    def groupNames(self):
+        with self._lock:
+            return list(self._groupNames)
+
+    @property
+    def shownGroup(self):
+        with self._lock:
+            return self._shownGroup
+
+    def setShownGroup(self, group):
+        with self._lock:
+            self._shownGroup = group if group == NO_GROUP or group in self._groupNames else ALL_GROUPS
+
+    def groupOf(self, owner):
+        """The group of a developer, or an empty text."""
+        with self._lock:
+            return self._groupOf.get(repoKey(owner), "")
+
+    def setGroup(self, owner, group):
+        with self._lock:
+            if group in self._groupNames:
+                self._groupOf[repoKey(owner)] = group
+            else:
+                self._groupOf.pop(repoKey(owner), None)
+
+    def findGroup(self, name):
+        """The stored spelling of a group name, or None."""
+        with self._lock:
+            key = cleanGroupName(name).casefold()
+            return next((item for item in self._groupNames if item.casefold() == key), None)
+
+    def addGroup(self, name):
+        """Returns the new group name, or None when it is empty or already used."""
+        with self._lock:
+            name = cleanGroupName(name)
+            if not name or self.findGroup(name) is not None:
+                return None
+            self._groupNames.append(name)
+            return name
+
+    def renameGroup(self, old, new):
+        """Returns the new name, or None when it is empty or belongs to another group."""
+        with self._lock:
+            new = cleanGroupName(new)
+            if not new or old not in self._groupNames or self.findGroup(new) not in (None, old):
+                return None
+            self._groupNames[self._groupNames.index(old)] = new
+            self._groupOf = {key: new if value == old else value for key, value in self._groupOf.items()}
+            if self._shownGroup == old:
+                self._shownGroup = new
+            return new
+
+    def deleteGroup(self, name):
+        """The developers of a deleted group stay tracked and have no group."""
+        with self._lock:
+            if name not in self._groupNames:
+                return
+            self._groupNames.remove(name)
+            self._groupOf = {key: value for key, value in self._groupOf.items() if value != name}
+            if self._shownGroup == name:
+                self._shownGroup = ALL_GROUPS
+
+    def isShown(self, owner):
+        """True when the Group box lets the developer through."""
+        with self._lock:
+            if self._shownGroup == ALL_GROUPS:
+                return True
+            return (self.groupOf(owner) or NO_GROUP) == self._shownGroup
 
     @property
     def view(self):
@@ -1025,6 +1187,18 @@ class Store:
             latest = latestOf(entry["recent"]) if entry else None
             return [dict(asset) for asset in latest["assets"]] if latest else []
 
+    def reposOf(self, developer):
+        """The repositories read from the list of a developer."""
+        with self._lock:
+            return self._developerRepos(developer)
+
+    def fetchedAt(self, target):
+        """When a developer list or a repository was last read from GitHub; 0 when never."""
+        with self._lock:
+            entries = self._developers if isDeveloper(target) else self._data
+            entry = entries.get(repoKey(target))
+            return _toFloat(entry.get("fetched")) if entry else 0.0
+
     def needsForkCheck(self, repo):
         """A repository the user added by name is asked about once, so a fork can be left out."""
         with self._lock:
@@ -1079,6 +1253,7 @@ class Store:
         self._unseen = [item for item in self._unseen if repoKey(item["repo"]) in keys]
         owners = {repoKey(ownerOf(item)) for item in self._targets}
         self._titles = {key: value for key, value in self._titles.items() if key in owners}
+        self._groupOf = {key: value for key, value in self._groupOf.items() if key in owners}
 
     def etagOfRepo(self, name):
         with self._lock:
@@ -1114,10 +1289,11 @@ class Store:
             self._prune()
             if before is None:
                 return []
-            added = [name for name in result.items if repoKey(name) not in before and not self._isMuted(name)]
+            added = [name for name in result.items if repoKey(name) not in before]
             for name in added:
                 self._addUnseen(name, 0, "", False, "https://github.com/" + name, "repo")
-            return added
+            # Muting only silences announcements, so muted entries are recorded above and left out here
+            return [name for name in added if not self._isMuted(name)]
 
     def applyReleases(self, name, result, now):
         """Store the releases of a repository. Returns the releases that were not there at the previous fetch."""
@@ -1151,14 +1327,12 @@ class Store:
                 return []
             added = [release for release in result.items if release["id"] not in previous]
             entry["next"] = now + recheckDelay(latestOf(entry["recent"]), bool(added), now)
-            if self._isMuted(name):
-                return []
             for release in added:
                 self._addUnseen(name, release["id"], release["tag"], release["prerelease"], release["url"], "release")
             # GitHub lists the newest release first, so the oldest of a batch is remembered first
             for release in reversed(added):
                 self._addHistory(name, release, now)
-            return added
+            return [] if self._isMuted(name) else added
 
     def _addUnseen(self, repo, releaseId, tag, prerelease, url, kind):
         self._unseen.append({
@@ -1185,9 +1359,13 @@ class Store:
         with self._lock:
             items = [
                 dict(item) for item in reversed(self._history)
-                if time.strftime("%Y-%m-%d", time.localtime(item["time"])) == today and not self._isMuted(item["repo"])
+                if time.strftime("%Y-%m-%d", time.localtime(item["time"])) == today
             ]
         items.sort(key=lambda item: item["time"], reverse=True)
+        # Sections in the order of the groups, developers without a group last; newest first inside each
+        with self._lock:
+            order = {name: index for index, name in enumerate(self._groupNames)}
+            items.sort(key=lambda item: order.get(self.groupOf(ownerOf(item["repo"])), len(order)))
         return items
 
     def markSeen(self, repo=None):
@@ -1218,12 +1396,12 @@ class Store:
                 if item["kind"] == "release" and repoKey(item["repo"]) == repoKey(repo) and self._isActive(item, now)
             }
 
-    def markShown(self, pairs=None):
+    def markShown(self, pairs=None, shownGroupOnly=False):
         """Start the 24 hours of the new label for notifications a dialog has just listed (all without pairs)."""
         now = time.time()
         with self._lock:
             for item in self._unseen:
-                if item["shown"]:
+                if item["shown"] or (shownGroupOnly and not self.isShown(ownerOf(item["repo"]))):
                     continue
                 if pairs is None or (repoKey(item["repo"]), item["id"]) in pairs:
                     item["shown"] = now
@@ -1279,6 +1457,8 @@ class Store:
         names = []
         seen = set()
         for group in self._groups():
+            if not favoritesOnly and not self.isShown(group["owner"]):
+                continue
             for name in group["names"]:
                 if favoritesOnly and not self._isFav(name):
                     continue
@@ -1323,6 +1503,8 @@ class Store:
         now = time.time()
         with self._lock:
             groups = sorted(self._groups(), key=lambda item: (self.titleOf(item["owner"]).casefold(), item["owner"].casefold()))
+            if not favoritesOnly:
+                groups = [group for group in groups if self.isShown(group["owner"])]
             entries = [entry for entry in (self._developerEntry(group, favoritesOnly, now) for group in groups) if entry]
             entries.sort(key=lambda item: (item[0], item[1]))
             names = self._allNames(favoritesOnly)
@@ -1486,6 +1668,10 @@ class Tracker:
         self._startedAt = 0.0
         self._lastRun = 0.0
         self._blockedUntil = 0.0
+        # Targets asked in this session, so one that always fails does not stay first in line
+        self._tried = {}
+        # True once a background problem has been spoken; a clean check clears it
+        self._problemSpoken = False
         self._beeper = None
         self._manualDone = None
 
@@ -1551,6 +1737,55 @@ class Tracker:
         threading.Thread(target=self._cycle, args=(True,), name="GithubTrackerManual", daemon=True).start()
         return True
 
+    def checkAdded(self, target, onDone=None):
+        """Check only a target that has just been added, beside any check of everything that is running."""
+        threading.Thread(
+            target=self._checkAddedTarget, args=(target, onDone), name="GithubTrackerAdded", daemon=True,
+        ).start()
+
+    def _checkAddedTarget(self, target, onDone):
+        result = CycleResult(True)
+        halt = threading.Event()
+        lock = threading.Lock()
+        try:
+            if time.time() < self._blockedUntil:
+                result.rateLimitedUntil = self._blockedUntil
+            elif isDeveloper(target):
+                self._checkDeveloper(target, result, lock, halt)
+                if not halt.is_set():
+                    self._runBounded(
+                        self.store.reposOf(target), lambda name: self._checkRepo(name, result, lock, halt),
+                        halt, result, lock,
+                    )
+            else:
+                self._checkRepo(target, result, lock, halt)
+        except Exception:
+            log.error("GithubTracker: the check of %s failed" % (target,), exc_info=True)
+            result.failed += 1
+        if result.aborted or self._terminated:
+            return
+        try:
+            self.store.save()
+        except OSError:
+            log.warning("GithubTracker: could not save the stored data", exc_info=True)
+        log.info("GithubTracker: added target checked, checked %d, failed %d" % (result.checked, result.failed))
+        wx.CallAfter(self._handleAddedDone, target, result, onDone)
+
+    def _handleAddedDone(self, target, result, onDone):
+        if self._terminated:
+            return
+        problem = self._problemText(result)
+        if not problem and result.errors:
+            problem = _("Check failed: {reason}").format(reason=errorText(result.errors[0][1], result.errors[0][2]))
+        text = self._newText(result) or problem
+        if not text:
+            text = _("Checked {name}, repositories: {count}").format(name=target, count=result.checked)
+        ui.message(text)
+        if onDone is not None:
+            onDone()
+        refreshDialog()
+        refreshReport()
+
     def _cycle(self, manual):
         """Runs with the cycle lock held and releases it."""
         result = CycleResult(manual)
@@ -1571,9 +1806,14 @@ class Tracker:
             self.store.save()
         except OSError:
             log.warning("GithubTracker: could not save the time of the check", exc_info=True)
-        log.info("GithubTracker: check done, checked %d, new releases %d, failed %d" % (
-            result.checked, len(result.newReleases), result.failed,
+        log.info("GithubTracker: check done, checked %d, waiting %d, new releases %d, failed %d" % (
+            result.checked, result.waiting, len(result.newReleases), result.failed,
         ))
+        if result.rateLimitedUntil is not None:
+            log.info("GithubTracker: rate limit until %s, token %s" % (
+                time.strftime("%H:%M", time.localtime(result.rateLimitedUntil)),
+                "set" if self.store.token else "not set",
+            ))
         self._wake.set()
         if not result.aborted and not self._terminated:
             wx.CallAfter(self._handleCycleDone, result)
@@ -1590,18 +1830,32 @@ class Tracker:
             result.rateLimitedUntil = self._blockedUntil
             return
         developers = [target for target in self.store.targets if isDeveloper(target)]
+        repos = self.store.trackedRepos()
         halt = threading.Event()
         lock = threading.Lock()
-        self._runBounded(
-            developers, lambda target: self._checkDeveloper(target, result, lock, halt), halt, result, lock,
-        )
+
+        def check(target):
+            if isDeveloper(target):
+                self._checkDeveloper(target, result, lock, halt)
+            else:
+                self._checkRepo(target, result, lock, halt)
+
+        # One queue, the longest unread first: a rate limit then never starves the same targets again and again
+        queue = sorted(developers + repos, key=self._lastAsked)
+        self._runBounded(queue, check, halt, result, lock)
+        if not halt.is_set():
+            # Repositories the developer lists have just brought in
+            known = {repoKey(name) for name in repos}
+            added = [name for name in self.store.trackedRepos() if repoKey(name) not in known]
+            self._runBounded(added, check, halt, result, lock)
         if result.aborted:
             return
         order = {repoKey(target): index for index, target in enumerate(developers)}
         result.newRepos.sort(key=lambda name: order.get(repoKey(ownerOf(name)), 0))
         result.errors.sort(key=lambda item: order.get(repoKey(item[0]), 0))
-        if result.rateLimitedUntil is None:
-            self._checkRepos(result)
+        repoOrder = {repoKey(name): index for index, name in enumerate(self.store.trackedRepos())}
+        result.newReleases.sort(key=lambda item: repoOrder.get(repoKey(item[0]), 0))
+        result.skippedForks.sort(key=lambda name: repoOrder.get(repoKey(name), 0))
         try:
             self.store.save()
         except OSError as error:
@@ -1642,6 +1896,8 @@ class Tracker:
             return
         fetched = fetchDeveloperRepos(target, self.store.etagOfDeveloper(target))
         added = self.store.applyDeveloper(target, fetched, time.time())
+        if fetched.status != "rateLimited":
+            self._tried[repoKey(target)] = time.time()
         with lock:
             result.newRepos.extend(added)
             if fetched.status == "rateLimited":
@@ -1651,15 +1907,8 @@ class Tracker:
                 result.failed += 1
                 result.errors.append((target, fetched.errorKind, fetched.detail))
 
-    def _checkRepos(self, result):
-        names = self.store.trackedRepos()
-        halt = threading.Event()
-        lock = threading.Lock()
-        self._runBounded(names, lambda name: self._checkRepo(name, result, lock, halt), halt, result, lock)
-        order = {repoKey(name): index for index, name in enumerate(names)}
-        result.newReleases.sort(key=lambda item: order.get(repoKey(item[0]), 0))
-        result.skippedForks.sort(key=lambda name: order.get(repoKey(name), 0))
-        result.errors.sort(key=lambda item: order.get(repoKey(item[0]), 0))
+    def _lastAsked(self, target):
+        return max(self.store.fetchedAt(target), self._tried.get(repoKey(target), 0.0))
 
     def _checkRepo(self, name, result, lock, halt):
         if self._stop.is_set():
@@ -1677,8 +1926,9 @@ class Tracker:
                 return
             if info.status == "ok" and info.items[0]["fork"]:
                 self.store.dropRepo(name)
-                with lock:
-                    result.skippedForks.append(name)
+                if not self.store.isMuted(name):
+                    with lock:
+                        result.skippedForks.append(name)
                 return
             if info.status == "ok":
                 self.store.markChecked(name)
@@ -1691,6 +1941,8 @@ class Tracker:
         fetched = fetchReleases(name, self.store.etagOfRepo(name))
         now = time.time()
         added = self.store.applyReleases(name, fetched, now)
+        if fetched.status != "rateLimited":
+            self._tried[repoKey(name)] = now
         with lock:
             for release in added:
                 result.newReleases.append((name, release["tag"], release["prerelease"]))
@@ -1761,6 +2013,16 @@ class Tracker:
 
     def _announceBackground(self, result):
         newText = self._newText(result)
+        problem = self._problemText(result)
+        if not problem:
+            # A check that asked nothing says nothing about whether the problem is gone
+            if result.checked:
+                self._problemSpoken = False
+        elif not self._problemSpoken:
+            self._problemSpoken = True
+            if result.rateLimitedUntil and not self.store.token:
+                problem = _("Rate limit. Add a GitHub token")
+            newText = ". ".join(part for part in (newText, problem) if part)
         if not newText:
             return
         mode = self.store.alert
@@ -1888,12 +2150,12 @@ class _AddDialog(wx.Dialog):
 
 
 class _EditDialog(wx.Dialog):
-    def __init__(self, parent, current, onText):
-        super().__init__(parent, title=_("Edit"))
+    def __init__(self, parent, current, onText, title=None, prompt=None):
+        super().__init__(parent, title=title or _("Edit"))
         self._onText = onText
         self._finished = False
         mainSizer = wx.BoxSizer(wx.VERTICAL)
-        label = wx.StaticText(self, label=_("&Display name:"))
+        label = wx.StaticText(self, label=prompt or _("&Display name:"))
         mainSizer.Add(label, 0, wx.ALL, 10)
         self.textCtrl = wx.TextCtrl(self, size=(420, -1), style=wx.TE_PROCESS_ENTER)
         self.textCtrl.ChangeValue(current)
@@ -2132,12 +2394,14 @@ class TrackerDialog(wx.Dialog):
         self._findWatchdog = None
         self._closing = False
         self._lastFindMessage = None
+        self._selectionTimer = None
         panel = wx.Panel(self)
         mainSizer = wx.BoxSizer(wx.VERTICAL)
         self._buildViewRow(panel, mainSizer)
+        self._buildGroupRow(panel, mainSizer)
         self.ownerLabel = wx.StaticText(panel, label=_("Developers:"))
         mainSizer.Add(self.ownerLabel, 0, wx.LEFT | wx.TOP | wx.RIGHT, 10)
-        self.ownerList = wx.ListBox(panel, style=wx.LB_SINGLE, size=(560, 110))
+        self.ownerList = wx.ListBox(panel, style=wx.LB_EXTENDED, size=(560, 110))
         mainSizer.Add(self.ownerList, 0, wx.ALL | wx.EXPAND, 10)
         self.findLabel = wx.StaticText(panel, label=_("Find:"))
         mainSizer.Add(self.findLabel, 0, wx.LEFT | wx.RIGHT, 10)
@@ -2172,6 +2436,7 @@ class TrackerDialog(wx.Dialog):
         for key, label, handler in (
             ("add", _("&Add..."), self._onAdd),
             ("edit", _("&Edit..."), self._onEdit),
+            ("move", _("Move to &group..."), lambda evt: self._showMoveMenu()),
             ("remove", _("&Remove"), self._onRemove),
             ("check", _("&Check now"), self._onCheck),
             ("details", _("&Details"), self._onDetails),
@@ -2213,6 +2478,156 @@ class TrackerDialog(wx.Dialog):
         viewRow.Add(self.viewChoice, 0)
         mainSizer.Add(viewRow, 0, wx.LEFT | wx.TOP | wx.RIGHT, 10)
 
+    def _buildGroupRow(self, panel, mainSizer):
+        """The developer group that the Developers and Repositories lists show."""
+        groupRow = wx.BoxSizer(wx.HORIZONTAL)
+        self.groupLabel = wx.StaticText(panel, label=_("Show grou&p:"))
+        self.groupChoice = wx.Choice(panel, size=(240, -1))
+        self.groupChoice.Bind(wx.EVT_CHOICE, self._onGroupChoice)
+        self.groupChoice.Bind(wx.EVT_CONTEXT_MENU, self._onGroupMenu)
+        self._fillGroups()
+        groupRow.Add(self.groupLabel, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 6)
+        groupRow.Add(self.groupChoice, 0)
+        mainSizer.Add(groupRow, 0, wx.LEFT | wx.TOP | wx.RIGHT, 10)
+
+    def _fillGroups(self):
+        store = self._tracker.store
+        names = store.groupNames
+        self._groupValues = [ALL_GROUPS] + names + [NO_GROUP]
+        self.groupChoice.Set([_("All groups")] + names + [_("No group")])
+        self.groupChoice.SetSelection(self._groupValues.index(store.shownGroup))
+
+    def _onGroupChoice(self, event):
+        index = self.groupChoice.GetSelection()
+        if index == wx.NOT_FOUND or index >= len(self._groupValues):
+            return
+        self._tracker.store.setShownGroup(self._groupValues[index])
+        self._save()
+        self.refresh(keepOwner=ALL_OWNER)
+
+    def _onGroupMenu(self, event):
+        menu = wx.Menu()
+        self._addGroupItems(menu)
+        self.groupChoice.PopupMenu(menu)
+        menu.Destroy()
+
+    def _addGroupItems(self, menu):
+        """New group, and rename or delete for the group that the Group box shows."""
+        item = menu.Append(wx.ID_ANY, _("Ne&w group..."))
+        menu.Bind(wx.EVT_MENU, lambda evt: self._askNewGroup(None), item)
+        group = self._tracker.store.shownGroup
+        if group in (ALL_GROUPS, NO_GROUP):
+            return
+        item = menu.Append(wx.ID_ANY, _("&Rename group..."))
+        menu.Bind(wx.EVT_MENU, lambda evt: self._askRenameGroup(group), item)
+        item = menu.Append(wx.ID_ANY, _("Dele&te group"))
+        menu.Bind(wx.EVT_MENU, lambda evt: self._deleteGroup(group), item)
+
+    def _buildMoveMenu(self, owners):
+        """The groups to move the developers to. One developer shows its present group as checked."""
+        store = self._tracker.store
+        current = store.groupOf(owners[0])
+        menu = wx.Menu()
+        for group, label in [(name, name.replace("&", "&&")) for name in store.groupNames] + [("", _("No group"))]:
+            if len(owners) == 1:
+                item = menu.AppendRadioItem(wx.ID_ANY, label)
+                item.Check(group == current)
+            else:
+                item = menu.Append(wx.ID_ANY, label)
+            menu.Bind(wx.EVT_MENU, lambda evt, group=group: self._moveToGroup(owners, group), item)
+        menu.AppendSeparator()
+        item = menu.Append(wx.ID_ANY, _("Ne&w group..."))
+        menu.Bind(wx.EVT_MENU, lambda evt: self._askNewGroup(owners), item)
+        return menu
+
+    def _addMoveMenu(self, menu, owners):
+        menu.AppendSubMenu(self._buildMoveMenu(owners), _("Move to &group"))
+
+    def _showMoveMenu(self):
+        """Alt+G: the group menu for the selected developers, without the context menu."""
+        if self._view == "favorite":
+            ui.message(_("Move in Release tracker"))
+            return
+        owners = self._selectedDevelopers()
+        if not owners:
+            ui.message(_("Choose a developer"))
+            return
+        menu = self._buildMoveMenu(owners)
+        self.ownerList.SetFocus()
+        self.ownerList.PopupMenu(menu, wx.Point(20, 20))
+        menu.Destroy()
+
+    def _announceMove(self, owners, group):
+        label = group or _("No group")
+        if len(owners) == 1:
+            message = _("Moved {name} to {group}").format(name=self._tracker.store.titleOf(owners[0]), group=label)
+        else:
+            message = _("Moved {count} developers to {group}").format(count=len(owners), group=label)
+        ui.message(message)
+
+    def _moveToGroup(self, owners, group):
+        for owner in owners:
+            self._tracker.store.setGroup(owner, group)
+        self._save()
+        self.refresh()
+        self._announceMove(owners, group)
+
+    def _askName(self, current, title, onText):
+        dialog = _EditDialog(self, current, onText, title=title, prompt=_("Group &name:"))
+        gui.mainFrame.prePopup()
+        dialog.Show()
+        dialog.Raise()
+        floatingMenu.raiseDialogToFront(dialog)
+
+    def _askNewGroup(self, owners):
+        """A new group, with the developers moved into it when some are given."""
+        self._askName("", _("New group"), lambda name: self._createGroup(name, owners))
+
+    def _createGroup(self, name, owners):
+        store = self._tracker.store
+        group = store.addGroup(name)
+        if group is None and owners:
+            group = store.findGroup(name)
+        if group is None:
+            ui.message(_("Name already used") if cleanGroupName(name) else _("Enter a name"))
+            return
+        if owners:
+            self._fillGroups()
+            self._moveToGroup(owners, group)
+            return
+        store.setShownGroup(group)
+        self._save()
+        self._fillGroups()
+        self.refresh(keepOwner=ALL_OWNER)
+        ui.message(_("Added group {name}").format(name=group))
+
+    def _askRenameGroup(self, group):
+        self._askName(group, _("Rename group"), lambda name: self._renameGroup(group, name))
+
+    def _renameGroup(self, group, name):
+        renamed = self._tracker.store.renameGroup(group, name)
+        if renamed is None:
+            ui.message(_("Name already used") if cleanGroupName(name) else _("Enter a name"))
+            return
+        self._save()
+        self._fillGroups()
+        self.refresh()
+        ui.message(_("Renamed to {name}").format(name=renamed))
+
+    def _deleteGroup(self, group):
+        self._tracker.store.deleteGroup(group)
+        self._save()
+        self._fillGroups()
+        self.refresh(keepOwner=ALL_OWNER)
+        ui.message(_("Deleted group {name}").format(name=group))
+
+    def _deleteShownGroup(self):
+        group = self._tracker.store.shownGroup
+        if group in (ALL_GROUPS, NO_GROUP):
+            ui.message(_("Choose a group"))
+            return
+        self._deleteGroup(group)
+
     def _onViewChoice(self, event):
         self._setView(VIEWS[self.viewChoice.GetSelection()], False)
 
@@ -2236,7 +2651,10 @@ class TrackerDialog(wx.Dialog):
     def _applyViewLayout(self):
         """The Favorite page has no Developers list, no Add and no Edit: stars are set on the Release tracker page."""
         favorite = self._view == "favorite"
-        for control in (self.ownerLabel, self.ownerList, self._buttons["add"], self._buttons["edit"]):
+        for control in (
+            self.groupLabel, self.groupChoice, self.ownerLabel, self.ownerList,
+            self._buttons["add"], self._buttons["edit"], self._buttons["move"],
+        ):
             control.Show(not favorite)
         self._buttons["remove"].SetLabel(_("&Remove favorite") if favorite else _("&Remove"))
         self._activeList = self.repoList if favorite else self.ownerList
@@ -2338,19 +2756,32 @@ class TrackerDialog(wx.Dialog):
         """Show the lists, keeping the selected developer and repository."""
         owner = self._selectedOwner()
         keepName = keepOwner or (owner.name if owner else None)
+        previousIndex = self._ownerCaret()
+        keepNames = set()
+        if keepOwner is None:
+            keepNames = {
+                repoKey(self._ownerRows[index].name)
+                for index in self.ownerList.GetSelections() if index < len(self._ownerRows)
+            }
         self._ownerRows = self._filteredOwners()
         self.ownerList.Set([row.text for row in self._ownerRows])
         if self._ownerRows:
             index = 0
             if self._finder is not None:
                 index = next((place for place, row in enumerate(self._ownerRows) if row.kind == "developer"), 0)
+            elif previousIndex != wx.NOT_FOUND:
+                # A selected row that left the list hands the focus to the row now in its place
+                index = min(previousIndex, len(self._ownerRows) - 1)
             for position, row in enumerate(self._ownerRows):
                 if keepName and repoKey(row.name) == repoKey(keepName):
                     index = position
                     break
-            self.ownerList.SetSelection(index)
+            selected = [place for place, row in enumerate(self._ownerRows) if repoKey(row.name) in keepNames]
+            if index not in selected:
+                selected = [index]
+            self._selectOwnerRows(selected, index)
         self._fillRepos()
-        self._tracker.store.markShown()
+        self._tracker.store.markShown(shownGroupOnly=self._view == "release")
         self._announceFind()
 
     def _startFind(self, keepOwner):
@@ -2537,8 +2968,36 @@ class TrackerDialog(wx.Dialog):
             return None
         return self._releaseRows[index]
 
+    def _ownerCaret(self):
+        """The focused row of the Developers list, or the first selected one when the focus is on no selected row."""
+        selected = list(self.ownerList.GetSelections())
+        if not selected:
+            return wx.NOT_FOUND
+        caret = ctypes.windll.user32.SendMessageW(self.ownerList.GetHandle(), LB_GETCARETINDEX, 0, 0)
+        return caret if caret in selected else selected[0]
+
+    def _selectOwnerRows(self, indexes, caret):
+        # Sent directly: the wx selection calls are not reliable on a list with Shift selection
+        send = ctypes.windll.user32.SendMessageW
+        handle = self.ownerList.GetHandle()
+        send(handle, LB_SETSEL, 0, -1)
+        for index in indexes:
+            send(handle, LB_SETSEL, 1, index)
+        send(handle, LB_SETANCHORINDEX, caret, 0)
+        send(handle, LB_SETCARETINDEX, caret, 0)
+
+    def _selectedDevelopers(self):
+        """The names of every developer selected in the Developers list; the All and New releases rows do not count."""
+        return [
+            self._ownerRows[index].name for index in self.ownerList.GetSelections()
+            if index < len(self._ownerRows) and self._ownerRows[index].kind == "developer"
+        ]
+
+    def _hasManySelected(self):
+        return self._activeList is self.ownerList and len(self.ownerList.GetSelections()) > 1
+
     def _selectedOwner(self):
-        index = self.ownerList.GetSelection()
+        index = self._ownerCaret()
         if index == wx.NOT_FOUND or index >= len(self._ownerRows):
             return None
         return self._ownerRows[index]
@@ -2557,6 +3016,33 @@ class TrackerDialog(wx.Dialog):
 
     def _onOwnerChanged(self, event):
         self._fillRepos()
+        self._queueSelectionSpeech()
+
+    def _stopSelectionTimer(self):
+        if self._selectionTimer is not None:
+            self._selectionTimer.Stop()
+            self._selectionTimer = None
+
+    def _queueSelectionSpeech(self):
+        self._stopSelectionTimer()
+        if len(self.ownerList.GetSelections()) > 1:
+            self._selectionTimer = wx.CallLater(SELECTION_SPEECH_MS, self._speakSelection)
+
+    def _speakSelection(self):
+        self._selectionTimer = None
+        if not self._closing:
+            ui.message(_("{count} selected").format(count=len(self._selectedDevelopers())))
+
+    def _selectAllDevelopers(self):
+        indexes = [place for place, row in enumerate(self._ownerRows) if row.kind == "developer"]
+        if not indexes:
+            ui.message(_("No developers"))
+            return
+        caret = self._ownerCaret()
+        self._selectOwnerRows(indexes, caret if caret in indexes else indexes[0])
+        self._fillRepos()
+        self._stopSelectionTimer()
+        self._selectionTimer = wx.CallLater(SELECTION_SPEECH_MS, self._speakSelection)
 
     def _onRepoChanged(self, event):
         self._fillReleases()
@@ -2588,6 +3074,13 @@ class TrackerDialog(wx.Dialog):
         store = self._tracker.store
         known = any(repoKey(ownerOf(item)) == repoKey(ownerOf(target)) for item in store.targets)
         state = self._tracker.applyTarget(target, title)
+        owner = ownerOf(target)
+        if state == "added" and not known and store.shownGroup not in (ALL_GROUPS, NO_GROUP):
+            store.setGroup(owner, store.shownGroup)
+        if state != "invalid" and not store.isShown(owner):
+            store.setShownGroup(ALL_GROUPS)
+            self._fillGroups()
+        self._save()
         self.refresh(keepOwner=ownerOf(target))
         if state == "same":
             ui.message(_("{name} already added").format(name=target))
@@ -2598,9 +3091,12 @@ class TrackerDialog(wx.Dialog):
             ui.message(_("Added {name} to {developer}").format(name=target, developer=store.titleOf(ownerOf(target))))
         else:
             ui.message(_("Added {name}, repository only").format(name=target))
-        self._tracker.checkNow()
+        self._tracker.checkAdded(target)
 
     def _onEdit(self, event):
+        if len(self.ownerList.GetSelections()) > 1:
+            ui.message(_("Select one developer"))
+            return
         owner = self._selectedOwner()
         if owner is None:
             return
@@ -2620,6 +3116,9 @@ class TrackerDialog(wx.Dialog):
         self.refresh(keepOwner=owner)
 
     def _onRemove(self, event):
+        if self._hasManySelected():
+            ui.message(_("Select one developer"))
+            return
         row = self._current()
         if row is None:
             return
@@ -2709,10 +3208,15 @@ class TrackerDialog(wx.Dialog):
         listBox = event.GetEventObject()
         index = listBox.HitTest(event.GetPosition())
         if index != wx.NOT_FOUND:
-            listBox.SetSelection(index)
             if listBox is self.ownerList:
-                self._fillRepos()
-            elif listBox is self.repoList:
+                # A right click inside a multiple selection keeps it
+                if not listBox.IsSelected(index):
+                    self._selectOwnerRows([index], index)
+                    self._fillRepos()
+                event.Skip()
+                return
+            listBox.SetSelection(index)
+            if listBox is self.repoList:
                 self._fillReleases()
             elif listBox is self.releaseList:
                 self._fillFiles()
@@ -2726,15 +3230,22 @@ class TrackerDialog(wx.Dialog):
             return
         menu = wx.Menu()
         favorite = self._view == "favorite"
-        if row.kind in ("all", "new"):
+        if self._hasManySelected():
+            owners = self._selectedDevelopers()
+            if owners:
+                self._addMoveMenu(menu, owners)
+        elif row.kind in ("all", "new"):
             if not favorite:
                 self._addMenuItem(menu)
+                self._addGroupItems(menu)
         elif row.kind == "developer":
             page = "https://github.com/" + row.name
             if not favorite:
                 self._addMenuItem(menu)
             item = menu.Append(wx.ID_ANY, _("&Edit..."))
             menu.Bind(wx.EVT_MENU, lambda evt: self._onEdit(None), item)
+            if not favorite:
+                self._addMoveMenu(menu, [row.name])
             item = menu.Append(wx.ID_ANY, _("&Delete favorites") if favorite else _("&Delete"))
             menu.Bind(wx.EVT_MENU, lambda evt: self._onRemove(None), item)
             self._addMuteItem(menu, row.name)
@@ -2909,6 +3420,9 @@ class TrackerDialog(wx.Dialog):
                 return
             self._finish()
             return
+        if code == ord("G") and event.AltDown() and not event.ControlDown():
+            self._showMoveMenu()
+            return
         if event.ControlDown():
             handled = self._onControlKey(code, focus)
         elif code in (wx.WXK_RETURN, wx.WXK_NUMPAD_ENTER):
@@ -2923,6 +3437,9 @@ class TrackerDialog(wx.Dialog):
         if code == wx.WXK_TAB:
             self._setView("release" if self._view == "favorite" else "favorite", True)
             return True
+        if code == ord("A") and focus is self.ownerList:
+            self._selectAllDevelopers()
+            return True
         if code == ord("D") and focus in (self.repoList, self.releaseList, self.fileList):
             self._toggleFavorite()
             return True
@@ -2934,6 +3451,9 @@ class TrackerDialog(wx.Dialog):
     def _onPlainKey(self, code, focus):
         if code == wx.WXK_DOWN and focus is self.findCtrl:
             self._focusResults()
+            return True
+        if code == wx.WXK_DELETE and focus is self.groupChoice:
+            self._deleteShownGroup()
             return True
         if code == wx.WXK_DELETE and focus is self.ownerList:
             self._onRemove(None)
@@ -2970,6 +3490,7 @@ class TrackerDialog(wx.Dialog):
         self._findGeneration += 1
         self._stopWatchdog()
         self._stopFindTimer()
+        self._stopSelectionTimer()
         owner = self._selectedOwner()
         if owner is not None and self._view == "release":
             self._tracker.store.setLastOwner(owner.name)
@@ -2980,11 +3501,12 @@ class TrackerDialog(wx.Dialog):
         self.Destroy()
 
 
-def _reportRowText(item):
+def _reportRowText(item, group):
     text = "%s %s" % (item["repo"], item["tag"])
     if item["prerelease"]:
         text += " " + _("(pre-release)")
-    return text + ", " + time.strftime("%H:%M", time.localtime(item["time"]))
+    text += ", " + time.strftime("%H:%M", time.localtime(item["time"]))
+    return text + ", " + group if group else text
 
 
 class ReportDialog(wx.Dialog):
@@ -3029,7 +3551,8 @@ class ReportDialog(wx.Dialog):
         keep = (repoKey(current["repo"]), current["id"]) if current else None
         self._items = self._tracker.store.reportToday(time.time())
         self._tracker.store.markShown({(repoKey(item["repo"]), item["id"]) for item in self._items})
-        self.listBox.Set([_reportRowText(item) for item in self._items])
+        store = self._tracker.store
+        self.listBox.Set([_reportRowText(item, store.groupOf(ownerOf(item["repo"]))) for item in self._items])
         if not self._items:
             return
         index = 0

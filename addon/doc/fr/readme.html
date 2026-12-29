@@ -67,264 +67,282 @@ b {
     <img src="https://www.nvaccess.org/files/nvda/documentation/userGuide/images/nvda.ico" alt="Logo NVDA" class="nvda-logo">
     <h1>GithubTracker</h1>
     <br>
-    <p style="text-align: center;">Suivez les versions d'autres développeurs sur GitHub et soyez averti dès qu'une nouvelle apparaît.</p>
+    <p style="text-align: center;">Ne manquez aucune version. GithubTracker est une extension NVDA qui suit les développeurs et dépôts sur GitHub, vous avertit lorsqu'une nouveauté est publiée et vous permet de lire les notes et de télécharger les fichiers sans quitter le clavier.</p>
 </div>
 <br>
 <div class="section">
-    <p style="text-align: center;"><b>auteur :</b> chai chaimee</p>
-    <p style="text-align: center;"><b>url :</b> https://github.com/chaichaimee/GithubTracker</p>
+    <p style="text-align: center;"><b>Auteur :</b> chai chaimee</p>
+    <p style="text-align: center;"><b>URL :</b> https://github.com/chaichaimee/GithubTracker</p>
 </div>
 <br>
-
-<h3>Introduction</h3>
-<div class="feature-item">
-<p>GithubTracker vous permet de suivre les versions d'autres développeurs sur GitHub sans ouvrir de navigateur. Ajoutez un développeur, ou un seul dépôt, et l'extension le surveille en arrière-plan. Lorsqu'une nouvelle version ou un nouveau dépôt apparaît, NVDA vous le signale.</p>
+<div class="section">
+<h2>Introduction</h2>
 <br>
-<p>Depuis une seule fenêtre, vous pouvez consulter chaque développeur suivi, ses dépôts, les versions récentes de chacun et les fichiers joints à une version. Vous pouvez lire les notes de version, ouvrir la page GitHub, copier des liens et télécharger un paquet d'extension ou une archive ZIP directement dans votre dossier Téléchargements.</p>
+<p>GithubTracker surveille les projets GitHub qui vous intéressent. Vous ajoutez un développeur ou un seul dépôt, et l'extension vérifie les nouvelles versions en arrière-plan. Lorsqu'une nouveauté apparaît, NVDA peut vous en informer par synthèse vocale ou par bips.</p>
 <br>
-<p>Vous pouvez également marquer des dépôts favoris, mettre en sourdine ceux dont vous ne voulez pas d'alertes et demander un rapport de tout ce qui a été publié aujourd'hui.</p>
+<p>Tout se trouve dans une fenêtre composée de listes simples : développeurs, dépôts, versions et fichiers. De là, vous pouvez lire les notes de version, ajouter vos projets préférés en favoris, trier les développeurs par groupes, rechercher et télécharger des paquets d'extension ou des archives zip.</p>
+<br>
+<p>L'extension nécessite NVDA 2025.1 ou ultérieur et une connexion internet.</p>
 <br>
 </div>
 <br>
-<h3>Raccourcis clavier</h3>
+<div class="section">
+<h2>Raccourcis clavier</h2>
+<br>
+<p>Le geste peut être modifié dans la boîte de dialogue Gestes de commandes de NVDA, sous la catégorie GithubTracker.</p>
+<br>
 <div class="hotkey">
 <b>Alt+Windows+G</b><br>
-Appui simple : Ouvre la fenêtre de suivi des versions<br>
-Double appui : Ouvre le menu
-</div>
-<div class="hotkey">
-<b>Alt+Windows+G (lorsque le menu est ouvert)</b><br>
-Appui simple : Ferme le menu et revient à la fenêtre précédente
-</div>
-<div class="hotkey">
-<b>Touches du menu</b><br>
-Flèche haut / Flèche bas : Parcourt les éléments du menu (boucle aux extrémités)<br>
-Entrée : Exécute l'élément sélectionné du menu<br>
-Échap : Ferme le menu et revient à la fenêtre précédente
-</div>
-<div class="hotkey">
-<b>Touches de la fenêtre de suivi</b><br>
-Ctrl+Tab : Bascule entre la page de suivi des versions et celle des favoris<br>
-Ctrl+F : Affiche le champ Rechercher et y place le focus<br>
-Ctrl+D : Ajoute ou retire le dépôt sélectionné des favoris (dans les listes Dépôts, Versions ou Fichiers)<br>
-Entrée : Dans Développeurs : passe à Dépôts. Dans Dépôts ou Versions : ouvre Détails. Dans Fichiers : télécharge le fichier sélectionné. Dans Rechercher : passe aux résultats<br>
-Suppr : Dans Développeurs : retire le développeur sélectionné. Dans Dépôts de la page Favoris : retire le dépôt des favoris<br>
-Flèche bas (dans Rechercher) : Passe aux résultats<br>
-Échap : Ferme le champ Rechercher s'il a le focus ; sinon ferme la fenêtre
-</div>
-<div class="hotkey">
-<b>Raccourcis des contrôles de la fenêtre</b><br>
-Alt+V : Affichage<br>
-Alt+A : Ajouter<br>
-Alt+E : Modifier<br>
-Alt+R : Supprimer<br>
-Alt+C : Vérifier maintenant<br>
-Alt+D : Détails<br>
-Alt+O : Ouvrir la page<br>
-Alt+S : Tout marquer comme vu<br>
-Alt+K : Vérifier toutes les<br>
-Alt+N : Notifier<br>
-Alt+F : Dossier de téléchargement<br>
-Alt+B : Parcourir<br>
-Alt+T : Jeton
+Simple appui : Ouvre la fenêtre du suivi sur la dernière page utilisée<br>
+Double appui : Ouvre le menu GithubTracker<br>
+Simple appui lorsque le menu est ouvert : Ferme le menu
 </div>
 <br>
-<h3>Fonctionnalités</h3>
+<h3>Touches dans la fenêtre de suivi</h3>
 <br>
-<div class="feature-item">
-<h3>Le menu</h3>
-<p>Appuyez deux fois rapidement sur <b>Alt+Windows+G</b> pour ouvrir un petit menu flottant. Il prend immédiatement le focus et comporte quatre éléments :</p>
+<div class="hotkey">
+<b>Ctrl+Tab</b><br>
+Bascule entre le suivi des versions et le suivi des favoris
+</div>
+<div class="hotkey">
+<b>Ctrl+F</b><br>
+Ouvre le champ Rechercher (depuis n'importe quelle liste)
+</div>
+<div class="hotkey">
+<b>Ctrl+D</b><br>
+Ajoute le dépôt sélectionné aux favoris ou le retire (listes Dépôts, Versions ou Fichiers)
+</div>
+<div class="hotkey">
+<b>Ctrl+A</b><br>
+Sélectionne tous les développeurs (liste Développeurs)
+</div>
+<div class="hotkey">
+<b>Alt+G</b><br>
+Déplace les développeurs sélectionnés vers un groupe
+</div>
+<div class="hotkey">
+<b>Entrée</b><br>
+Liste Développeurs : Va à la liste Dépôts<br>
+Listes Dépôts ou Versions : Affiche les détails<br>
+Liste Fichiers : Télécharge le fichier
+</div>
+<div class="hotkey">
+<b>Suppr</b><br>
+Liste Développeurs : Arrête le suivi du développeur sélectionné<br>
+Liste Dépôts sur la page Suivi des favoris : Retire le favori<br>
+Zone Afficher le groupe : Supprime le groupe affiché
+</div>
+<div class="hotkey">
+<b>Échap</b><br>
+Ferme le champ Rechercher si vous y êtes, sinon ferme la fenêtre
+</div>
+<br>
+<h3>Boutons et paramètres</h3>
+<br>
 <ul>
-<li><b>Suivi des versions...</b> ouvre la fenêtre de suivi sur la page de suivi des versions.</li>
-<li><b>Suivi des favoris...</b> ouvre la fenêtre de suivi sur la page des favoris.</li>
-<li><b>Rapport du jour...</b> affiche les versions signalées aujourd'hui.</li>
-<li><b>Vérifier les nouvelles versions maintenant</b> vérifie immédiatement tout ce que vous suivez et vocalise « Checking releases... ».</li>
+<li>Alt+A : Ajouter</li>
+<li>Alt+E : Modifier le nom d'affichage</li>
+<li>Alt+R : Retirer</li>
+<li>Alt+C : Vérifier maintenant</li>
+<li>Alt+D : Détails</li>
+<li>Alt+O : Ouvrir la page</li>
+<li>Alt+S : Tout marquer comme vu</li>
+<li>Alt+V : Affichage</li>
+<li>Alt+P : Afficher le groupe</li>
+<li>Alt+K : Vérifier toutes les</li>
+<li>Alt+N : Notifier</li>
+<li>Alt+F : Dossier de téléchargement</li>
+<li>Alt+B : Parcourir</li>
+<li>Alt+T : Jeton</li>
 </ul>
-<p>Choisissez un élément avec les flèches et appuyez sur Entrée, ou double-cliquez. Échap ferme le menu et vous ramène à la fenêtre précédente. Le menu se ferme aussi seul après 20 secondes sans frappe ou lors d'un changement de fenêtre.</p>
+<br>
 </div>
 <br>
-<div class="feature-item">
-<h3>La fenêtre de suivi</h3>
-<p>Un appui simple sur <b>Alt+Windows+G</b> ouvre la fenêtre de suivi sur la dernière page utilisée. Le titre indique la page active : Suivi des versions ou Suivi des favoris. Si elle est déjà ouverte, elle est ramenée au premier plan.</p>
-<p>La fenêtre comprend ces éléments, de haut en bas :</p>
+<div class="section">
+<h2>Fonctionnalités</h2>
+<br>
+<br>
+<h3>Le menu GithubTracker</h3>
+<br>
+<p>Appuyez deux fois sur Alt+Windows+G pour ouvrir un menu court. Utilisez Flèche haut et Flèche bas pour vous déplacer (la liste est circulaire), Entrée pour valider et Échap pour fermer. Le menu se ferme également automatiquement après 20 secondes sans frappe ou lorsque vous passez à une autre fenêtre.</p>
+<br>
 <ul>
-<li><b>Affichage</b> : choix entre Suivi des versions et Suivi des favoris.</li>
-<li><b>Développeurs</b> : liste des développeurs suivis (page Suivi des versions uniquement).</li>
-<li><b>Rechercher</b> : champ de recherche affiché par Ctrl+F.</li>
-<li><b>Dépôts</b> : dépôts du développeur sélectionné.</li>
-<li><b>Versions</b> : versions récentes du dépôt sélectionné, de la plus récente à la plus ancienne, avec étiquette, date et « pre-release » ou « new » le cas échéant.</li>
-<li><b>Fichiers</b> : fichiers de la version sélectionnée.</li>
-<li><b>Boutons</b> : Ajouter, Modifier, Supprimer, Vérifier maintenant, Détails, Ouvrir la page et Tout marquer comme vu.</li>
-<li><b>Paramètres</b> : Vérifier toutes les, Notifier, Dossier de téléchargement avec bouton Parcourir, et Jeton.</li>
-<li><b>Fermer</b>.</li>
+<li>Suivi des versions… : Ouvre tous les projets suivis</li>
+<li>Suivi des favoris… : Ouvre uniquement vos dépôts favoris</li>
+<li>Rapport du jour… : Liste les versions trouvées aujourd'hui</li>
+<li>Rechercher de nouvelles versions maintenant : Vérifie tout immédiatement</li>
 </ul>
-<p>Lorsque vous parcourez une liste, celles situées en dessous suivent votre sélection : développeur → dépôts → versions → fichiers.</p>
-</div>
 <br>
-<div class="feature-item">
-<h3>La liste Développeurs</h3>
-<p>La première ligne est toujours <b>Tous les dépôts</b> suivie du nombre de dépôts suivis. La deuxième ligne est <b>Nouvelles versions</b> suivie du nombre de dépôts portant l'étiquette « new ». Sélectionner l'une d'elles affiche les dépôts correspondants de tous les développeurs. Viennent ensuite les développeurs avec leur nom d'affichage.</p>
-<p>Les développeurs ayant une activité récente passent en premier, le plus récent en tête, puis les autres par ordre alphabétique. Une ligne peut se terminer par « new », « muted » ou une erreur telle que « not found », « network error » ou « rate limit ».</p>
-</div>
 <br>
-<div class="feature-item">
 <h3>Ajouter un développeur ou un dépôt</h3>
-<p>Vous pouvez suivre un développeur entier (tous ses dépôts) ou un seul dépôt. Les forks et dépôts archivés sont exclus. Un dépôt ajouté par nom qui s'avère être un fork est ignoré et annoncé « Fork skipped ».</p>
-<p>L'adresse peut être saisie sous forme de lien GitHub complet, <b>propriétaire</b> ou <b>propriétaire/dépôt</b>.</p>
+<br>
+<p>Vous pouvez suivre un développeur entier ou un seul dépôt. Par exemple, saisissez chaichaimee pour suivre un développeur, ou chaichaimee/GithubTracker (ou son adresse GitHub complète) pour suivre un dépôt.</p>
+<br>
 <ol>
-<li>Ouvrez la fenêtre de suivi sur la page Suivi des versions.</li>
-<li>Appuyez sur <b>Alt+A</b> (Ajouter...). La fenêtre s'ouvre avec le focus sur le champ URL.</li>
-<li>Saisissez ou collez l'adresse, par exemple https://github.com/chaichaimee ou chaichaimee/GithubTracker.</li>
-<li>Le champ Nom d'affichage se remplit avec le nom déjà utilisé ou reste vide. Saisissez le vôtre si souhaité ; une fois modifié, il n'est plus remplacé.</li>
-<li>Appuyez sur Entrée ou choisissez Ajouter. Si l'adresse est invalide, NVDA dit « Not valid » et le focus revient à l'URL.</li>
-<li>NVDA dit « Added » suivi du nom et précise si tous les dépôts ou un seul sont suivis. S'il est déjà suivi, vous entendez « already added ».</li>
-<li>Une vérification de la nouvelle entrée démarre automatiquement.</li>
+<li>Ouvrez le suivi d'un simple appui sur Alt+Windows+G.</li>
+<li>Sur la page Suivi des versions, appuyez sur Alt+A.</li>
+<li>Saisissez ou collez l'adresse dans le champ URL.</li>
+<li>Si vous le souhaitez, modifiez le Nom d'affichage. C'est le nom affiché dans la liste Développeurs.</li>
+<li>Appuyez sur Entrée. NVDA confirme l'ajout et le vérifie aussitôt.</li>
 </ol>
-<p>Pour modifier un nom d'affichage plus tard, sélectionnez le développeur et appuyez sur <b>Alt+E</b> (Modifier...). Laissez vide pour revenir au nom du développeur.</p>
-</div>
 <br>
-<div class="feature-item">
-<h3>Supprimer un développeur ou un dépôt</h3>
-<p>Sur la page Suivi des versions, sélectionnez un développeur et appuyez sur <b>Suppr</b> ou <b>Alt+R</b> pour ne plus le suivre ainsi que ses dépôts. Un dépôt ajouté par nom peut être retiré de la même façon dans Dépôts. Un dépôt issu d'un développeur suivi ne peut pas être retiré seul ; NVDA dit « Remove the developer instead ». Les deux premières lignes ne peuvent pas être supprimées.</p>
-</div>
-<br>
-<div class="feature-item">
-<h3>Lignes de dépôts</h3>
-<p>Chaque dépôt est vocalisé avec sa dernière version, suivie de courtes étiquettes :</p>
 <ul>
-<li>Le nom et la balise la plus récente, par exemple « GithubTracker 2027.1.0 ».</li>
-<li>« (pre-release) » si la dernière version est une préversion, suivi de « stable » et de la dernière balise stable le cas échéant.</li>
-<li>« no releases » sans version, et « waiting » si non encore vérifié.</li>
-<li>« new », « favorite » et « muted » si applicable.</li>
-<li>« error » ou « check failed » avec motif si GitHub est injoignable ou en erreur.</li>
+<li>Un développeur importe ses propres dépôts, en excluant les forks et les dépôts archivés. Jusqu'aux 100 plus récemment mis à jour sont lus.</li>
+<li>Un dépôt ajouté par nom est exclu s'il s'avère être un fork.</li>
+<li>Les versions déjà existantes lors de l'ajout ne sont pas annoncées comme nouvelles. Vous êtes informé de ce qui est publié ensuite, y compris les nouveaux dépôts d'un développeur suivi.</li>
+<li>Si un groupe est affiché, un développeur nouvellement ajouté rejoint ce groupe.</li>
 </ul>
-<p>Les dépôts avec nouvelle activité apparaissent en premier. Sur les lignes Tous et Nouvelles versions, le format par défaut est propriétaire/dépôt ; voir Format d'affichage ci-dessous.</p>
-</div>
 <br>
-<div class="feature-item">
-<h3>Nouvelles versions et étiquette « new »</h3>
-<p>Lorsqu'une vérification détecte une nouvelle version, le dépôt et son développeur reçoivent l'étiquette « new » et remontent en tête. Elle reste 24 heures après son premier affichage dans une fenêtre de suivi, ou s'efface plus tôt via Détails, Ouvrir la page ou Tout marquer comme vu.</p>
-<p>Lors de la première vérification, les versions existantes sont simplement enregistrées pour éviter un flot d'alertes anciennes.</p>
-<p>Lorsqu'un développeur suivi publie un nouveau dépôt, NVDA annonce « New repository » avec son nom.</p>
-</div>
 <br>
-<div class="feature-item">
-<h3>Détails et notes de version</h3>
+<h3>Les listes Développeurs et Dépôts</h3>
+<br>
+<p>La liste Développeurs commence par Tous et Nouvelles versions, suivis de vos développeurs. Les développeurs et dépôts marqués comme nouveaux apparaissent en premier, les plus récents en haut.</p>
+<br>
+<p>Chaque ligne de dépôt indique sa dernière étiquette et son état, par exemple préversion (avec l'étiquette stable lorsqu'elle existe), nouveau, favori, masqué, aucune version, en attente ou une erreur.</p>
+<br>
+<p>Dans les vues Tous et Nouvelles versions, ouvrez le menu contextuel d'un dépôt et choisissez Format d'affichage pour afficher soit le nom du développeur et du dépôt, soit uniquement le nom du dépôt.</p>
+<br>
+<br>
+<h3>Lire les versions</h3>
+<br>
 <ol>
-<li>Sélectionnez un dépôt ou une version.</li>
-<li>Appuyez sur <b>Entrée</b> ou <b>Alt+D</b> (Détails).</li>
-<li>Une fenêtre en lecture seule affiche les notes : la version choisie, les versions récentes du dépôt, la liste des dépôts du développeur ou ceux de Tous / Nouvelles versions.</li>
-<li>Appuyez sur <b>Alt+C</b> pour copier tout le texte ou Échap pour fermer.</li>
+<li>Sélectionnez un développeur dans la liste Développeurs.</li>
+<li>Appuyez sur Tab jusqu'à la liste Dépôts et sélectionnez un dépôt.</li>
+<li>Appuyez sur Tab jusqu'à la liste Versions pour choisir l'une de ses 10 versions les plus récentes.</li>
+<li>Appuyez sur Entrée ou Alt+D pour lire l'étiquette, la date et les notes de version.</li>
+<li>Dans la fenêtre de détails, utilisez Copier pour copier le texte, ou appuyez sur Échap pour la fermer.</li>
 </ol>
-</div>
 <br>
-<div class="feature-item">
-<h3>Ouverture des pages GitHub</h3>
-<p>Appuyez sur <b>Alt+O</b> (Ouvrir la page) pour ouvrir dans le navigateur : page du développeur, page de la version choisie/dernière ou page des versions. En cas d'échec, NVDA dit « Could not open the browser ».</p>
-</div>
-<br>
-<div class="feature-item">
-<h3>Téléchargement d'une version</h3>
-<p>L'extension peut télécharger les paquets (.nvda-addon) et archives ZIP jointes à une version, ainsi que l'archive ZIP du code source. Les fichiers vont dans le dossier choisi ou dans Téléchargements de Windows.</p>
-<ol>
-<li>Sélectionnez le dépôt et la version souhaités.</li>
-<li>Allez dans Fichiers. Chaque fichier est annoncé avec sa taille et, si indiqué, son système (ex. Windows 64 bits). Le dernier est le ZIP du code source.</li>
-<li>Appuyez sur <b>Entrée</b> sur le fichier, ou ouvrez le menu contextuel (Applications ou Maj+F10) et choisissez Télécharger.</li>
-<li>NVDA annonce « Downloading » et le nom du fichier. Le téléchargement s'effectue en arrière-plan.</li>
-<li>Un bip signale la fin. En cas d'échec, NVDA dit « Download failed » avec la raison (espace insuffisant, fichier vide/trop grand, somme de contrôle invalide).</li>
-</ol>
-<p>Un seul téléchargement à la fois ; sinon NVDA dit « A download is already in progress ». Les téléchargements partiels échoués sont supprimés.</p>
-<p>Saisissez un chemin complet dans Dossier de téléchargement ou appuyez sur <b>Alt+B</b> (Parcourir...). Un chemin incomplet est refusé avec « Use a full path ». Laissez vide pour Téléchargements de Windows.</p>
-</div>
-<br>
-<div class="feature-item">
-<h3>Menus contextuels</h3>
-<p>Appuyez sur Applications ou Maj+F10 sur une ligne, ou faites un clic droit, pour ouvrir son menu.</p>
 <ul>
-<li><b>Sur un développeur :</b> Ajouter, Modifier, Supprimer, Couper ou Rétablir les notifications, Ouvrir la page, Copier l'URL.</li>
-<li><b>Sur un dépôt :</b> Ajouter aux favoris ou Retirer des favoris, Couper ou Rétablir les notifications, Télécharger, Copier l'URL de téléchargement, Télécharger le code source (ZIP), Ouvrir le dépôt, Ouvrir la page des versions, Copier le lien du dépôt.</li>
-<li><b>Sur une version :</b> Ouvrir la page de la version et les mêmes options de téléchargement et de lien.</li>
-<li><b>Sur un fichier :</b> Télécharger et Copier l'URL de téléchargement.</li>
-<li><b>Sur Tous ou Nouvelles versions :</b> Ajouter et Format d'affichage.</li>
+<li>Les notes de version longues sont raccourcies. Utilisez Ouvrir la page pour lire le texte complet sur GitHub.</li>
+<li>Les détails d'un dépôt affichent ensemble ses versions récentes. Les détails d'un développeur listent ses dépôts.</li>
+<li>Ouvrir la page ouvre la version, le dépôt ou le développeur dans votre navigateur web.</li>
 </ul>
-<p>Si une version comporte plusieurs fichiers, Télécharger et Copier l'URL de téléchargement ouvrent un sous-menu.</p>
-</div>
 <br>
-<div class="feature-item">
+<br>
+<h3>Télécharger des fichiers</h3>
+<br>
+<ol>
+<li>Sélectionnez un dépôt, puis une version.</li>
+<li>Appuyez sur Tab jusqu'à la liste Fichiers. Elle affiche les fichiers .nvda-addon et .zip de la version, suivis de l'archive zip du code source.</li>
+<li>Sélectionnez un fichier et appuyez sur Entrée.</li>
+<li>NVDA indique que le téléchargement est en cours si le fichier prend plus d'un instant, et émet des bips une fois terminé.</li>
+</ol>
+<br>
+<p>Lorsqu'elle est connue, chaque fichier est indiqué avec sa taille et le système pour lequel il est conçu, par exemple Windows 64 bits.</p>
+<br>
+<ul>
+<li>Les fichiers sont enregistrés dans votre dossier Téléchargements Windows, sauf si vous en choisissez un autre via Dossier de téléchargement.</li>
+<li>Un fichier portant le même nom dans ce dossier est remplacé.</li>
+<li>Un seul téléchargement s'exécute à la fois.</li>
+<li>Lorsque GitHub fournit une somme de contrôle, le fichier téléchargé est vérifié par rapport à celle-ci.</li>
+<li>Une extension téléchargée n'est pas installée automatiquement.</li>
+</ul>
+<br>
+<br>
 <h3>Favoris</h3>
-<p>Les favoris rassemblent les dépôts importants sur une page dédiée.</p>
+<br>
+<p>Appuyez sur Ctrl+D sur un dépôt pour l'ajouter aux favoris. La page Suivi des favoris affiche uniquement vos dépôts favoris, et leurs nouvelles versions sont annoncées en premier, avec leur propre son. Retirer un favori n'arrête pas le suivi du projet.</p>
+<br>
+<br>
+<h3>Groupes</h3>
+<br>
+<p>Les groupes vous aident à organiser les développeurs. Extensions NVDA, Applications et Bibliothèques sont prêts à l'emploi, et vous pouvez créer les vôtres.</p>
+<br>
 <ol>
-<li>Sur Suivi des versions, sélectionnez un dépôt.</li>
-<li>Appuyez sur <b>Ctrl+D</b> ou choisissez Ajouter aux favoris. NVDA dit « Added » avec le nom. Recommencez pour retirer.</li>
-<li>Appuyez sur <b>Ctrl+Tab</b> pour aller sur Suivi des favoris ; « Tous les favoris » indique le total.</li>
+<li>Sélectionnez un ou plusieurs développeurs dans la liste Développeurs.</li>
+<li>Appuyez sur Alt+G.</li>
+<li>Choisissez un groupe, Aucun groupe ou Nouveau groupe… pour en créer un.</li>
+<li>Utilisez la zone Afficher le groupe pour n'afficher que les développeurs d'un seul groupe.</li>
 </ol>
-<p>Pas de liste Développeurs, d'Ajouter ni de Modifier ici. Supprimer s'appelle Retirer des favoris et garde le suivi actif. Suppr dans Dépôts fait pareil. Pour un favori, l'alerte commence par « Favorite release » avec un bip plus aigu.</p>
-</div>
 <br>
-<div class="feature-item">
-<h3>Mise en sourdine des notifications</h3>
-<p>Mettez en sourdine un développeur ou un dépôt pour continuer à le suivre sans alertes via <b>Couper les notifications</b> (et <b>Rétablir les notifications</b> pour annuler). Un développeur muet rend ses dépôts muets sauf choix propre. Ils restent vérifiés, marqués « muted » et absents du Rapport du jour.</p>
-</div>
+<p>Pour renommer ou supprimer un groupe, choisissez-le dans Afficher le groupe et ouvrez le menu contextuel. La suppression d'un groupe conserve ses développeurs. Les groupes sont gérés sur la page Suivi des versions.</p>
 <br>
-<div class="feature-item">
+<br>
 <h3>Rechercher</h3>
+<br>
 <ol>
-<li>Appuyez sur <b>Ctrl+F</b> dans une liste.</li>
-<li>Saisissez une partie du nom, nom d'affichage ou dépôt. Après une brève pause, NVDA annonce le nombre de correspondances ou « No matches ».</li>
-<li>Appuyez sur <b>Flèche bas</b> ou <b>Entrée</b> pour aller aux résultats.</li>
-<li>Appuyez sur <b>Échap</b> dans Rechercher pour effacer et tout réafficher.</li>
+<li>Appuyez sur Ctrl+F dans l'une des listes.</li>
+<li>Saisissez une partie du nom d'un développeur ou d'un dépôt. NVDA annonce le nombre de correspondances.</li>
+<li>Appuyez sur Entrée ou Flèche bas pour accéder aux résultats.</li>
+<li>Revenez au champ Rechercher et appuyez sur Échap pour tout afficher à nouveau.</li>
 </ol>
-<p>La recherche accepte les expressions régulières comme ^Git ou tracker|report. Un motif trop long ou lent est refusé avec « Pattern rejected » ; si la recherche dure trop longtemps, elle s'arrête et annonce les résultats trouvés.</p>
-</div>
 <br>
-<div class="feature-item">
-<h3>Format d'affichage</h3>
-<p>Là où plusieurs développeurs sont mélangés (Tous, Nouvelles versions et Favoris), ouvrez le menu contextuel sur Tous ou Nouvelles versions, choisissez <b>Format d'affichage</b> puis <b>Développeurs et dépôt</b> (propriétaire/dépôt) ou <b>Dépôt uniquement</b>. Le choix est mémorisé.</p>
-</div>
+<p>La recherche ignore la casse. Les expressions régulières fonctionnent également, par exemple ^nvda trouve les noms commençant par nvda. Les motifs trop longs à évaluer sont rejetés.</p>
 <br>
-<div class="feature-item">
-<h3>Vérifications automatiques et notifications</h3>
-<p>L'extension vérifie GitHub en arrière-plan. <b>Vérifier toutes les</b> propose : Désactivé, 15 minutes, 30 minutes, 1 heure, 2 heures, 4 heures, 12 heures, 24 heures ou 7 jours (1 heure par défaut). Après le démarrage de NVDA, la première vérification attend au moins 45 secondes ; les dépôts calmes sont vérifiés moins souvent.</p>
-<p><b>Notifier</b> règle l'annonce d'une nouvelle version :</p>
+<br>
+<h3>Vérifier les nouvelles versions</h3>
+<br>
+<p>Utilisez Vérifier toutes les pour choisir Désactivé, 15 ou 30 minutes, 1, 2, 4, 12 ou 24 heures, ou 7 jours. La valeur par défaut est 1 heure. La première vérification automatique attend au moins 45 secondes après le démarrage de NVDA.</p>
+<br>
+<p>Les vérifications automatiques interrogent moins souvent les dépôts calmes : un dépôt dont la dernière version date de 31 à 180 jours est vérifié au plus toutes les 6 heures, et un dépôt plus ancien ou sans version au plus toutes les 24 heures.</p>
+<br>
+<p>Vérifier maintenant (Alt+C) vérifie tout immédiatement. Vous entendez de courts bips pendant l'opération, puis un résumé.</p>
+<br>
+<br>
+<h3>Notifications et sourdine</h3>
+<br>
+<p>La zone Notifier contrôle la façon dont les vérifications automatiques vous signalent les nouveautés :</p>
+<br>
 <ul>
-<li><b>Synthèse vocale :</b> un bip puis NVDA lit par exemple « New release: owner/repository tag ». Un nouveau dépôt est lu « New repository ».</li>
-<li><b>Bip :</b> deux bips, et trois pour un favori.</li>
-<li><b>Désactivé :</b> aucune annonce ; l'étiquette « new » reste visible.</li>
+<li>Voix : Un bip et un message vocal</li>
+<li>Bip : Bips uniquement, avec une tonalité supplémentaire pour un favori</li>
+<li>Désactivé : Aucune alerte</li>
 </ul>
-<p>En cas de limite GitHub, l'extension patiente et indique l'heure de reprise, ex. « Rate limit. Try after 14:30 ».</p>
-<p><b>Jeton</b> est facultatif : un jeton d'accès GitHub masqué, envoyé uniquement à l'API GitHub. Un jeton invalide est refusé avec « Not valid » ; videz le champ pour le retirer.</p>
-</div>
 <br>
-<div class="feature-item">
-<h3>Vérifier les nouvelles versions maintenant</h3>
-<p>Choisissez <b>Vérifier les nouvelles versions maintenant</b> dans le menu ou appuyez sur <b>Alt+C</b> pour tout vérifier immédiatement (chaque dépôt est interrogé). Un bref bip retentit toutes les une à deux secondes. À la fin, NVDA annonce le résultat, « No new releases » ou l'erreur (« Rate limit », « Check failed »). Sans suivi : « Nothing tracked » ; déjà en cours : « Already checking ».</p>
-</div>
+<p>Pour réduire un développeur ou un dépôt au silence, ouvrez son menu contextuel et choisissez Couper les notifications. Il reste suivi et listé.</p>
 <br>
-<div class="feature-item">
+<p>La marque Nouveau reste active pendant 24 heures après la première apparition de l'élément dans une fenêtre. Lire les Détails ou ouvrir la page l'efface pour ce dépôt, et Tout marquer comme vu efface tout.</p>
+<br>
+<br>
 <h3>Rapport du jour</h3>
-<p>Liste les notifications reçues aujourd'hui, de la plus récente à la plus ancienne, avec dépôt, balise, « (pre-release) » si applicable et heure. Aucune : « No releases today ».</p>
+<br>
 <ol>
-<li>Ouvrez le menu par double appui et choisissez <b>Rapport du jour...</b>.</li>
-<li>Parcourez la liste ; appuyez sur <b>Entrée</b> ou <b>Alt+D</b> pour lire les notes.</li>
-<li>Appuyez sur <b>Alt+O</b> pour ouvrir la page de la version.</li>
-<li>Ouvrez le menu contextuel pour télécharger, copier des liens ou mettre en sourdine.</li>
-<li>Appuyez sur Échap ou Fermer pour quitter.</li>
+<li>Appuyez deux fois sur Alt+Windows+G et choisissez Rapport du jour….</li>
+<li>Parcourez les versions trouvées aujourd'hui. Chaque ligne affiche le dépôt, l'étiquette, l'heure et le groupe.</li>
+<li>Appuyez sur Entrée pour lire les notes de version, ou ouvrez le menu contextuel pour télécharger, ouvrir des pages, copier des liens ou couper le son.</li>
 </ol>
-</div>
 <br>
-<div class="feature-item">
-<h3>Tout marquer comme vu</h3>
-<p>Appuyez sur <b>Alt+S</b> (Tout marquer comme vu) pour effacer l'étiquette « new » partout. NVDA dit « All seen ».</p>
-</div>
+<p>La liste est triée par groupe, les plus récentes en premier dans chaque groupe.</p>
 <br>
-<div class="feature-item">
-<h3>Paramètres mémorisés</h3>
-<p>Tout est enregistré et restauré au prochain démarrage de NVDA : développeurs, dépôts et noms d'affichage suivis, favoris, éléments muets, intervalle, mode de notification, dossier de téléchargement, jeton, dernière page, format d'affichage et dernier développeur sélectionné.</p>
-</div>
 <br>
+<h3>Menus contextuels</h3>
+<br>
+<p>Appuyez sur la touche Applications, Maj+F10 ou faites un clic droit pour obtenir les actions de l'élément actuel.</p>
+<br>
+<ul>
+<li>Développeur : Ajouter, Modifier, Déplacer vers un groupe, Supprimer, Couper les notifications, Ouvrir la page, Copier l'URL</li>
+<li>Dépôt : Favoris, Couper les notifications, télécharger, copier les liens, ouvrir les pages GitHub</li>
+<li>Version : Ouvrir la page de version, télécharger et copier les liens</li>
+<li>Fichier : Télécharger, Copier l'URL de téléchargement</li>
+<li>Tous ou Nouvelles versions : Actions d'ajout et de groupe</li>
+</ul>
+<br>
+<p>Un dépôt issu d'un développeur suivi ne peut pas être retiré seul. Retirez plutôt le développeur ou coupez le son du dépôt.</p>
+<br>
+<br>
+<h3>Jeton GitHub</h3>
+<br>
+<p>GitHub limite le nombre de requêtes possibles sans connexion. Si NVDA signale une limite de débit, un jeton d'accès personnel relève cette limite.</p>
+<br>
+<ol>
+<li>Créez un jeton d'accès personnel dans votre compte GitHub.</li>
+<li>Dans la fenêtre de suivi, appuyez sur Alt+T.</li>
+<li>Collez le jeton et quittez le champ avec Tab pour l'enregistrer.</li>
+<li>Pour le retirer, effacez le champ et quittez avec Tab.</li>
+</ol>
+<br>
+<p>Le jeton est masqué à l'écran, mais il est enregistré en texte brut dans le fichier de paramètres de l'extension ; ne partagez donc pas ce fichier.</p>
+<br>
+<br>
+<h3>Où sont conservées vos données</h3>
+<br>
+<p>Vos paramètres, listes et historiques sont enregistrés dans le dossier ChaiChaimee\GithubTracker situé dans le dossier de configuration utilisateur de NVDA.</p>
+<br>
+</div>
 <br><br>
 <h2>Me soutenir</h2>
-    <p>Si cet outil vous a simplifié la vie, envisagez de soutenir la prochaine mise à jour par un petit don.</p>
+    <p>Si cet outil vous a facilité la vie, envisagez de soutenir la prochaine mise à jour par un petit don.</p>
 <br>
 <p>
   <a href="https://buy.stripe.com/dRm9AU1xQ3Ds22N6VK1VK01">

@@ -67,7 +67,7 @@ b {
     <img src="https://www.nvaccess.org/files/nvda/documentation/userGuide/images/nvda.ico" alt="NVDA Logo" class="nvda-logo">
     <h1>GithubTracker</h1>
     <br>
-    <p style="text-align: center;">Follow the releases of other developers on GitHub, and get told the moment a new one appears.</p>
+    <p style="text-align: center;">Never miss a release. GithubTracker is an NVDA add-on that follows developers and repositories on GitHub, tells you when something new is published, and lets you read the notes and download the files without leaving your keyboard.</p>
 </div>
 <br>
 <div class="section">
@@ -75,253 +75,271 @@ b {
     <p style="text-align: center;"><b>url:</b> https://github.com/chaichaimee/GithubTracker</p>
 </div>
 <br>
-
-<h3>Introduction</h3>
-<div class="feature-item">
-<p>GithubTracker lets you follow the releases of other developers on GitHub without opening a browser. Add a developer, or just one repository, and the add-on keeps watching it in the background. When a new release or a new repository appears, NVDA tells you.</p>
+<div class="section">
+<h2>Introduction</h2>
 <br>
-<p>From one window you can see every developer you follow, their repositories, the recent releases of each one, and the files attached to a release. You can read the release notes, open the GitHub page, copy links, and download an add-on package or a zip file straight into your Downloads folder.</p>
+<p>GithubTracker keeps watch over the GitHub projects you care about. You add a developer or a single repository, and the add-on checks for new releases in the background. When something new appears, NVDA can tell you by speech or by beeps.</p>
 <br>
-<p>You can also mark favorite repositories, mute the ones you do not want alerts from, and ask for a report of everything that was released today.</p>
+<p>Everything is in one window made of simple lists: developers, repositories, releases and files. From there you can read release notes, star your favorite projects, sort developers into groups, search, and download add-on packages or zip files.</p>
+<br>
+<p>The add-on requires NVDA 2025.1 or later and an internet connection.</p>
 <br>
 </div>
 <br>
-<h3>Hot Keys</h3>
+<div class="section">
+<h2>Hot Keys</h2>
+<br>
+<p>The gesture can be changed in NVDA's Input Gestures dialog, under the GithubTracker category.</p>
+<br>
 <div class="hotkey">
 <b>Alt+Windows+G</b><br>
-Single Tap : Open the Release tracker window<br>
-Double Tap : Open the Menu
-</div>
-<div class="hotkey">
-<b>Alt+Windows+G (while the Menu is open)</b><br>
-Single Tap : Close the Menu and return to the previous window
-</div>
-<div class="hotkey">
-<b>Menu keys</b><br>
-Up Arrow / Down Arrow : Move through the Menu items (it wraps around at both ends)<br>
-Enter : Run the selected Menu item<br>
-Escape : Close the Menu and return to the previous window
-</div>
-<div class="hotkey">
-<b>Tracker window keys</b><br>
-Ctrl+Tab : Switch between the Release tracker page and the Favorite tracker page<br>
-Ctrl+F : Show the Find field and move to it<br>
-Ctrl+D : Add or remove the selected repository from your favorites (in the Repositories, Releases or Files list)<br>
-Enter : In the Developers list: move to the Repositories list. In the Repositories or Releases list: open Details. In the Files list: download the selected file. In the Find field: move to the results<br>
-Delete : In the Developers list: remove the selected developer. In the Repositories list of the Favorite tracker page: remove the selected repository from your favorites<br>
-Down Arrow (in the Find field) : Move to the results<br>
-Escape : Close the Find field when you are in it; otherwise close the window
-</div>
-<div class="hotkey">
-<b>Shortcuts of the window controls</b><br>
-Alt+V : View<br>
-Alt+A : Add<br>
-Alt+E : Edit<br>
-Alt+R : Remove<br>
-Alt+C : Check now<br>
-Alt+D : Details<br>
-Alt+O : Open page<br>
-Alt+S : Mark all seen<br>
-Alt+K : Check every<br>
-Alt+N : Notify<br>
-Alt+F : Download folder<br>
-Alt+B : Browse<br>
-Alt+T : Token
+Single Tap : Open the tracker window on the page you used last<br>
+Double Tap : Open the GithubTracker menu<br>
+Single Tap while the menu is open : Close the menu
 </div>
 <br>
-<h3>Features</h3>
+<h3>Keys in the tracker window</h3>
 <br>
-<div class="feature-item">
-<h3>The Menu</h3>
-<p>Press <b>Alt+Windows+G</b> twice quickly to open a small floating Menu. It takes the focus at once and has four items:</p>
+<div class="hotkey">
+<b>Ctrl+Tab</b><br>
+Switch between Release tracker and Favorite tracker
+</div>
+<div class="hotkey">
+<b>Ctrl+F</b><br>
+Open the Find field (from any of the lists)
+</div>
+<div class="hotkey">
+<b>Ctrl+D</b><br>
+Add the selected repository to favorites, or remove it (Repositories, Releases or Files list)
+</div>
+<div class="hotkey">
+<b>Ctrl+A</b><br>
+Select all developers (Developers list)
+</div>
+<div class="hotkey">
+<b>Alt+G</b><br>
+Move the selected developers to a group
+</div>
+<div class="hotkey">
+<b>Enter</b><br>
+Developers list : Go to the Repositories list<br>
+Repositories or Releases list : Show details<br>
+Files list : Download the file
+</div>
+<div class="hotkey">
+<b>Delete</b><br>
+Developers list : Stop tracking the selected developer<br>
+Repositories list on the Favorite tracker page : Remove the favorite<br>
+Show group box : Delete the group shown
+</div>
+<div class="hotkey">
+<b>Escape</b><br>
+Close the Find field when you are in it, otherwise close the window
+</div>
+<br>
+<h3>Buttons and settings</h3>
+<br>
 <ul>
-<li><b>Release tracker...</b> opens the tracker window on the Release tracker page.</li>
-<li><b>Favorite tracker...</b> opens the tracker window on the Favorite tracker page.</li>
-<li><b>Report today...</b> shows the releases you were notified about today.</li>
-<li><b>Check new releases now</b> checks everything you follow right away and speaks "Checking releases...".</li>
+<li>Alt+A : Add</li>
+<li>Alt+E : Edit the display name</li>
+<li>Alt+R : Remove</li>
+<li>Alt+C : Check now</li>
+<li>Alt+D : Details</li>
+<li>Alt+O : Open page</li>
+<li>Alt+S : Mark all seen</li>
+<li>Alt+V : View</li>
+<li>Alt+P : Show group</li>
+<li>Alt+K : Check every</li>
+<li>Alt+N : Notify</li>
+<li>Alt+F : Download folder</li>
+<li>Alt+B : Browse</li>
+<li>Alt+T : Token</li>
 </ul>
-<p>Choose an item with the arrow keys and press Enter, or double-click it. Escape closes the Menu and brings you back to the window you were in. The Menu also closes by itself after 20 seconds without a key press, or when you switch to another window.</p>
+<br>
 </div>
 <br>
-<div class="feature-item">
-<h3>The Tracker Window</h3>
-<p>A single tap on <b>Alt+Windows+G</b> opens the tracker window on the page you used last. The window title tells you which page you are on: Release tracker or Favorite tracker. If the window is already open, it is brought to the front instead of opening a second one.</p>
-<p>The window contains these parts, from top to bottom:</p>
+<div class="section">
+<h2>Features</h2>
+<br>
+<br>
+<h3>The GithubTracker menu</h3>
+<br>
+<p>Double tap Alt+Windows+G to open a short menu. Use Up and Down Arrow to move (the list wraps around), Enter to choose and Escape to close. The menu also closes by itself after 20 seconds without a key press, or when you move to another window.</p>
+<br>
 <ul>
-<li><b>View</b>: a choice between the Release tracker page and the Favorite tracker page.</li>
-<li><b>Developers</b>: the list of developers you follow (Release tracker page only).</li>
-<li><b>Find</b>: a search field that appears when you press Ctrl+F.</li>
-<li><b>Repositories</b>: the repositories of the selected developer.</li>
-<li><b>Releases</b>: the recent releases of the selected repository, newest first, each with its tag, its date and the word "pre-release" or "new" where it applies.</li>
-<li><b>Files</b>: the files of the selected release.</li>
-<li><b>Buttons</b>: Add, Edit, Remove, Check now, Details, Open page and Mark all seen.</li>
-<li><b>Settings</b>: Check every, Notify, Download folder with a Browse button, and Token.</li>
-<li><b>Close</b>.</li>
+<li>Release tracker... : Opens all your tracked projects</li>
+<li>Favorite tracker... : Opens only your starred repositories</li>
+<li>Report today... : Lists the releases found today</li>
+<li>Check new releases now : Checks everything immediately</li>
 </ul>
-<p>When you move through a list, the lists below it follow your selection. Select a developer and the Repositories list changes. Select a repository and the Releases list changes. Select a release and the Files list changes.</p>
-</div>
 <br>
-<div class="feature-item">
-<h3>The Developers List</h3>
-<p>The first row is always <b>All, repositories</b> followed by the number of repositories you follow. The second row is <b>New releases</b> followed by a count of the repositories that currently carry the new label. Selecting one of these two rows lists the matching repositories from every developer in the Repositories list. After them comes one row per developer, shown with the display name you gave it.</p>
-<p>Developers with new activity are placed first, the most recently updated one on top. After them, the other developers follow in alphabetical order. A row can also end with the words "new", "muted" or an error reason such as "not found", "network error" or "rate limit".</p>
-</div>
 <br>
-<div class="feature-item">
-<h3>Adding a Developer or a Repository</h3>
-<p>You can follow a whole developer, which tracks every repository of that developer, or only one repository. Forks and archived repositories of a developer are left out. A repository you add by name that turns out to be a fork is skipped and announced as "Fork skipped".</p>
-<p>The address can be typed in any of these forms: a full GitHub link, <b>owner</b>, or <b>owner/repository</b>.</p>
+<h3>Adding a developer or a repository</h3>
+<br>
+<p>You can follow a whole developer or just one repository. For example, type chaichaimee to follow a developer, or chaichaimee/GithubTracker (or its full GitHub address) to follow one repository.</p>
+<br>
 <ol>
-<li>Open the tracker window on the Release tracker page.</li>
-<li>Press <b>Alt+A</b> (Add...). The Add window opens with the focus in the URL field.</li>
-<li>Type or paste the address, for example https://github.com/chaichaimee or chaichaimee/GithubTracker.</li>
-<li>The Display name field fills itself with the name already used for that developer, or stays empty. Type your own name there if you prefer; once you type, it is no longer replaced.</li>
-<li>Press Enter, or choose Add. If the address is not valid, NVDA says "Not valid" and the focus returns to the URL field.</li>
-<li>NVDA says "Added" followed by the name, and tells you whether all repositories or only that repository are followed. If it was already followed, you hear "already added" and nothing changes.</li>
-<li>A check of the new entry starts automatically.</li>
+<li>Open the tracker with a single tap of Alt+Windows+G.</li>
+<li>On the Release tracker page, press Alt+A.</li>
+<li>Type or paste the address in the URL field.</li>
+<li>If you wish, change the Display name. This is the name shown in the Developers list.</li>
+<li>Press Enter. NVDA confirms what was added and checks it straight away.</li>
 </ol>
-<p>To change a display name later, select the developer and press <b>Alt+E</b> (Edit...). Leave the name empty to go back to the developer's own name.</p>
-</div>
 <br>
-<div class="feature-item">
-<h3>Removing a Developer or a Repository</h3>
-<p>On the Release tracker page, select a developer and press <b>Delete</b> or <b>Alt+R</b> to stop following that developer and every repository listed under that name. A repository that you added by name can be removed from the Repositories list in the same way. A repository that comes from a followed developer cannot be removed alone; NVDA says "Remove the developer instead". The first two rows cannot be removed.</p>
-</div>
-<br>
-<div class="feature-item">
-<h3>Repository Rows</h3>
-<p>Each repository is spoken with its latest release, followed by short labels:</p>
 <ul>
-<li>The name and the newest tag, for example "GithubTracker 2027.1.0".</li>
-<li>"(pre-release)" when the newest release is a pre-release, followed by "stable" and the newest stable tag when there is one.</li>
-<li>"no releases" when the repository has no release, and "waiting" when it has not been checked yet.</li>
-<li>"new", "favorite" and "muted" when they apply.</li>
-<li>"error" or "check failed" with a reason when GitHub could not be reached or answered with a problem.</li>
+<li>A developer brings in their own repositories, leaving out forks and archived ones. Up to the 100 most recently updated are read.</li>
+<li>A repository added by name is left out if it turns out to be a fork.</li>
+<li>Releases that already exist when you add something are not announced as new. You are told about what is published afterwards, including new repositories from a followed developer.</li>
+<li>If a group is being shown, a newly added developer joins that group.</li>
 </ul>
-<p>Repositories with new activity come first. On the All and New releases rows the names are shown as owner/repository by default; see Display Format below.</p>
-</div>
 <br>
-<div class="feature-item">
-<h3>New Releases and the New Label</h3>
-<p>When a check finds a release that was not there before, the repository and its developer receive the "new" label and move to the top of their lists. The label stays for 24 hours after a tracker window first lists it. It is cleared earlier when you open Details, choose Open page for that repository, or press Mark all seen.</p>
-<p>The first time a developer or repository is checked, its existing releases are only recorded, so you are not flooded with alerts for old releases.</p>
-<p>When a followed developer publishes a new repository, you are told "New repository" with its name.</p>
-</div>
 <br>
-<div class="feature-item">
-<h3>Details and Release Notes</h3>
+<h3>The Developers and Repositories lists</h3>
+<br>
+<p>The Developers list begins with All and New releases, followed by your developers. Developers and repositories marked new come first, the latest ones on top.</p>
+<br>
+<p>Each repository line tells you its latest tag and its state, such as pre-release (with the stable tag when there is one), new, favorite, muted, no releases, waiting, or an error.</p>
+<br>
+<p>In the All and New releases views, open the context menu on a repository and choose Display format to show either the developer and repository name, or the repository name only.</p>
+<br>
+<br>
+<h3>Reading releases</h3>
+<br>
 <ol>
-<li>Select a repository or a release.</li>
-<li>Press <b>Enter</b> or <b>Alt+D</b> (Details).</li>
-<li>A read-only window opens with the release notes. With a release selected, you see that release. With only a repository selected, you see its recent releases one after another, each with its tag, its date and its notes. With a developer selected, you see the list of its repositories. With All or New releases selected, you see the list of the repositories in them.</li>
-<li>Press <b>Alt+C</b> to copy the whole text, or Escape to close the window.</li>
+<li>Select a developer in the Developers list.</li>
+<li>Tab to the Repositories list and select a repository.</li>
+<li>Tab to the Releases list to choose one of its 10 most recent releases.</li>
+<li>Press Enter or Alt+D to read the tag, date and release notes.</li>
+<li>In the details window, use Copy to copy the text, or press Escape to close it.</li>
 </ol>
-</div>
 <br>
-<div class="feature-item">
-<h3>Opening GitHub Pages</h3>
-<p>Press <b>Alt+O</b> (Open page) to open the page in your browser. For a developer this is the developer's GitHub page. For a repository it is the release page of the selected release, or the page of its latest release, or its releases page when none is known. If the web address cannot be opened, NVDA says "Could not open the browser".</p>
-</div>
-<br>
-<div class="feature-item">
-<h3>Downloading a Release</h3>
-<p>The add-on can download the add-on packages (.nvda-addon) and zip files attached to a release, and also the source code zip of a release tag. Files are saved in the Download folder you chose, or in the Windows Downloads folder when you chose none.</p>
-<ol>
-<li>Select the repository and the release you want.</li>
-<li>Move to the Files list. Each file is spoken with its size and, when the file name says so, its system such as Windows 64-bit. The last entry is the source code zip.</li>
-<li>Press <b>Enter</b> on the file you want. You can also open the context menu with the Applications key or Shift+F10 and choose Download.</li>
-<li>NVDA says "Downloading" and the file name. The download runs in the background, so you can keep working.</li>
-<li>When the file is saved, you hear a beep. If something goes wrong, NVDA says "Download failed" with the reason, for example not enough disk space, a file that is empty or too large, or a file that does not match its checksum.</li>
-</ol>
-<p>Only one download can run at a time. If you start another, NVDA says "A download is already in progress". The partly downloaded file is removed if the download fails.</p>
-<p>To choose a different folder, type a full path in the Download folder field or press <b>Alt+B</b> (Browse...) and pick one. A path that is not complete is refused with "Use a full path". Leave the field empty to use the Windows Downloads folder.</p>
-</div>
-<br>
-<div class="feature-item">
-<h3>Context Menus</h3>
-<p>Press the Applications key or Shift+F10 on a row, or right-click it, to open a menu for that row.</p>
 <ul>
-<li><b>On a developer:</b> Add, Edit, Delete, Mute notifications or Unmute notifications, Open page, Copy URL.</li>
-<li><b>On a repository:</b> Add to favorites or Remove from favorites, Mute or Unmute notifications, Download, Copy download URL, Download source (zip), Open repository, Open releases page, Copy repository link.</li>
-<li><b>On a release:</b> Open release page, and the same download and link items for that release.</li>
-<li><b>On a file:</b> Download and Copy download URL.</li>
-<li><b>On the All or New releases row:</b> Add, and Display format.</li>
+<li>Long release notes are shortened. Use Open page to read the full text on GitHub.</li>
+<li>Details on a repository shows its recent releases together. Details on a developer lists their repositories.</li>
+<li>Open page opens the release, repository or developer in your web browser.</li>
 </ul>
-<p>When a release has more than one file, Download and Copy download URL open a submenu that lists the files.</p>
-</div>
 <br>
-<div class="feature-item">
+<br>
+<h3>Downloading files</h3>
+<br>
+<ol>
+<li>Select a repository, then a release.</li>
+<li>Tab to the Files list. It shows the .nvda-addon and .zip files of the release, followed by the source code zip.</li>
+<li>Select a file and press Enter.</li>
+<li>NVDA says that it is downloading if the file takes more than a moment, and beeps when the download is complete.</li>
+</ol>
+<br>
+<p>Where known, each file is listed with its size and the system it is made for, for example Windows 64-bit.</p>
+<br>
+<ul>
+<li>Files are saved to your Windows Downloads folder, unless you choose another with Download folder.</li>
+<li>A file with the same name in that folder is replaced.</li>
+<li>One download runs at a time.</li>
+<li>When GitHub provides a checksum, the downloaded file is verified against it.</li>
+<li>A downloaded add-on is not installed automatically.</li>
+</ul>
+<br>
+<br>
 <h3>Favorites</h3>
-<p>Favorites let you put the repositories you care about on a page of their own.</p>
+<br>
+<p>Press Ctrl+D on a repository to star it. The Favorite tracker page shows only your starred repositories, and their new releases are announced first, with their own sound. Removing a favorite does not stop tracking the project.</p>
+<br>
+<br>
+<h3>Groups</h3>
+<br>
+<p>Groups help you organize developers. NVDA add-ons, Apps and Libraries are ready to use, and you can create your own.</p>
+<br>
 <ol>
-<li>On the Release tracker page, select a repository.</li>
-<li>Press <b>Ctrl+D</b>, or choose Add to favorites in the context menu. NVDA says "Added" with the name. Repeat the step to remove it.</li>
-<li>Press <b>Ctrl+Tab</b> to switch to the Favorite tracker page. It lists only your favorite repositories, and the row "All, favorites" shows how many there are.</li>
+<li>Select one developer, or several, in the Developers list.</li>
+<li>Press Alt+G.</li>
+<li>Choose a group, No group, or New group... to create one.</li>
+<li>Use the Show group box to display only the developers of one group.</li>
 </ol>
-<p>The Favorite tracker page has no Developers list, no Add and no Edit. There the Remove button is called Remove favorite and only takes the star away; the developer and the repository stay tracked. Delete in the Repositories list does the same. When a favorite repository gets a new release, the notification starts with "Favorite release" and uses a higher beep.</p>
-</div>
 <br>
-<div class="feature-item">
-<h3>Muting Notifications</h3>
-<p>Mute a developer or a repository when you want to keep following it without being alerted. Open the context menu and choose <b>Mute notifications</b>; choose <b>Unmute notifications</b> to undo it. A muted developer mutes all of its repositories, unless a repository is given its own choice. Muted items are still checked and listed, are marked "muted", and do not appear in Report today.</p>
-</div>
+<p>To rename or delete a group, choose it in Show group and open the context menu. Deleting a group keeps its developers. Groups are managed on the Release tracker page.</p>
 <br>
-<div class="feature-item">
+<br>
 <h3>Find</h3>
+<br>
 <ol>
-<li>Press <b>Ctrl+F</b> in any list. The Find field appears.</li>
-<li>Type part of a developer name, a display name or a repository name. The lists narrow down after a short pause, and NVDA announces how many matches were found, or "No matches".</li>
-<li>Press <b>Down Arrow</b> or <b>Enter</b> to jump to the results.</li>
-<li>Press <b>Escape</b> in the Find field to clear the search and show everything again.</li>
+<li>Press Ctrl+F in one of the lists.</li>
+<li>Type part of a developer or repository name. NVDA reports the number of matches.</li>
+<li>Press Enter or Down Arrow to move to the results.</li>
+<li>Return to the Find field and press Escape to show everything again.</li>
 </ol>
-<p>A search for a developer also shows that developer's repositories, and a search for a repository shows the repository. Find also understands regular expressions, such as ^Git or tracker|report. A pattern that is too long or that could make the search very slow is refused with "Pattern rejected". If a search takes too long, it stops and announces the matches found so far.</p>
-</div>
 <br>
-<div class="feature-item">
-<h3>Display Format</h3>
-<p>Where repositories of several developers are mixed together (the All row, the New releases row and the Favorite tracker page), you can choose how they are named. Open the context menu on the All or New releases row, choose <b>Display format</b>, and pick <b>Developers and Repository</b> to hear owner/repository, or <b>Repository only</b> to hear just the repository name. The choice is remembered.</p>
-</div>
+<p>Find ignores letter case. Regular expressions also work, for example ^nvda finds names that start with nvda. Patterns that could take too long are rejected.</p>
 <br>
-<div class="feature-item">
-<h3>Automatic Checks and Notifications</h3>
-<p>The add-on checks GitHub in the background. Use <b>Check every</b> to set how often: Off, 15 minutes, 30 minutes, 1 hour, 2 hours, 4 hours, 12 hours, 24 hours or 7 days. The default is 1 hour. After NVDA starts, the first background check waits at least 45 seconds. Repositories that have been quiet for a long time are asked less often in the background.</p>
-<p>Use <b>Notify</b> to choose how a new release is announced:</p>
+<br>
+<h3>Checking for new releases</h3>
+<br>
+<p>Use Check every to choose Off, 15 or 30 minutes, 1, 2, 4, 12 or 24 hours, or 7 days. The default is 1 hour. The first automatic check waits at least 45 seconds after NVDA starts.</p>
+<br>
+<p>Automatic checks ask about quiet repositories less often: one whose latest release is 31 to 180 days old is checked at most every 6 hours, and an older one, or one with no releases, at most every 24 hours.</p>
+<br>
+<p>Check now (Alt+C) checks everything at once. You hear short beeps while it works, then a summary.</p>
+<br>
+<br>
+<h3>Notifications and muting</h3>
+<br>
+<p>The Notify box controls how automatic checks tell you about news:</p>
+<br>
 <ul>
-<li><b>Speech:</b> a beep, then NVDA reads for example "New release: owner/repository tag". A new repository is read as "New repository".</li>
-<li><b>Beep:</b> two beeps, and three beeps when the release belongs to a favorite repository.</li>
-<li><b>Off:</b> no announcement. The new label still appears in the lists.</li>
+<li>Speech : A beep and a spoken message</li>
+<li>Beep : Beeps only, with an extra tone for a favorite</li>
+<li>Off : No alert</li>
 </ul>
-<p>If GitHub reports that you have made too many requests, the add-on pauses and tells you the time to try again, for example "Rate limit. Try after 14:30".</p>
-<p>The <b>Token</b> field is optional. It holds a GitHub access token, which is shown hidden and is sent only to the GitHub API. A token that is not in a valid form is refused with "Not valid"; clear the field to remove the token.</p>
-</div>
 <br>
-<div class="feature-item">
-<h3>Check New Releases Now</h3>
-<p>Choose <b>Check new releases now</b> in the Menu, or press <b>Alt+C</b> in the tracker window, to check everything at once. Unlike the background checks, this asks every repository. While it works you hear a short beep every second or two. When it finishes, NVDA tells you the result: the new releases found, "No new releases", or the problem, such as "Rate limit" or "Check failed". If you follow nothing yet, you hear "Nothing tracked", and if a check is already running, "Already checking".</p>
-</div>
+<p>To silence one developer or repository, open its context menu and choose Mute notifications. It is still tracked and listed.</p>
 <br>
-<div class="feature-item">
-<h3>Report Today</h3>
-<p>Report today lists the release notifications you received today, newest first, each with the repository, the tag, "(pre-release)" where it applies, and the time. If there are none, NVDA says "No releases today".</p>
+<p>A new mark stays for 24 hours after the item is first listed in a window. Reading Details or opening the page clears it for that repository, and Mark all seen clears everything.</p>
+<br>
+<br>
+<h3>Report today</h3>
+<br>
 <ol>
-<li>Open the Menu with a double tap and choose <b>Report today...</b>.</li>
-<li>Move through the list. Press <b>Enter</b> or <b>Alt+D</b> to read the release notes.</li>
-<li>Press <b>Alt+O</b> to open the release page in your browser.</li>
-<li>Open the context menu to download the release files, copy links, or mute that repository.</li>
-<li>Press Escape or choose Close to leave the report.</li>
+<li>Double tap Alt+Windows+G and choose Report today...</li>
+<li>Move through the releases found today. Each line shows the repository, tag, time and group.</li>
+<li>Press Enter for the release notes, or open the context menu to download, open pages, copy links or mute.</li>
 </ol>
-</div>
 <br>
-<div class="feature-item">
-<h3>Mark All Seen</h3>
-<p>Press <b>Alt+S</b> (Mark all seen) to clear the new label from everything at once. NVDA says "All seen".</p>
-</div>
+<p>The list is arranged by group, newest first within each group.</p>
 <br>
-<div class="feature-item">
-<h3>Remembered Settings</h3>
-<p>Everything you set up is saved and restored the next time NVDA starts: the developers, repositories and display names you follow, your favorites, the muted items, the check interval, the notification mode, the download folder, the token, the page you used last and the display format. The window also remembers the developer you were on when you closed it.</p>
-</div>
 <br>
+<h3>Context menus</h3>
+<br>
+<p>Press the Applications key, Shift+F10 or right click to get actions for the current item.</p>
+<br>
+<ul>
+<li>Developer : Add, Edit, Move to group, Delete, Mute notifications, Open page, Copy URL</li>
+<li>Repository : Favorites, Mute notifications, download, copy links, open GitHub pages</li>
+<li>Release : Open release page, download and copy links</li>
+<li>File : Download, Copy download URL</li>
+<li>All or New releases : Add and group actions</li>
+</ul>
+<br>
+<p>A repository that comes from a followed developer cannot be removed on its own. Remove the developer instead, or mute the repository.</p>
+<br>
+<br>
+<h3>GitHub token</h3>
+<br>
+<p>GitHub limits how many requests can be made without signing in. If NVDA reports a rate limit, a personal access token raises that limit.</p>
+<br>
+<ol>
+<li>Create a personal access token in your GitHub account.</li>
+<li>In the tracker window, press Alt+T.</li>
+<li>Paste the token and Tab away from the field to save it.</li>
+<li>To remove it, clear the field and Tab away.</li>
+</ol>
+<br>
+<p>The token is hidden on screen, but it is saved as plain text in the add-on's settings file, so do not share that file.</p>
+<br>
+<br>
+<h3>Where your data is kept</h3>
+<br>
+<p>Your settings, lists and history are stored in the ChaiChaimee\GithubTracker folder inside your NVDA user configuration folder.</p>
+<br>
+</div>
 <br><br>
 <h2>Support Me</h2>
     <p>If this tool has made your life easier, consider fueling the next update with a small donation.</p>
